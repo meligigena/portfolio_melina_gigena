@@ -69,9 +69,8 @@
 .project-status.is-upcoming::before { content: ''; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--pink-deep); }
 .project-card.is-upcoming { border-style: dashed; }
 .code-cover-frame { background: #1d1b22; }
-.code-cover { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: min(78%, 360px); }
+.code-cover { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: min(78%, 360px); margin-top: -18px; }
 .code-cover span { padding: 8px 14px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 8px; color: white; font-size: 12px; background: rgb(255 255 255 / calc(.04 + var(--layer) * .05)); margin-left: calc(var(--layer) * 18px); }
-.code-cover code { margin-top: 6px; color: var(--pink); font-size: 11px; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; }
 .chart-cover-frame { background: linear-gradient(160deg, #fff7d9, #fde7ef); }
 .chart-cover { display: flex; align-items: flex-end; gap: 10px; height: 62%; width: min(70%, 320px); padding-bottom: 6px; border-bottom: 1.5px solid rgb(0 0 0 / 25%); }
 .chart-cover span { flex: 1; height: var(--height); border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #f2c811, #e0a000); transform-origin: bottom; animation: chart-grow 1.2s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--index) * 90ms); }

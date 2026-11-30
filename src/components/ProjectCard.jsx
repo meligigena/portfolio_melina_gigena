@@ -6,7 +6,6 @@ const layers = [{ es: 'Presentación', en: 'Presentation' }, { es: 'Negocio', en
 function CodeCover({ t }) {
   return <div className="code-cover" aria-hidden="true">
     {layers.map((layer, index) => <span key={layer.es} style={{ '--layer': index }}>{t(layer)}</span>)}
-    <code>{'SELECT * FROM Alumnos;'}</code>
   </div>;
 }
 
