@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { profile } from '../content/profile';
 import useContactAnimation from '../animations/useContactAnimation';
 import { useLanguage } from '../i18n/language';
@@ -10,20 +10,9 @@ function WhatsAppIcon() {
 
 export default function Contact() {
   const root = useRef(null);
-  const timer = useRef(null);
   const { t } = useLanguage();
-  const [copied, setCopied] = useState(false);
   useContactAnimation(root);
-  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 2200);
-    } catch { /* clipboard unavailable: the address stays visible */ }
-  };
   const whatsappText = encodeURIComponent(t({ es: 'Hola Meli, vi tu portfolio y me gustaría hablar con vos.', en: 'Hi Meli, I saw your portfolio and would like to talk.' }));
 
   return <section className="contact" id="contacto" aria-labelledby="contact-title" ref={root}>
@@ -36,11 +25,6 @@ export default function Contact() {
         <a className="channel channel-whatsapp" href={`${profile.links.whatsapp}?text=${whatsappText}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp</a>
         <a className="channel channel-linkedin" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
         <a className="channel" href={profile.links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
-      </div>
-      <div className="contact-email-row">
-        <span className="contact-address">{profile.email}</span>
-        <button type="button" className={`copy-email ${copied ? 'is-copied' : ''}`} onClick={copy}>{copied ? t({ es: '¡Copiado!', en: 'Copied!' }) : t({ es: 'Copiar email', en: 'Copy email' })}</button>
-        <span className="sr-only" role="status">{copied ? t({ es: 'Email copiado al portapapeles.', en: 'Email copied to clipboard.' }) : ''}</span>
       </div>
       <div className="contact-bottom">
         <p><Icon name="pin" />{t(profile.location)}</p>

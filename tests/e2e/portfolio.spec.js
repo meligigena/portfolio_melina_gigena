@@ -96,17 +96,12 @@ test('public content, links and local resources', async ({ page }) => {
   await expect(page.getByText('El próximo paso puede empezar acá', { exact: true })).toHaveCount(0);
   await expect(page.locator('.contact-spark')).toBeVisible();
   await expect(page.locator('.channel-whatsapp')).toHaveAttribute('href', /^https:\/\/wa\.me\/5493516185589\?text=/);
-  await expect(page.getByRole('button', { name: 'Copiar email' })).toBeVisible();
+  await expect(page.locator('.copy-email, .contact-address')).toHaveCount(0);
   await expect(page.locator('.contact-channels .channel')).toHaveText(['Email', 'WhatsApp', 'LinkedIn', 'GitHub']);
   const linkedin = page.locator('.channel-linkedin');
   if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
     await linkedin.hover();
     await expect(linkedin).toHaveCSS('background-color', 'rgb(10, 102, 194)');
-  }
-  const copyBox = await page.locator('.copy-email').boundingBox();
-  for (const channel of await page.locator('.contact-channels .channel').all()) {
-    const box = await channel.boundingBox();
-    expect(box.y + box.height <= copyBox.y || copyBox.y + copyBox.height <= box.y || box.x + box.width <= copyBox.x || copyBox.x + copyBox.width <= box.x).toBe(true);
   }
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);

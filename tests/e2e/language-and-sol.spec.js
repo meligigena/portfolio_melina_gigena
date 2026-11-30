@@ -65,3 +65,14 @@ test('share preview tags point to the published image', async ({ page, request }
   expect(image.ok()).toBe(true);
   expect(image.headers()['content-type']).toContain('image/jpeg');
 });
+
+test('case study heroes highlight the key idea of each project', async ({ page }) => {
+  await page.goto('/proyectos/glowside');
+  await expect(page.locator('.cs-hero-highlight')).toHaveText('De turnos por WhatsApp y procesos manuales a un sistema centralizado y automatizado.');
+  await expect(page.locator('.cs-project-facts')).toContainText('Detecté una oportunidad de negocio');
+  await page.goto('/proyectos/invitacion-xv');
+  await expect(page.locator('.cs-hero-highlight')).toHaveText('Automatizar lo repetitivo, facilitar la gestión e integrar la web con Google.');
+  await expect(page.locator('.cs-hero-highlight em')).toHaveText(['Automatizar', 'facilitar', 'integrar']);
+  await expect(page.locator('.cs-project-facts')).toContainText('integrando la web con Google');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+});

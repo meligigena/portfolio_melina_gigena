@@ -19,6 +19,9 @@
 .cs-hero-visual .cs-figure-trigger { padding: 8px; background: white; border-radius: 9px; box-shadow: 0 14px 35px rgb(0 0 0 / 10%); }
 .cs-hero-visual .cs-figure-trigger > img { border-radius: 3px; }
 .cs-hero-visual figcaption { padding: 8px 6px; font-size: 11px; }
+.cs-hero-highlight { position: relative; display: flex; align-items: flex-start; gap: 12px; max-width: 520px; margin: 26px 0 0 4%; font-family: var(--font-display); font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.2; letter-spacing: -.6px; }
+.cs-hero-highlight .icon { flex: none; width: 26px; height: 26px; margin-top: 2px; color: var(--pink-deep); }
+.cs-hero-highlight em { font-style: normal; color: var(--pink-deep); }
 .cs-project-facts { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
 .cs-project-facts dl { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px; }
 .cs-project-facts dt { color: var(--muted); font-size: 11px; margin-bottom: 5px; }
