@@ -7,10 +7,12 @@ import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 
 const InvitationCaseStudy = lazy(() => import('./pages/InvitationCaseStudy'));
+const GlowsideCaseStudy = lazy(() => import('./pages/GlowsideCaseStudy'));
+const loading = <p className="page-width" role="status">Cargando proyecto…</p>;
 
 export default function App() {
-  if (window.location.pathname.replace(/\/$/, '') === '/proyectos/invitacion-xv') {
-    return <Suspense fallback={<p className="page-width" role="status">Cargando proyecto…</p>}><InvitationCaseStudy /></Suspense>;
-  }
+  const path = window.location.pathname.replace(/\/$/, '');
+  if (path === '/proyectos/invitacion-xv') return <Suspense fallback={loading}><InvitationCaseStudy /></Suspense>;
+  if (path === '/proyectos/glowside') return <Suspense fallback={loading}><GlowsideCaseStudy /></Suspense>;
   return <><a className="skip-link" href="#contenido">Saltar al contenido</a><Header /><main id="contenido"><Intro /><ProfileDetails /><ProjectGallery /><Certificates /><Contact /></main></>;
 }

@@ -199,7 +199,9 @@ test('demo and detail open new tabs without changing the gallery position', asyn
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('2 de 2');
+  await expect(page.locator('.project-counter')).toHaveText('2 de 3');
+  await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
+  await expect(page.locator('.project-counter')).toHaveText('3 de 3');
   const card = page.locator('[data-project="invitacion"]');
   await expect.poll(() => card.evaluate((element) => {
     const box = element.getBoundingClientRect();
@@ -222,7 +224,7 @@ test('demo and detail open new tabs without changing the gallery position', asyn
     const popup = await popupPromise;
     await expect(popup).toHaveURL(expectedURL);
     expect(await page.evaluate(() => scrollY)).toBe(scroll);
-    await expect(page.locator('.project-counter')).toHaveText('2 de 2');
+    await expect(page.locator('.project-counter')).toHaveText('3 de 3');
     await popup.close();
   }
 });

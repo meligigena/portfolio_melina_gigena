@@ -112,6 +112,8 @@
 .project-detail-link { font-weight: 500; }
 .invitation-demo-cover { background: black; }
 .invitation-demo-cover img { width: 100%; height: 100%; object-fit: contain; }
+.glowside-demo-cover { background: #45492a; overflow: hidden; }
+.glowside-demo-cover img { width: 100%; height: 100%; object-fit: contain; }
 .project-bottom:has(.project-detail-link) { gap: 12px; }
 .project-card[data-project='invitacion'] .project-body h3 { font-size: clamp(21px, 1.85vw, 27px); }
 .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 24px; }

@@ -1,5 +1,6 @@
 import solCover from '../assets/sol-fanara.webp';
 import { invitation } from './invitationCaseStudy';
+import { glowside } from './glowsideCaseStudy';
 
 export const projectCategories = [
   { id: 'all', label: 'Todos' },
@@ -8,6 +9,24 @@ export const projectCategories = [
 ];
 
 export const projects = [
+  {
+    id: 'glowside',
+    categories: ['software'],
+    title: 'Glowside — Turnos online y panel',
+    category: 'Plataforma web · MVP',
+    status: 'Demo disponible',
+    description: 'Sitio para una clínica estética con reserva de turnos online, pedidos de productos y un panel para gestionar agenda, horarios y contenido.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'Playwright'],
+    url: glowside.demoURL,
+    linkLabel: 'Ver demo',
+    detailURL: glowside.detailPath,
+    cover: glowside.cover,
+    coverAlt: 'Captura real de la demo de Glowside: fondo oliva, frase principal en tipografía serif y foto de la doctora en un marco de arco.',
+    coverLabel: 'Demo + panel admin',
+    coverClass: 'glowside-demo-cover',
+    coverWidth: 2880,
+    coverHeight: 1800,
+  },
   {
     id: 'sol-fanara',
     categories: ['software'],

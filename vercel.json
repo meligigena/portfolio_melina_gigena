@@ -4,6 +4,8 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/proyectos/invitacion-xv", "destination": "/index.html" },
-    { "source": "/proyectos/invitacion-xv/", "destination": "/index.html" }
+    { "source": "/proyectos/invitacion-xv/", "destination": "/index.html" },
+    { "source": "/proyectos/glowside", "destination": "/index.html" },
+    { "source": "/proyectos/glowside/", "destination": "/index.html" }
   ]
 }

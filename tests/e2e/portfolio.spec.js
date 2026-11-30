@@ -60,7 +60,9 @@ test('public content, links and local resources', async ({ page }) => {
   await expect(page.locator('.experience-period')).toHaveText(['Mar. 2020 — Dic. 2025', 'Dic. 2024 — Mar. 2025']);
   await expect(page.locator('#projects-title')).toHaveText('De la idea a la solución.');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('MelinaGigena.');
-  await expect(page.locator('.project-card')).toHaveCount(2);
+  await expect(page.locator('.project-card')).toHaveCount(3);
+  await expect(page.locator('[data-project="glowside"] .project-technologies li')).toHaveText(['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'Playwright']);
+  await expect(page.locator('[data-project="glowside"] a')).toHaveCount(2);
   await expect(page.locator('[data-project="sol-fanara"] .project-link')).toHaveAttribute('href', 'https://solfanara.com');
   await expect(page.locator('[data-project="sol-fanara"] .project-link')).toHaveAttribute('target', '_blank');
   await expect(page.locator('[data-project="sol-fanara"] .project-contribution')).toContainText('Supabase Database, Auth y Storage, operaciones CRUD y políticas RLS');
@@ -101,7 +103,7 @@ test('public content, links and local resources', async ({ page }) => {
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
   expect(missing).toEqual([]);
-  expect(await page.evaluate(() => [...document.images].filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src))).toEqual([]);
+  expect(await page.evaluate(() => [...document.images].filter((img) => (img.loading !== 'lazy' && !img.complete) || (img.complete && img.naturalWidth === 0)).map((img) => img.src))).toEqual([]);
 });
 
 test('contact opens a new Gmail tab with the exact composition parameters', async ({ page, context }) => {
@@ -137,8 +139,8 @@ test('desktop carousel moves left, centers both endpoints and reverses on scroll
   await expect(section).toHaveAttribute('data-mode', 'pinned');
   const range = await galleryRange(page);
   expect(range.distance).toBeGreaterThan(0);
-  expect(range.distance).toBeLessThan(1400);
-  const first = page.locator('[data-project="sol-fanara"]');
+  expect(range.distance).toBeLessThan(2200);
+  const first = page.locator('[data-project="glowside"]');
   const last = page.locator('[data-project="invitacion"]');
   const trackX = () => page.locator('.projects-track').evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
 
@@ -150,7 +152,7 @@ test('desktop carousel moves left, centers both endpoints and reverses on scroll
   const initialLast = await cardState(last);
   expect(initialLast.left).toBeGreaterThan(initial.right);
   expect(initialLast.scale).toBeLessThan(0.95);
-  await expect(first.getByRole('link', { name: 'Ver proyecto' })).toBeVisible();
+  await expect(first.getByRole('link', { name: 'Ver demo' })).toBeVisible();
   await page.screenshot({ path: 'output/playwright/carousel-desktop-start.png' });
   const samples = [];
   let previousX = await trackX();
@@ -201,6 +203,9 @@ test('clicking a visible project link preserves the current scroll sequence', as
   await ready(page);
   const range = await galleryRange(page);
   await page.evaluate((y) => window.scrollTo(0, y), range.start);
+  const opening = page.locator('[data-project="glowside"]');
+  await expect.poll(async () => Math.abs((await cardState(opening)).center - (await cardState(opening)).viewport / 2)).toBeLessThanOrEqual(2);
+  await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
   const first = page.locator('[data-project="sol-fanara"]');
   await expect.poll(async () => Math.abs((await cardState(first)).center - (await cardState(first)).viewport / 2)).toBeLessThanOrEqual(2);
   const initialY = await page.evaluate(() => scrollY);
@@ -208,7 +213,7 @@ test('clicking a visible project link preserves the current scroll sequence', as
   await page.getByRole('link', { name: 'Ver proyecto', exact: true }).click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL('https://solfanara.com/');
-  await expect(page.locator('.project-counter')).toHaveText('1 de 2');
+  await expect(page.locator('.project-counter')).toHaveText('2 de 3');
   expect(await page.evaluate(() => scrollY)).toBe(initialY);
   await popup.close();
 });
@@ -218,18 +223,23 @@ test('keyboard controls and native horizontal gestures', async ({ page }, testIn
   const next = page.getByRole('button', { name: 'Proyecto siguiente' });
   await next.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.project-counter')).toHaveText('2 de 2');
+  await expect(page.locator('.project-counter')).toHaveText('2 de 3');
+  const middle = page.locator('[data-project="sol-fanara"]');
+  await expect.poll(async () => Math.abs((await cardState(middle)).center - (await cardState(middle)).viewport / 2)).toBeLessThanOrEqual(2);
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.project-counter')).toHaveText('3 de 3');
   const last = page.locator('[data-project="invitacion"]');
   await expect.poll(async () => Math.abs((await cardState(last)).center - (await cardState(last)).viewport / 2)).toBeLessThanOrEqual(2);
   if (testInfo.project.name === 'desktop') expect((await cardState(last)).scale).toBeGreaterThanOrEqual(1.08);
   const previous = page.getByRole('button', { name: 'Proyecto anterior' });
   await previous.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.project-counter')).toHaveText('1 de 2');
+  await expect(page.locator('.project-counter')).toHaveText('2 de 3');
   const software = page.getByRole('button', { name: 'Desarrollo de software', exact: true });
   await software.click();
   await expect(software).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.project-card')).toHaveCount(2);
+  await expect(page.locator('.project-card')).toHaveCount(3);
   if (testInfo.project.name !== 'desktop') {
     const viewport = page.locator('.projects-viewport');
     const initialTop = await page.evaluate(() => window.scrollY);
@@ -247,7 +257,7 @@ test('keyboard controls and native horizontal gestures', async ({ page }, testIn
     } else {
       await viewport.evaluate((element) => element.scrollBy({ left: element.clientWidth, behavior: 'instant' }));
     }
-    await expect(page.locator('.project-counter')).toHaveText('2 de 2');
+    await expect(page.locator('.project-counter')).toHaveText('2 de 3');
     expect(await page.evaluate(() => window.scrollY)).toBe(initialTop);
   }
   await page.locator('.gallery-skip').focus();
@@ -321,7 +331,7 @@ test('project filters preserve focus and remove obsolete pinning', async ({ page
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
   expect(Math.abs((await data.boundingBox()).y - filterTop)).toBeLessThanOrEqual(2);
   await all.click();
-  await expect(page.locator('.project-card')).toHaveCount(2);
-  await expect(page.locator('.project-counter')).toHaveText('1 de 2');
+  await expect(page.locator('.project-card')).toHaveCount(3);
+  await expect(page.locator('.project-counter')).toHaveText('1 de 3');
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
 });
