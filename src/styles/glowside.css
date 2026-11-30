@@ -150,3 +150,37 @@
   .gs-copy { padding: 14px 16px; }
   .gs-copy code { font-size: 14px; }
 }
+
+/* ---------- Sol Fanara case study (reuses the Glowside layout) ---------- */
+.sol-case { --olive-deep: #2a0f19; --butter: #f2dbe2; }
+.sol-case .gs-overview, .sol-case .sol-flow { background: #f3e3e8; }
+.sol-case .gs-side.is-dark { background: #7a1b35; }
+.sol-hero-visual::before { background: #f1d3dc; }
+.sol-phones .gs-phones-row { grid-template-columns: 1fr 1fr 2.2fr; align-items: center; }
+.sol-phones .gs-phones-row .cs-figure:nth-child(2) { margin-top: 0; }
+.sol-variants { display: grid; grid-template-columns: minmax(220px, .6fr) 1.6fr; gap: 24px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; }
+.sol-variants fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sol-variants fieldset + fieldset { margin-top: 22px; }
+.sol-variants legend { padding: 0; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
+.sol-variants-board { min-width: 0; padding: 22px; border-radius: 12px; background: var(--pink-soft); }
+.sol-variants-need { font-size: 13px; color: var(--muted); }
+.sol-variants-list { display: grid; gap: 10px; margin-top: 18px; }
+.sol-variants-list li { display: grid; grid-template-columns: 140px minmax(0, 1fr) 72px; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid transparent; border-radius: 10px; font-size: 13px; color: var(--muted); transition: background 250ms, border-color 250ms, color 250ms; }
+.sol-variants-list li.is-chosen { background: white; border-color: var(--pink-deep); color: black; }
+.sol-variant-bar { height: 8px; border-radius: 8px; background: rgb(0 0 0 / 6%); overflow: hidden; }
+.sol-variant-bar span { display: block; height: 100%; border-radius: 8px; background: #c9b2bb; transition: background 250ms; }
+.is-chosen .sol-variant-bar span { background: var(--pink-deep); }
+.sol-variant-size { text-align: right; font-variant-numeric: tabular-nums; }
+.sol-variants-result { margin-top: 16px; font-size: 14px; }
+.sol-variants-result strong { font-weight: 600; }
+@media (max-width: 999px) {
+  .sol-variants { grid-template-columns: 1fr; }
+  .sol-phones .gs-phones-row { grid-template-columns: 1fr 1fr; }
+  .sol-phones .sol-admin-shot { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .sol-variants { padding: 16px; }
+  .sol-variants-board { padding: 16px; }
+  .sol-variants-list li { grid-template-columns: 1fr 64px; gap: 6px 10px; }
+  .sol-variant-bar { grid-column: 1 / -1; grid-row: 2; }
+}
