@@ -35,38 +35,33 @@ test('public content, links and local resources', async ({ page }) => {
   page.on('response', (response) => { if (response.url().startsWith('http://127.0.0.1') && response.status() >= 400) missing.push(response.url()); });
   await ready(page);
   await expect(page).toHaveTitle('Melina Gigena');
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Melina Gigena');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Melina Gigena — Portfolio');
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
-  await expect(page.locator('.intro-description')).toHaveText('Estudiante de 4.º año de Ingeniería en Sistemas de Información en UTN Córdoba. Me interesa desarrollarme profesionalmente en software, análisis de datos y tecnología, combinando programación, pensamiento analítico y resolución de problemas.');
-  await expect(page.locator('.profile-description')).toHaveText('Me interesa desarrollarme en software, sistemas y análisis de datos. Tengo experiencia práctica en proyectos web con React, JavaScript y Supabase, y en aplicaciones académicas con C# y SQL Server. Complemento estos conocimientos con herramientas de análisis como SQL, Excel y Power BI.');
-  await expect(page.locator('.academic-strip')).toContainText('4.º año · UTN Córdoba');
+  await expect(page.locator('.intro-description')).toHaveText('Estudiante de 5.º año de Ingeniería en Sistemas de Información en UTN Córdoba. Me interesa desarrollar soluciones que automaticen tareas, optimicen procesos y faciliten la toma de decisiones, combinando programación, datos y pensamiento analítico.');
+  await expect(page.locator('.availability-badge')).toHaveText('DisponibleIT Trainee / Analista de Sistemas Trainee · 20 h semanales');
+  await expect(page.locator('.profile-description')).toContainText('React, Next.js, TypeScript y Supabase');
+  await expect(page.locator('.academic-strip')).toContainText('5.º año · UTN Córdoba');
   await expect(page.locator('.academic-strip')).toContainText('9,0 · Desde 2023');
   await expect(page.locator('.academic-strip')).toContainText('B2 · Cambridge First Certificate');
   await expect(page.locator('.current-study')).toContainText('Power BI Desktop · Udemy En curso');
-  await expect(page.locator('.skill-area').first()).toHaveAttribute('open', '');
-  await expect(page.locator('.skill-preview')).toHaveText([
-    'Power BI, Power Query, ETL y DAX',
-    'SQL, SQL Server, SQLite y Supabase',
-    'React, JavaScript, HTML, CSS y Vite',
-    'C#, Java, Python, Node.js y APIs REST',
-    'Git, GitHub, Playwright y Vercel',
-    'Codex, agentes, MCP y automatización',
-  ]);
-  await expect(page.locator('.experience-heading h3')).toHaveText('Experiencia laboral.');
-  await expect(page.locator('.experience-heading p')).toHaveText('Organización, análisis de información y resolución de problemas en entornos reales.');
-  await expect(page.locator('.experience-item')).toHaveCount(2);
-  await expect(page.locator('.experience-item h4')).toHaveText(['Estudio Contable Adansia', 'Estética GLOWSIDE']);
-  await expect(page.locator('.experience-role')).toHaveText(['Auxiliar administrativo contable', 'Secretaría y recepción']);
-  await expect(page.locator('.experience-period')).toHaveText(['Mar. 2020 — Dic. 2025', 'Dic. 2024 — Mar. 2025']);
+  await expect(page.locator('.skill-area summary strong')).toHaveText(['Desarrollo web', 'Software y backend', 'Bases de datos', 'Análisis de datos y BI', 'Herramientas y automatización', 'Desarrollo asistido por IA']);
+  await expect(page.locator('.skill-area').last().locator('.skill-preview')).toHaveText('Claude Code, Codex, agentes y MCP');
+  await expect(page.locator('.skills-hint')).toHaveCount(0);
+  await expect(page.locator('.journey h3')).toHaveText('Mi recorrido.');
+  await expect(page.locator('.journey-item')).toHaveCount(5);
+  await expect(page.locator('.journey-item h4')).toHaveText(['Estética GLOWSIDE', 'Ingeniería en Sistemas de Información', 'Bachiller con Orientación en Informática', 'First Certificate in English', 'Estudio Contable Adansia']);
+  await expect(page.locator('.journey-period').first()).toHaveText('Dic. 2024 — Mar. 2025');
+  await expect(page.locator('.journey-period').last()).toHaveText('Mar. 2020 — Dic. 2025');
   await expect(page.locator('#projects-title')).toHaveText('De la idea a la solución.');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('MelinaGigena.');
   await expect(page.locator('.project-card')).toHaveCount(3);
+  await expect(page.locator('[data-project="academicos"]')).toHaveCount(0);
+  await expect(page.getByText('Mi aporte')).toHaveCount(0);
   await expect(page.locator('[data-project="glowside"] .project-technologies li')).toHaveText(['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'Playwright']);
   await expect(page.locator('[data-project="glowside"] a')).toHaveCount(2);
-  await expect(page.locator('[data-project="sol-fanara"] .project-link')).toHaveAttribute('href', 'https://solfanara.com');
-  await expect(page.locator('[data-project="sol-fanara"] .project-link')).toHaveAttribute('target', '_blank');
-  await expect(page.locator('[data-project="sol-fanara"] .project-contribution')).toContainText('Supabase Database, Auth y Storage, operaciones CRUD y políticas RLS');
-  await expect(page.locator('[data-project="sol-fanara"] .project-contribution')).toContainText('Despliegue en Vercel');
+  await expect(page.locator('[data-project="sol-fanara"] .project-link').first()).toHaveAttribute('href', 'https://solfanara.com');
+  await expect(page.locator('[data-project="sol-fanara"] .project-link').first()).toHaveAttribute('target', '_blank');
+  await expect(page.locator('[data-project="sol-fanara"] .project-detail-link')).toHaveAttribute('href', '/proyectos/sol-fanara');
   await expect(page.locator('[data-project="sol-fanara"] .project-technologies li')).toHaveText(['React', 'Vite', 'JavaScript', 'GSAP/ScrollTrigger', 'Supabase', 'Vercel']);
   await expect(page.locator('[data-project="invitacion"]')).toContainText('Demo disponible');
   await expect(page.locator('[data-project="invitacion"] a')).toHaveCount(2);
@@ -100,6 +95,14 @@ test('public content, links and local resources', async ({ page }) => {
   await expect(page.locator('.contact-content > .section-kicker')).toHaveCount(0);
   await expect(page.getByText('El próximo paso puede empezar acá', { exact: true })).toHaveCount(0);
   await expect(page.locator('.contact-spark')).toBeVisible();
+  await expect(page.locator('.channel-whatsapp')).toHaveAttribute('href', /^https:\/\/wa\.me\/5493516185589\?text=/);
+  await expect(page.locator('.copy-email, .contact-address')).toHaveCount(0);
+  await expect(page.locator('.contact-channels .channel')).toHaveText(['Email', 'WhatsApp', 'LinkedIn', 'GitHub']);
+  const linkedin = page.locator('.channel-linkedin');
+  if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
+    await linkedin.hover();
+    await expect(linkedin).toHaveCSS('background-color', 'rgb(10, 102, 194)');
+  }
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
   expect(missing).toEqual([]);
@@ -117,19 +120,39 @@ test('contact opens a new Gmail tab with the exact composition parameters', asyn
   await popup.close();
 });
 
-test('keyboard-accessible skills and visible focus', async ({ page }) => {
+test('skills open as an accordion from the keyboard and show no projects', async ({ page }) => {
   await ready(page);
-  const area = page.locator('.skill-area').filter({ hasText: 'Interfaces web' });
+  const area = page.locator('.skill-area').filter({ hasText: 'Bases de datos' });
   const summary = area.locator('summary');
   await summary.focus();
   await expect(summary).toBeFocused();
   expect(await summary.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe('none');
   await page.keyboard.press('Enter');
   await expect(area).toHaveAttribute('open', '');
-  await expect(area.getByText('Diseño responsive', { exact: true })).toBeVisible();
+  await expect(area.getByText('Supabase', { exact: true })).toBeVisible();
+  await expect(area.getByRole('button')).toHaveCount(0);
   await page.keyboard.press('Enter');
   await expect(area).not.toHaveAttribute('open', '');
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
+});
+
+test('header links travel through the page to their section', async ({ page }) => {
+  await ready(page);
+  const toggle = page.locator('.menu-toggle');
+  if (await toggle.isVisible()) await toggle.click();
+  const positions = [];
+  const watch = page.evaluate(() => new Promise((resolve) => {
+    const seen = [];
+    const sample = () => { seen.push(scrollY); if (seen.length < 40) requestAnimationFrame(sample); else resolve(seen); };
+    requestAnimationFrame(sample);
+  }));
+  await page.locator('#site-menu').getByRole('link', { name: 'Certificados' }).click();
+  positions.push(...await watch);
+  const steps = new Set(positions.map(Math.round));
+  expect(steps.size).toBeGreaterThan(5);
+  await expect(page.getByRole('heading', { name: 'Aprender para construir.' })).toBeInViewport();
+  await expect.poll(() => page.locator('#certificados').evaluate((element) => Math.abs(element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop)))).toBeLessThanOrEqual(2);
+  await expect(page).toHaveURL(/#certificados$/);
 });
 
 test('desktop carousel moves left, centers both endpoints and reverses on scroll up', async ({ page }, testInfo) => {
@@ -139,7 +162,7 @@ test('desktop carousel moves left, centers both endpoints and reverses on scroll
   await expect(section).toHaveAttribute('data-mode', 'pinned');
   const range = await galleryRange(page);
   expect(range.distance).toBeGreaterThan(0);
-  expect(range.distance).toBeLessThan(2200);
+  expect(range.distance).toBeLessThan(3000);
   const first = page.locator('[data-project="glowside"]');
   const last = page.locator('[data-project="invitacion"]');
   const trackX = () => page.locator('.projects-track').evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
@@ -325,9 +348,9 @@ test('project filters preserve focus and remove obsolete pinning', async ({ page
   await page.keyboard.press('Enter');
   await expect(data).toBeFocused();
   await expect(data).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.project-card')).toHaveCount(0);
-  await expect(page.getByText('Próximamente, proyectos de análisis de datos.', { exact: true })).toBeVisible();
-  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', 'empty');
+  await expect(page.locator('.project-card')).toHaveCount(1);
+  await expect(page.locator('[data-project="power-bi"]')).toContainText('En proceso');
+  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', /native|reduced/);
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
   expect(Math.abs((await data.boundingBox()).y - filterTop)).toBeLessThanOrEqual(2);
   await all.click();

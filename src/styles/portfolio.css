@@ -97,8 +97,6 @@
 .project-status.is-published::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--pink-deep); }
 .project-body h3 { font-family: var(--font-display); font-size: clamp(23px, 2vw, 28px); letter-spacing: -.8px; font-weight: 600; }
 .project-description { margin-top: 11px; color: #484448; font-size: 15px; line-height: 1.5; }
-.project-contribution { margin-top: 14px; font-size: 12px; line-height: 1.55; color: var(--muted); }
-.project-contribution strong { color: black; font-weight: 500; display: block; }
 .project-technologies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
 .project-technologies li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
 .project-note { font-size: 14px; color: var(--muted); margin-top: 23px; }
@@ -165,8 +163,6 @@
 .contact-heading { display: flex; justify-content: space-between; align-items: center; }
 .contact-heading h2 { font-size: clamp(60px, 7.8vw, 112px); line-height: 1; letter-spacing: -5px; }
 .contact-heading > .icon { width: 130px; height: 130px; stroke-width: .65; margin-right: 9%; transform: rotate(10deg); }
-.contact-email { display: inline-flex; align-items: center; gap: 40px; font-size: clamp(18px, 2.3vw, 31px); margin-top: 30px; padding-bottom: 9px; border-bottom: 1px solid black; letter-spacing: -.6px; }
-.contact-email:hover { text-decoration: none; color: var(--pink-deep); }
 .contact-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 55px; padding-bottom: 32px; font-size: 13px; }
 .contact-bottom > p, .contact-bottom > div, .contact-bottom a { display: flex; align-items: center; gap: 9px; }
 .contact-bottom > div { gap: 32px; }
@@ -301,7 +297,6 @@
   .project-meta { font-size: 10px; margin-bottom: 12px; }
   .project-body h3 { font-size: 25px; line-height: 1.12; }
   .project-description { font-size: 14px; margin-top: 12px; }
-  .project-contribution { font-size: 11px; margin-top: 13px; }
   .project-technologies { gap: 5px; margin-top: 13px; }
   .project-technologies li { font-size: 9px; padding-inline: 7px; }
   .project-bottom { padding-top: 15px; }
@@ -333,8 +328,6 @@
   .contact { padding-top: 50px; }
   .contact-heading h2 { font-size: clamp(55px, 14.7vw, 80px); letter-spacing: -2.9px; }
   .contact-heading > .icon { width: 59px; height: 59px; margin: 0; stroke-width: .8; }
-  .contact-email { font-size: 18px; letter-spacing: -.3px; gap: 15px; margin-top: 26px; }
-  .contact-email .icon { width: 19px; height: 19px; }
   .contact-bottom { display: block; margin-top: 29px; padding-bottom: 19px; font-size: 11px; }
   .contact-bottom > div { margin-top: 13px; gap: 26px; }
   .contact-bottom .icon { width: 16px; height: 16px; }
@@ -352,7 +345,6 @@
   .gallery[data-mode='pinned'] .project-body { padding: 18px 22px 12px; }
   .gallery[data-mode='pinned'] .project-body h3 { font-size: 24px; }
   .gallery[data-mode='pinned'] .project-description { font-size: 14px; margin-top: 8px; }
-  .gallery[data-mode='pinned'] .project-contribution { margin-top: 9px; }
   .gallery[data-mode='pinned'] .project-technologies { margin-top: 10px; }
   .gallery[data-mode='pinned'] .invitation-concept > span:first-child { font-size: 37px; text-align: center; }
 }

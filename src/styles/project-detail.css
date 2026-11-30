@@ -19,8 +19,9 @@
 .cs-hero-visual .cs-figure-trigger { padding: 8px; background: white; border-radius: 9px; box-shadow: 0 14px 35px rgb(0 0 0 / 10%); }
 .cs-hero-visual .cs-figure-trigger > img { border-radius: 3px; }
 .cs-hero-visual figcaption { padding: 8px 6px; font-size: 11px; }
-.cs-visual-note { position: relative; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 95%; margin: 6px 0 0 10%; padding: 12px 17px; font-size: 12px; color: white; background: black; transform: rotate(2deg); }
-.cs-visual-note .icon { color: var(--pink); width: 18px; height: 18px; }
+.cs-hero-highlight { position: relative; display: flex; align-items: flex-start; gap: 12px; max-width: 520px; margin: 26px 0 0 4%; font-family: var(--font-display); font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.2; letter-spacing: -.6px; }
+.cs-hero-highlight .icon { flex: none; width: 26px; height: 26px; margin-top: 2px; color: var(--pink-deep); }
+.cs-hero-highlight em { font-style: normal; color: var(--pink-deep); }
 .cs-project-facts { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
 .cs-project-facts dl { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px; }
 .cs-project-facts dt { color: var(--muted); font-size: 11px; margin-bottom: 5px; }
@@ -219,8 +220,7 @@
   .cs-hero-actions .text-link { font-size: 12px; }
   .cs-demo-note { font-size: 10px; }
   .cs-hero-visual { width: 100%; padding-block: 18px; }
-  .cs-visual-note { font-size: 10px; padding: 10px 14px; margin-left: 7%; }
-  .cs-project-facts { padding-top: 22px; }
+    .cs-project-facts { padding-top: 22px; }
   .cs-project-facts dl { grid-template-columns: 1fr; gap: 18px; }
   .cs-project-facts dd { font-size: 13px; }
   .cs-project-facts .project-technologies li { font-size: 10px; }

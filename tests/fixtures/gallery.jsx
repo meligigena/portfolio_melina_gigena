@@ -7,6 +7,9 @@ import { projects } from '../../src/content/projects';
 import '../../src/styles/tokens.css';
 import '../../src/styles/global.css';
 import '../../src/styles/portfolio.css';
+import '../../src/styles/enhancements.css';
+import '../../src/styles/sections.css';
+import '../../src/styles/contact.css';
 
 const count = Number(new URLSearchParams(window.location.search).get('count') ?? 2);
 const items = Array.from({ length: count }, (_, index) => ({

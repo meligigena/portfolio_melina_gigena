@@ -16,19 +16,15 @@ export default function useProfileReveal(root) {
         x: 38, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out',
         scrollTrigger: { trigger: '.skills', start: 'top 88%', once: true },
       });
-      gsap.timeline({
-        defaults: { ease: 'power3.out', duration: 0.7 },
-        scrollTrigger: { trigger: '.experience', start: 'top 88%', once: true },
-      }).from('.experience-heading', { y: 28, opacity: 0 })
-        .from('.experience-item', { y: 32, rotation: 1, opacity: 0, stagger: 0.12 }, '-=0.4');
+      gsap.from('.journey-heading > *', { y: 26, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.journey', start: 'top 85%', once: true } });
       const onToggle = contextSafe((event) => {
         if (!event.target.matches('.skill-area')) return;
         if (event.target.open) gsap.fromTo(event.target.querySelectorAll('.skill-tags li'),
           { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.025, overwrite: true });
         ScrollTrigger.refresh();
       });
-      root.current.addEventListener('toggle', onToggle, true);
       const element = root.current;
+      element.addEventListener('toggle', onToggle, true);
       return () => element.removeEventListener('toggle', onToggle, true);
     });
     return () => media.revert();

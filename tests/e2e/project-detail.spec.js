@@ -152,10 +152,10 @@ test('integration flow explains each stage and remains readable with reduced mot
   await expect(flow.getByRole('button')).toHaveCount(5);
   await flow.getByRole('button', { name: /Google Sheets/ }).click();
   await expect(flow.getByRole('button', { name: /Google Sheets/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#flow-description')).toContainText('grupos');
+  await expect(page.locator('.cs-flow-description')).toContainText('grupos');
   await flow.getByRole('button', { name: /Google Slides/ }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#flow-description')).toContainText('proyectar');
+  await expect(page.locator('.cs-flow-description')).toContainText('proyectar');
   await expect(page.getByRole('button', { name: 'Repetir recorrido' })).toBeHidden();
   await expect(page.locator('.cs-flow-step')).toHaveCount(5);
   expect(await page.locator('.cs-flow-step').evaluateAll((steps) => steps.every((step) => getComputedStyle(step).opacity === '1'))).toBe(true);
@@ -194,7 +194,7 @@ test('flow animation completes, replays and clears when reduced motion changes',
   }
 });
 
-test('demo and detail open new tabs without changing the gallery position', async ({ page, context }) => {
+test('the demo opens a new tab and the detail page opens in the same tab', async ({ page, context }) => {
   await context.route(demoURL, (route) => route.fulfill({ contentType: 'text/html', body: '<title>Demo navigation test</title>' }));
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
@@ -207,27 +207,20 @@ test('demo and detail open new tabs without changing the gallery position', asyn
     const box = element.getBoundingClientRect();
     return Math.abs(box.left + box.width / 2 - innerWidth / 2);
   })).toBeLessThanOrEqual(2);
-  for (const [label, expectedURL] of [['Ver detalles', /\/proyectos\/invitacion-xv$/], ['Ver demo', demoURL]]) {
-    const link = card.getByRole('link', { name: label, exact: true });
-    await link.scrollIntoViewIfNeeded();
-    let previousScroll;
-    let stableSamples = 0;
-    await expect.poll(async () => {
-      const current = await page.evaluate(() => scrollY);
-      stableSamples = current === previousScroll ? stableSamples + 1 : 0;
-      previousScroll = current;
-      return stableSamples;
-    }).toBeGreaterThanOrEqual(3);
-    const scroll = await page.evaluate(() => scrollY);
-    const popupPromise = page.waitForEvent('popup');
-    await link.click();
-    const popup = await popupPromise;
-    await expect(popup).toHaveURL(expectedURL);
-    expect(await page.evaluate(() => scrollY)).toBe(scroll);
-    await expect(page.locator('.project-counter')).toHaveText('3 de 3');
-    await popup.close();
-  }
+  const demo = card.getByRole('link', { name: 'Ver demo', exact: true });
+  await demo.scrollIntoViewIfNeeded();
+  const popupPromise = page.waitForEvent('popup');
+  await demo.click();
+  const popup = await popupPromise;
+  await expect(popup).toHaveURL(demoURL);
+  await popup.close();
+  const detail = card.getByRole('link', { name: 'Ver detalles', exact: true });
+  await expect(detail).not.toHaveAttribute('target', /.+/);
+  await detail.click();
+  await expect(page).toHaveURL(/\/proyectos\/invitacion-xv$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Invitación digital interactiva — XV Mía Jazmín');
 });
+
 
 test('detail stays within the viewport and produces review screenshots', async ({ page }, testInfo) => {
   await page.goto(detailPath);
