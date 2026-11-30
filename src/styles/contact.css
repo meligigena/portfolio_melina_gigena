@@ -1,0 +1,58 @@
+.contact-lead { max-width: 560px; margin-top: 18px; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; color: #3d3a3d; }
+.contact-availability { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 14px 6px 12px; border-radius: 100px; background: white; border: 1px solid #f0dbe4; font-size: 13px; }
+.contact-email-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 34px; }
+.contact-email-row .contact-email { margin-top: 0; }
+.contact-email .icon { transition: transform 220ms ease; }
+.contact-email:hover .icon { transform: translate(3px, -3px); }
+.copy-email { min-height: 44px; padding: 8px 18px; border: 1px solid black; border-radius: 100px; background: transparent; font-size: 13px; font-weight: 500; transition: background 180ms, color 180ms, transform 180ms; }
+.copy-email:hover { background: black; color: white; }
+.copy-email.is-copied { background: #17663a; border-color: #17663a; color: white; animation: copied-pop 380ms cubic-bezier(.2, .7, .2, 1.4); }
+@keyframes copied-pop { 40% { transform: scale(1.08); } }
+.contact-channels { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.channel { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 20px; border-radius: 100px; background: white; border: 1px solid #ecd8e1; font-size: 14px; font-weight: 500; transition: transform 200ms, background 200ms, color 200ms, box-shadow 200ms; }
+.channel .icon { width: 19px; height: 19px; }
+.channel:hover { text-decoration: none; transform: translateY(-2px); background: black; color: white; box-shadow: 0 12px 20px -12px rgb(0 0 0 / 50%); }
+.channel-whatsapp:hover { background: #128c4a; }
+.contact .contact-bottom { margin-top: 40px; }
+
+@media (max-width: 600px) {
+  .contact-lead { margin-top: 14px; }
+  .contact-availability { font-size: 12px; }
+  .contact-email-row { margin-top: 26px; gap: 14px; }
+  .copy-email { font-size: 12px; }
+  .contact-channels { margin-top: 22px; gap: 8px; }
+  .channel { min-height: 44px; padding: 8px 16px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-email.is-copied { animation: none; }
+}
+
+/* ---------- Certificates viewer ---------- */
+.certificate-preview { width: 100%; cursor: zoom-in; }
+.certificate-preview img { transition: transform 450ms cubic-bezier(.2, .7, .2, 1); }
+.certificate-preview:hover img { transform: translateY(-4px) scale(1.03); }
+.certificate-card { transition: transform 300ms ease; }
+.certificate-dialog { width: min(980px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 22px; border: 0; border-radius: 18px; background: white; color: black; }
+.certificate-dialog[open] { animation: dialog-in 320ms cubic-bezier(.2, .7, .2, 1); }
+.certificate-dialog::backdrop { background: rgb(30 10 20 / 72%); backdrop-filter: blur(4px); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.certificate-dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.certificate-dialog-heading h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.4px; }
+.certificate-close { flex-shrink: 0; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 16px; border: 1px solid #bbb; border-radius: 30px; background: white; font-size: 13px; }
+.certificate-close span { font-size: 22px; line-height: 1; }
+.certificate-stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 16px; align-items: center; margin-top: 16px; padding: 18px; border-radius: 12px; background: #f6f4f5; }
+.certificate-stage img { width: 100%; max-height: calc(100dvh - 300px); object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 12%)); animation: certificate-in 360ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes certificate-in { from { opacity: 0; transform: scale(.96); } }
+.certificate-nav { background: white; }
+.certificate-dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 16px; }
+.certificate-dialog-actions .button { font-size: 14px; gap: 14px; }
+@media (max-width: 600px) {
+  .certificate-dialog { padding: 16px; }
+  .certificate-dialog-heading h3 { font-size: 18px; }
+  .certificate-stage { grid-template-columns: 1fr 1fr; padding: 12px; gap: 10px; }
+  .certificate-stage img { grid-column: 1 / -1; grid-row: 1; max-height: calc(100dvh - 330px); }
+  .certificate-nav { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .certificate-dialog[open], .certificate-stage img { animation: none; }
+}

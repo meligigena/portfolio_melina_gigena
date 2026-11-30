@@ -1,0 +1,106 @@
+/* ---------- About: skill explorer ---------- */
+.skills { align-self: start; }
+.skills-hint { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 12px; color: var(--muted); }
+.skills-hint .icon { width: 16px; height: 16px; color: var(--pink-deep); }
+.skills .skill-area { padding-block: 14px; border-bottom: 1px solid var(--line); }
+.skills .skill-area:first-of-type { border-top: 1px solid var(--line); }
+.skill-area h3 { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0; margin-bottom: 10px; }
+.skill-area h3 .icon { width: 19px; height: 19px; color: var(--pink-deep); }
+.skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-chip { position: relative; min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 100px; background: white; font-size: 12.5px; transition: background 180ms, border-color 180ms, color 180ms, transform 180ms; }
+.skill-chip.has-projects { padding-right: 22px; }
+.skill-chip.has-projects::after { content: ''; position: absolute; top: 50%; right: 10px; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--pink-deep); }
+.skill-chip:hover { border-color: var(--pink-deep); background: var(--pink-soft); transform: translateY(-1px); }
+.skill-chip[aria-pressed='true'] { background: black; border-color: black; color: white; }
+.skill-chip[aria-pressed='true']::after { background: var(--pink); }
+.skill-detail { min-height: 112px; margin-top: 18px; padding: 18px 20px; border-radius: 14px; background: var(--pink-soft); }
+.skill-detail-empty { font-size: 13px; color: var(--muted); }
+.skill-detail-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.5px; }
+.skill-detail-caption { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.skill-projects { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.skill-projects button { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 14px; border: 1px solid black; border-radius: 100px; background: white; font-size: 13px; font-weight: 500; text-align: left; transition: background 180ms, color 180ms; }
+.skill-projects button .icon { width: 15px; height: 15px; transition: transform 200ms; }
+.skill-projects button:hover { background: black; color: white; }
+.skill-projects button:hover .icon { transform: translateX(3px); }
+
+/* ---------- About: journey timeline ---------- */
+.journey { grid-column: 1 / -1; padding-top: 38px; border-top: 1px solid var(--line); }
+.journey-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 34px; }
+.journey-heading h3 { font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 36px); font-weight: 600; letter-spacing: -1px; }
+.journey-heading p { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.journey-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.journey-filters button { min-height: 40px; padding: 7px 15px; border: 1px solid rgb(0 0 0 / 22%); border-radius: 100px; background: transparent; font-size: 12px; transition: background 180ms, color 180ms; }
+.journey-filters button:hover { background: var(--pink-soft); }
+.journey-filters button[aria-pressed='true'] { background: black; border-color: black; color: white; }
+.journey-track { position: relative; --period: 190px; --rail: 46px; }
+.journey-line { position: absolute; top: 8px; bottom: 8px; left: calc(var(--period) + var(--rail) / 2 - 1px); width: 2px; background: var(--line); border-radius: 2px; }
+.journey-line-fill { position: absolute; inset: 0; background: var(--pink-deep); transform-origin: top; border-radius: 2px; }
+.journey-list { display: grid; gap: 30px; }
+.journey-item { display: grid; grid-template-columns: var(--period) var(--rail) minmax(0, 1fr); align-items: start; }
+.journey-period { padding-top: 8px; padding-right: 18px; text-align: right; font-size: 13px; font-weight: 500; color: var(--pink-deep); }
+.journey-dot { position: relative; z-index: 1; display: grid; place-items: center; justify-self: center; width: 34px; height: 34px; border-radius: 50%; background: white; border: 2px solid var(--pink-deep); color: var(--pink-deep); }
+.journey-item.is-study .journey-dot { background: var(--pink); border-color: var(--pink); color: black; }
+.journey-dot .icon { width: 16px; height: 16px; }
+.journey-body { max-width: 640px; padding: 4px 0 0 14px; }
+.journey-type { display: inline-block; margin-bottom: 6px; font-size: 10px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+.journey-body h4 { font-size: 18px; font-weight: 600; }
+.journey-role { margin-top: 3px; font-size: 13px; }
+.journey-description { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.journey-related { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 10px; padding: 6px 14px; border: 1px solid var(--pink-deep); border-radius: 100px; background: white; color: var(--pink-deep); font-size: 12px; font-weight: 500; transition: background 180ms, color 180ms; }
+.journey-related .icon { width: 14px; height: 14px; transition: transform 200ms; }
+.journey-related:hover { background: var(--pink-deep); color: white; }
+.journey-related:hover .icon { transform: translateX(3px); }
+
+/* ---------- Projects: hover, spotlight, illustrated covers ---------- */
+.project-cover { overflow: hidden; }
+.project-cover img { transition: transform 700ms cubic-bezier(.2, .7, .2, 1); }
+.project-card { transition: box-shadow 300ms ease; }
+@media (hover: hover) {
+  .project-card:hover { box-shadow: 0 30px 50px -24px rgb(111 42 68 / 40%), 0 10px 20px -12px rgb(111 42 68 / 20%); }
+  .project-card:hover .project-cover img { transform: scale(1.045); }
+}
+.project-link .icon { transition: transform 220ms ease; }
+.project-link:hover { text-decoration: none; }
+.project-link:hover .icon { transform: translate(2px, -2px); }
+.project-detail-link:hover .icon { transform: translateX(4px); }
+.project-card.is-spotlight { animation: project-spotlight 1.8s ease; }
+@keyframes project-spotlight { 0%, 100% { outline: 3px solid transparent; outline-offset: 2px; } 20%, 65% { outline: 3px solid var(--pink-deep); outline-offset: 6px; } }
+.project-status.is-upcoming { display: inline-flex; align-items: center; gap: 6px; border-style: dashed; }
+.project-status.is-upcoming::before { content: ''; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--pink-deep); }
+.project-card.is-upcoming { border-style: dashed; }
+.code-cover-frame { background: #1d1b22; }
+.code-cover { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: min(78%, 360px); }
+.code-cover span { padding: 8px 14px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 8px; color: white; font-size: 12px; background: rgb(255 255 255 / calc(.04 + var(--layer) * .05)); margin-left: calc(var(--layer) * 18px); }
+.code-cover code { margin-top: 6px; color: var(--pink); font-size: 11px; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+.chart-cover-frame { background: linear-gradient(160deg, #fff7d9, #fde7ef); }
+.chart-cover { display: flex; align-items: flex-end; gap: 10px; height: 62%; width: min(70%, 320px); padding-bottom: 6px; border-bottom: 1.5px solid rgb(0 0 0 / 25%); }
+.chart-cover span { flex: 1; height: var(--height); border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #f2c811, #e0a000); transform-origin: bottom; animation: chart-grow 1.2s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--index) * 90ms); }
+.chart-cover span:nth-child(2n) { background: linear-gradient(180deg, #e9a4bf, var(--pink-deep)); }
+@keyframes chart-grow { from { transform: scaleY(0); } }
+
+/* ---------- Page transitions (cross-document view transitions) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 380ms; }
+::view-transition-group(*) { animation-duration: 520ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
+@media (max-width: 800px) {
+  .journey-track { --period: 120px; --rail: 40px; }
+}
+@media (max-width: 600px) {
+  .skill-chip { font-size: 12px; min-height: 36px; }
+  .journey-track { --period: 0px; --rail: 36px; }
+  .journey-item { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .journey-period { grid-column: 2; grid-row: 1; padding: 6px 0 0 12px; text-align: left; font-size: 12px; }
+  .journey-dot { grid-column: 1; grid-row: 1 / span 2; width: 30px; height: 30px; }
+  .journey-body { grid-column: 2; padding-left: 12px; }
+  .journey-line { left: calc(var(--rail) / 2 - 1px); }
+  .journey-body h4 { font-size: 16px; }
+  .journey-description { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .chart-cover span { animation: none; }
+  .project-card.is-spotlight { animation: none; outline: 3px solid var(--pink-deep); outline-offset: 6px; }
+}
+.academic-strip dd .academic-value { font-size: inherit; font-weight: inherit; color: inherit; display: inline; }
+.skill-detail { min-height: 0; margin-top: 12px; padding: 14px 16px; }

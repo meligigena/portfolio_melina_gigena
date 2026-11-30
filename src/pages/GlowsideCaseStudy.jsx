@@ -44,7 +44,7 @@ export default function GlowsideCaseStudy() {
           </div>
           <a className="text-link gs-hero-access" href="#acceso">Usuario y contraseña de prueba <Icon name="down" /></a>
         </div>
-        <div className="cs-hero-visual gs-hero-visual"><CaseStudyFigure capture={siteCaptures.home} priority /><span className="cs-visual-note"><Icon name="spark" /> Sitio + reservas + panel</span></div>
+        <div className="cs-hero-visual gs-hero-visual"><CaseStudyFigure capture={siteCaptures.home} priority transitionName="cover-glowside" /><span className="cs-visual-note"><Icon name="spark" /> Sitio + reservas + panel</span></div>
         <div className="cs-project-facts">
           <dl><div><dt>Mi participación</dt><dd>Diseño, frontend, lógica de reservas y panel de administración</dd></div><div><dt>El desafío</dt><dd>Que reservar sea simple para el paciente sin perder el control de la agenda</dd></div></dl>
           <ul className="project-technologies" aria-label="Tecnologías del proyecto">{glowside.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>

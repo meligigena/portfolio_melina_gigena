@@ -12,8 +12,8 @@ import generation from '../assets/projects/invitation/menu1.png';
 import slides from '../assets/projects/invitation/05_presentacion_slides.png';
 
 export const invitation = {
-  title: 'Invitación digital interactiva — XV Mía Jazmín',
-  description: 'Una experiencia web personalizada que combina animaciones, confirmación de asistencia y automatización de datos con Google Workspace.',
+  title: { es: 'Invitación digital interactiva — XV Mía Jazmín', en: 'Interactive digital invitation — Mía Jazmín’s quinceañera' },
+  description: { es: 'Una experiencia web personalizada que combina animaciones, confirmación de asistencia y automatización de datos con Google Workspace.', en: 'A custom web experience that combines animation, RSVP and data automation with Google Workspace.' },
   demoURL: 'https://invitacion-15s-mia-jazmin.vercel.app/demo',
   detailPath: '/proyectos/invitacion-xv',
   technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Google Apps Script', 'Google Sheets', 'Google Slides'],

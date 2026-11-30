@@ -6,6 +6,7 @@ import IntegrationFlow from '../components/IntegrationFlow';
 import CaseStudySequence from '../components/CaseStudySequence';
 import useCaseStudyAnimation from '../animations/useCaseStudyAnimation';
 import { invitation, demoCaptures, workspaceCaptures, formFeatures, messageSteps, guestActions } from '../content/invitationCaseStudy';
+import { pick } from '../i18n/language';
 import '../styles/project-detail.css';
 
 function DemoLink() {
@@ -21,7 +22,7 @@ export default function InvitationCaseStudy() {
     const description = document.querySelector('meta[name="description"]');
     const previousDescription = description?.content;
     document.title = 'XV Mía Jazmín — Caso de estudio | Melina Gigena';
-    if (description) description.content = invitation.description;
+    if (description) description.content = pick('es', invitation.description);
     return () => {
       document.title = previousTitle;
       if (description) description.content = previousDescription;
@@ -36,13 +37,13 @@ export default function InvitationCaseStudy() {
         <div className="cs-hero-copy">
           <a className="text-link cs-back" href="/#proyectos"><Icon name="arrow" /> Volver al portfolio</a>
           <p className="cs-availability"><span /> Demo disponible</p>
-          <h1 id="case-title">{invitation.title}</h1>
+          <h1 id="case-title">{pick('es', invitation.title)}</h1>
           <p className="cs-lead">Una invitación que conecta diseño, personas y datos.</p>
           <p className="cs-introduction">Desarrollé una experiencia web a medida y conecté las confirmaciones con herramientas para organizar invitados y transformar sus mensajes en una presentación.</p>
           <div className="cs-hero-actions"><DemoLink /><a className="text-link" href="#integracion">Explorar la integración <Icon name="down" /></a></div>
           <p className="cs-demo-note">Demostración pública del proyecto. Los datos e importes de la demo son ilustrativos.</p>
         </div>
-        <div className="cs-hero-visual"><CaseStudyFigure capture={demoCaptures.desktop} priority /><span className="cs-visual-note"><Icon name="spark" /> Una experiencia hecha a medida</span></div>
+        <div className="cs-hero-visual"><CaseStudyFigure capture={demoCaptures.desktop} priority transitionName="cover-invitacion" /><span className="cs-visual-note"><Icon name="spark" /> Una experiencia hecha a medida</span></div>
         <div className="cs-project-facts">
           <dl><div><dt>Mi participación</dt><dd>Diseño visual, frontend e integraciones</dd></div><div><dt>El desafío</dt><dd>Conectar la experiencia del invitado con la gestión del evento</dd></div></dl>
           <ul className="project-technologies" aria-label="Tecnologías del proyecto">{invitation.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>

@@ -1,6 +1,6 @@
 import { gsap, useGSAP } from './gsap';
 
-export default function useSpecialtyRotation(root) {
+export default function useSpecialtyRotation(root, language) {
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
@@ -30,5 +30,5 @@ export default function useSpecialtyRotation(root) {
       };
     });
     return () => media.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [language], revertOnUpdate: true });
 }

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Icon from './Icon';
 
-export default function CaseStudyFigure({ capture, className = '', priority = false }) {
+export default function CaseStudyFigure({ capture, className = '', priority = false, transitionName }) {
   const dialog = useRef(null);
   const imageViewport = useRef(null);
   const titleId = useId();
@@ -30,7 +30,7 @@ export default function CaseStudyFigure({ capture, className = '', priority = fa
 
   return <figure className={`cs-figure ${className}`} style={{ '--capture-width': `${sourceWidth}px` }}>
     <button type="button" className="cs-figure-trigger" onClick={expand} aria-label={`Ampliar ${capture.title}`} aria-haspopup="dialog">
-      <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
+      <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} style={transitionName ? { viewTransitionName: transitionName } : undefined} />
       <span className="cs-expand" aria-hidden="true"><Icon name="diagonal" /> Ampliar</span>
     </button>
     <figcaption>{capture.caption}</figcaption>
