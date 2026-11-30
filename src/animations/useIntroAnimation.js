@@ -10,19 +10,6 @@ export default function useIntroAnimation(root) {
         .from('.portrait-frame', { y: 26, rotation: 3, scale: 0.97, duration: 2.3, ease: 'power2.out' }, 'entrance')
         .from('.portrait-note', { x: 12, y: 14, rotation: 2 }, 'entrance+=0.12')
         .from('.academic-strip > div', { y: 14, stagger: 0.09, duration: 0.65 }, 'entrance+=0.2');
-
-      // Count the grade average up once the strip is on screen; the final text is already in the DOM.
-      root.current.querySelectorAll('.academic-value[data-count]').forEach((element) => {
-        const target = Number(element.dataset.count);
-        const final = element.textContent;
-        const counter = { value: 0 };
-        gsap.to(counter, {
-          value: target, duration: 1.3, ease: 'power2.out', delay: 0.35,
-          onStart: () => { element.textContent = '0,0'; },
-          onUpdate: () => { element.textContent = counter.value.toFixed(1).replace('.', final.includes(',') ? ',' : '.'); },
-          onComplete: () => { element.textContent = final; },
-        });
-      });
     });
 
     // Gentle 3D tilt of the portrait that follows the pointer (mouse only).

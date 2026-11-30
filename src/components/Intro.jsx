@@ -5,6 +5,7 @@ import useIntroAnimation from '../animations/useIntroAnimation';
 import { useLanguage } from '../i18n/language';
 import Icon from './Icon';
 import SpecialtyRotation from './SpecialtyRotation';
+import CountUp from './CountUp';
 
 export default function Intro() {
   const root = useRef(null);
@@ -37,7 +38,7 @@ export default function Intro() {
     <dl className="academic-strip">
       {profile.academic.map((item, index) => <div key={index}>
         <dt>{t(item.label)}</dt>
-        <dd><span className="academic-value" data-count={item.count}>{t(item.value)}</span> <span>· {t(item.detail)}</span></dd>
+        <dd>{item.count ? <CountUp className="academic-value" value={item.count} /> : <span className="academic-value">{t(item.value)}</span>} <span>· {t(item.detail)}</span></dd>
       </div>)}
     </dl>
   </section>;

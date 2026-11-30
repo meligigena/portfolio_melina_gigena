@@ -53,9 +53,15 @@ export default function ProjectGallery({ items = projects, upcoming = upcomingPr
     const mode = section.dataset.mode;
     if (mode === 'pinned') controls.current?.select(index);
     else {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (mode === 'native') controls.current?.select(index);
-      else card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Move the carousel first without animation, then scroll the page smoothly to the card.
+      if (mode === 'native') controls.current?.select(index, 'instant');
+      // A tween survives ScrollTrigger refreshes (e.g. lazy images loading) that cancel native smooth scrolling.
+      const box = card.getBoundingClientRect();
+      const target = Math.max(0, window.scrollY + box.top - (window.innerHeight - Math.min(box.height, window.innerHeight)) / 2);
+      const position = { y: window.scrollY };
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) window.scrollTo({ top: target, behavior: 'instant' });
+      else gsap.to(position, { y: target, duration: 0.8, ease: 'power2.inOut', onUpdate: () => window.scrollTo({ top: position.y, behavior: 'instant' }) });
     }
     card?.classList.remove('is-spotlight');
     requestAnimationFrame(() => card?.classList.add('is-spotlight'));

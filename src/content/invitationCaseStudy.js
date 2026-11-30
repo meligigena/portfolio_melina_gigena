@@ -21,75 +21,75 @@ export const invitation = {
 };
 
 export const demoCaptures = {
-  desktop: { src: desktop, width: 2880, height: 1800, pixelRatio: 2, title: 'Apertura de la invitación', alt: 'Captura real de la demo: sobre plateado sobre fondo negro, nombre Mía Jazmín y esferas de disco.', caption: 'El recorrido empieza con un sobre que se abre al tocarlo.' },
-  mobile: { src: mobile, width: 780, height: 1688, pixelRatio: 2, title: 'Invitación en mobile', alt: 'La apertura de la invitación adaptada a una pantalla de teléfono.', caption: 'La misma identidad visual, adaptada a una pantalla táctil.' },
-  calendar: { src: calendar, width: 752, height: 1644, pixelRatio: 2, title: 'Calendario de la demo', alt: 'Calendario plateado de la demo con el día del evento destacado.', caption: 'Fecha, calendario y detalles del evento dentro del recorrido vertical.' },
-  music: { src: music, width: 2850, height: 1182, pixelRatio: 2, title: 'Reproductor de música', alt: 'Reproductor de la demo con forma de disco de vinilo plateado y un botón de reproducción.', caption: 'La música se inicia con una acción del invitado.' },
-  form: { src: form, width: 1240, height: 1738, pixelRatio: 2, title: 'Formulario de asistencia', alt: 'Formulario vacío de la demo: cantidad de personas, nombre, apellido, edad, alimentación, canción y mensaje.', caption: 'Captura real del formulario de la demo, sin datos personales cargados.' },
+  desktop: { src: desktop, width: 2880, height: 1800, pixelRatio: 2, title: { es: 'Apertura de la invitación', en: 'Invitation opening' }, alt: { es: 'Captura real de la demo: sobre plateado sobre fondo negro, nombre Mía Jazmín y esferas de disco.', en: 'Real demo screenshot: silver envelope on black, the name Mía Jazmín and disco balls.' }, caption: { es: 'El recorrido empieza con un sobre que se abre al tocarlo.', en: 'The journey starts with an envelope that opens on tap.' } },
+  mobile: { src: mobile, width: 780, height: 1688, pixelRatio: 2, title: { es: 'Invitación en mobile', en: 'Invitation on mobile' }, alt: { es: 'La apertura de la invitación adaptada a una pantalla de teléfono.', en: 'The invitation opening adapted to a phone screen.' }, caption: { es: 'La misma identidad visual, adaptada a una pantalla táctil.', en: 'The same visual identity, adapted to a touch screen.' } },
+  calendar: { src: calendar, width: 752, height: 1644, pixelRatio: 2, title: { es: 'Calendario de la demo', en: 'Demo calendar' }, alt: { es: 'Calendario plateado de la demo con el día del evento destacado.', en: 'Silver demo calendar with the event day highlighted.' }, caption: { es: 'Fecha, calendario y detalles del evento dentro del recorrido vertical.', en: 'Date, calendar and event details within the vertical flow.' } },
+  music: { src: music, width: 2850, height: 1182, pixelRatio: 2, title: { es: 'Reproductor de música', en: 'Music player' }, alt: { es: 'Reproductor de la demo con forma de disco de vinilo plateado y un botón de reproducción.', en: 'Demo player shaped like a silver vinyl record with a play button.' }, caption: { es: 'La música se inicia con una acción del invitado.', en: 'Music starts when the guest chooses to play it.' } },
+  form: { src: form, width: 1240, height: 1738, pixelRatio: 2, title: { es: 'Formulario de asistencia', en: 'RSVP form' }, alt: { es: 'Formulario vacío de la demo: cantidad de personas, nombre, apellido, edad, alimentación, canción y mensaje.', en: 'Empty demo form: number of people, first name, last name, age, dietary needs, song and message.' }, caption: { es: 'Captura real del formulario de la demo, sin datos personales cargados.', en: 'Real screenshot of the demo form, with no personal data.' } },
 };
 
 // Approved fictional demonstration data. Preserve the supplied PNGs unchanged.
 export const workspaceCaptures = {
   confirmations: {
     src: confirmations, width: 1484, height: 555,
-    title: 'Registro de confirmaciones',
-    alt: 'Google Sheets con invitados organizados por grupo, nombre, estado de pago, tipo de invitación, alimentación, canción y mensaje. Registros ficticios de demostración.',
-    caption: 'Registro de confirmaciones enviado desde la web: cada invitado conserva su grupo y sus preferencias. Datos ficticios.',
+    title: { es: 'Registro de confirmaciones', en: 'RSVP log' },
+    alt: { es: 'Google Sheets con invitados organizados por grupo, nombre, estado de pago, tipo de invitación, alimentación, canción y mensaje. Registros ficticios de demostración.', en: 'Google Sheets with guests organized by group, name, payment status, invitation type, dietary needs, song and message. Fictional demo records.' },
+    caption: { es: 'Registro de confirmaciones enviado desde la web: cada invitado conserva su grupo y sus preferencias. Datos ficticios.', en: 'RSVPs sent from the site: each guest keeps their group and preferences. Fictional data.' },
   },
   statistics: {
     src: statistics, width: 1461, height: 438,
-    title: 'Panel de estadísticas',
-    alt: 'Panel de Google Sheets con totales de confirmaciones y asistentes, pagos, tipos de invitación y requerimientos alimentarios de la demostración.',
-    caption: 'Indicadores y distribuciones para consultar la organización del evento. Las cifras corresponden a la demostración.',
+    title: { es: 'Panel de estadísticas', en: 'Statistics dashboard' },
+    alt: { es: 'Panel de Google Sheets con totales de confirmaciones y asistentes, pagos, tipos de invitación y requerimientos alimentarios de la demostración.', en: 'Google Sheets dashboard with demo totals for RSVPs and attendees, payments, invitation types and dietary requirements.' },
+    caption: { es: 'Indicadores y distribuciones para consultar la organización del evento. Las cifras corresponden a la demostración.', en: 'Indicators and breakdowns to track event planning. Figures come from the demo.' },
   },
   selection: {
     src: selection, width: 1176, height: 397,
-    title: 'Selección de mensajes',
-    alt: 'Google Sheets con casillas para incluir mensajes en la presentación, remitentes ficticios, grupos y fechas de registro.',
-    caption: 'Las casillas de “Incluir en presentación” permiten elegir qué mensajes se utilizarán. Datos ficticios.',
+    title: { es: 'Selección de mensajes', en: 'Message selection' },
+    alt: { es: 'Google Sheets con casillas para incluir mensajes en la presentación, remitentes ficticios, grupos y fechas de registro.', en: 'Google Sheets with checkboxes to include messages in the slideshow, fictional senders, groups and dates.' },
+    caption: { es: 'Las casillas de “Incluir en presentación” permiten elegir qué mensajes se utilizarán. Datos ficticios.', en: 'The “Include in slideshow” checkboxes choose which messages are used. Fictional data.' },
   },
   generation: {
     src: generation, width: 1163, height: 102, focusX: 1,
-    title: 'Generación de presentaciones',
-    alt: 'Google Sheets con el menú Mensajes para Mía abierto y la opción Generar presentación de mensajes. Captura del menú, sin la tabla de mensajes.',
-    caption: 'Mensajes para Mía → Generar presentación de mensajes. Una acción del menú inicia el proceso.',
+    title: { es: 'Generación de presentaciones', en: 'Slideshow generation' },
+    alt: { es: 'Google Sheets con el menú Mensajes para Mía abierto y la opción Generar presentación de mensajes. Captura del menú, sin la tabla de mensajes.', en: 'Google Sheets with the Messages for Mía menu open and the Generate message slideshow option. Menu only, without the message table.' },
+    caption: { es: 'Mensajes para Mía → Generar presentación de mensajes. Una acción del menú inicia el proceso.', en: 'Messages for Mía → Generate message slideshow. One menu action starts the process.' },
   },
   guests: {
     src: guestMenu, width: 982, height: 167, focusX: 1,
-    title: 'Administración de invitados',
-    alt: 'Menú personalizado Administración de invitados de Google Sheets: Dar de baja a la persona seleccionada, Recuperar a la persona seleccionada y Restablecer orden por grupo.',
-    caption: 'Herramientas desarrolladas con Google Apps Script e integradas al menú de Google Sheets.',
+    title: { es: 'Administración de invitados', en: 'Guest administration' },
+    alt: { es: 'Menú personalizado Administración de invitados de Google Sheets: Dar de baja a la persona seleccionada, Recuperar a la persona seleccionada y Restablecer orden por grupo.', en: 'Custom Guest administration menu in Google Sheets: Remove selected person, Restore selected person and Reset order by group.' },
+    caption: { es: 'Herramientas desarrolladas con Google Apps Script e integradas al menú de Google Sheets.', en: 'Tools built with Google Apps Script and added to the Google Sheets menu.' },
   },
   slides: {
     src: slides, width: 1077, height: 534, focusX: 0.6,
-    title: 'Resultado en Google Slides',
-    alt: 'Presentación generada en Google Slides con un mensaje ficticio y su remitente, sobre fondo negro con estrellas y una esfera de disco.',
-    caption: 'Resultado de la automatización: una diapositiva personalizada para proyectar durante el evento. Mensaje y remitente ficticios.',
+    title: { es: 'Resultado en Google Slides', en: 'Result in Google Slides' },
+    alt: { es: 'Presentación generada en Google Slides con un mensaje ficticio y su remitente, sobre fondo negro con estrellas y una esfera de disco.', en: 'Slideshow generated in Google Slides with a fictional message and sender, on black with stars and a disco ball.' },
+    caption: { es: 'Resultado de la automatización: una diapositiva personalizada para proyectar durante el evento. Mensaje y remitente ficticios.', en: 'The automation’s result: a custom slide to project during the event. Fictional message and sender.' },
   },
 };
 
 export const messageSteps = [
-  { id: 'select', label: 'Seleccionar', icon: 'database', tool: 'Google Sheets', title: 'Elegir qué incluir', description: 'Las casillas de la planilla definen qué mensajes formarán parte de la presentación.', capture: workspaceCaptures.selection },
-  { id: 'generate', label: 'Generar', icon: 'branch', tool: 'Google Apps Script', title: 'Del menú a la automatización', description: 'En “Mensajes para Mía” se elige “Generar presentación de mensajes”. Apps Script toma la selección y construye las diapositivas.', capture: workspaceCaptures.generation, compact: true },
-  { id: 'present', label: 'Presentar', icon: 'chart', tool: 'Google Slides', title: 'El resultado, listo para proyectar', description: 'Los mensajes seleccionados se convierten en diapositivas personalizadas con el estilo visual de la invitación.', capture: workspaceCaptures.slides },
+  { id: 'select', label: { es: 'Seleccionar', en: 'Select' }, icon: 'database', tool: 'Google Sheets', title: { es: 'Elegir qué incluir', en: 'Choose what to include' }, description: { es: 'Las casillas de la planilla definen qué mensajes formarán parte de la presentación.', en: 'Spreadsheet checkboxes decide which messages go into the slideshow.' }, capture: workspaceCaptures.selection },
+  { id: 'generate', label: { es: 'Generar', en: 'Generate' }, icon: 'branch', tool: 'Google Apps Script', title: { es: 'Del menú a la automatización', en: 'From menu to automation' }, description: { es: 'En “Mensajes para Mía” se elige “Generar presentación de mensajes”. Apps Script toma la selección y construye las diapositivas.', en: 'In “Messages for Mía”, choose “Generate message slideshow”. Apps Script takes the selection and builds the slides.' }, capture: workspaceCaptures.generation, compact: true },
+  { id: 'present', label: { es: 'Presentar', en: 'Present' }, icon: 'chart', tool: 'Google Slides', title: { es: 'El resultado, listo para proyectar', en: 'Ready to project' }, description: { es: 'Los mensajes seleccionados se convierten en diapositivas personalizadas con el estilo visual de la invitación.', en: 'Selected messages become custom slides in the invitation’s visual style.' }, capture: workspaceCaptures.slides },
 ];
 
 export const guestActions = [
-  { id: 'deactivate', label: 'Dar de baja', icon: 'down', tool: 'Administración de invitados', title: 'Gestionar una baja', description: 'La acción “Dar de baja a la persona seleccionada” permite gestionar su baja desde la planilla.', capture: workspaceCaptures.guests, compact: true },
-  { id: 'recover', label: 'Recuperar invitado', icon: 'up', tool: 'Administración de invitados', title: 'Recuperar a una persona', description: 'La acción “Recuperar a la persona seleccionada” permite recuperar a alguien previamente dado de baja.', capture: workspaceCaptures.guests, compact: true },
+  { id: 'deactivate', label: { es: 'Dar de baja', en: 'Remove' }, icon: 'down', tool: { es: 'Administración de invitados', en: 'Guest administration' }, title: { es: 'Gestionar una baja', en: 'Handle a cancellation' }, description: { es: 'La acción “Dar de baja a la persona seleccionada” permite gestionar su baja desde la planilla.', en: 'The “Remove selected person” action handles a cancellation from the spreadsheet.' }, capture: workspaceCaptures.guests, compact: true },
+  { id: 'recover', label: { es: 'Recuperar invitado', en: 'Restore guest' }, icon: 'up', tool: { es: 'Administración de invitados', en: 'Guest administration' }, title: { es: 'Recuperar a una persona', en: 'Restore a person' }, description: { es: 'La acción “Recuperar a la persona seleccionada” permite recuperar a alguien previamente dado de baja.', en: 'The “Restore selected person” action brings back someone previously removed.' }, capture: workspaceCaptures.guests, compact: true },
 ];
 
 export const integrationSteps = [
-  { id: 'web', tool: 'Invitación web', action: 'Completar', icon: 'code', detail: 'El invitado completa la asistencia de su grupo y puede sumar una canción y un mensaje personalizado.' },
-  { id: 'script', tool: 'Google Apps Script', action: 'Registrar', icon: 'branch', detail: 'Recibe los datos enviados desde la web y los registra en Google Sheets. También ejecuta la generación de la presentación.' },
-  { id: 'sheets', tool: 'Google Sheets', action: 'Organizar', icon: 'database', detail: 'Centraliza invitados y grupos, tipos de invitación, estados de pago y preferencias para facilitar la administración.' },
-  { id: 'selection', tool: 'Selección de mensajes', action: 'Elegir', icon: 'layers', detail: 'Desde las casillas de la planilla se eligen los mensajes que se quieren incluir y se ejecuta la acción del menú.' },
-  { id: 'slides', tool: 'Google Slides', action: 'Presentar', icon: 'chart', detail: 'La automatización genera diapositivas personalizadas con los mensajes seleccionados, listas para proyectar durante el evento.' },
+  { id: 'web', tool: { es: 'Invitación web', en: 'Web invitation' }, action: { es: 'Completar', en: 'Fill in' }, icon: 'code', detail: { es: 'El invitado completa la asistencia de su grupo y puede sumar una canción y un mensaje personalizado.', en: 'The guest RSVPs for their group and can add a song and a personal message.' } },
+  { id: 'script', tool: 'Google Apps Script', action: { es: 'Registrar', en: 'Record' }, icon: 'branch', detail: { es: 'Recibe los datos enviados desde la web y los registra en Google Sheets. También ejecuta la generación de la presentación.', en: 'Receives the data sent from the site and records it in Google Sheets. It also runs the slideshow generation.' } },
+  { id: 'sheets', tool: 'Google Sheets', action: { es: 'Organizar', en: 'Organize' }, icon: 'database', detail: { es: 'Centraliza invitados y grupos, tipos de invitación, estados de pago y preferencias para facilitar la administración.', en: 'Centralizes guests and groups, invitation types, payment status and preferences for easier management.' } },
+  { id: 'selection', tool: { es: 'Selección de mensajes', en: 'Message selection' }, action: { es: 'Elegir', en: 'Choose' }, icon: 'layers', detail: { es: 'Desde las casillas de la planilla se eligen los mensajes que se quieren incluir y se ejecuta la acción del menú.', en: 'Spreadsheet checkboxes choose which messages to include, then the menu action runs.' } },
+  { id: 'slides', tool: 'Google Slides', action: { es: 'Presentar', en: 'Present' }, icon: 'chart', detail: { es: 'La automatización genera diapositivas personalizadas con los mensajes seleccionados, listas para proyectar durante el evento.', en: 'The automation generates custom slides with the selected messages, ready to project during the event.' } },
 ];
 
 export const formFeatures = [
-  { icon: 'layers', title: 'Una confirmación, varias personas', text: 'La cantidad elegida agrega los campos de cada invitado.' },
-  { icon: 'code', title: 'El valor depende de la edad', text: 'El formulario calcula el total a partir de las edades ingresadas.' },
-  { icon: 'database', title: 'Preferencias por invitado', text: 'Cada persona puede indicar sus requerimientos alimentarios.' },
-  { icon: 'mail', title: 'Algo más que asistencia', text: 'Una canción para la pista y un mensaje para la protagonista.' },
+  { icon: 'layers', title: { es: 'Una confirmación, varias personas', en: 'One RSVP, several people' }, text: { es: 'La cantidad elegida agrega los campos de cada invitado.', en: 'The chosen number adds fields for each guest.' } },
+  { icon: 'code', title: { es: 'El valor depende de la edad', en: 'Price depends on age' }, text: { es: 'El formulario calcula el total a partir de las edades ingresadas.', en: 'The form calculates the total from the ages entered.' } },
+  { icon: 'database', title: { es: 'Preferencias por invitado', en: 'Per-guest preferences' }, text: { es: 'Cada persona puede indicar sus requerimientos alimentarios.', en: 'Each person can state their dietary requirements.' } },
+  { icon: 'mail', title: { es: 'Algo más que asistencia', en: 'More than attendance' }, text: { es: 'Una canción para la pista y un mensaje para la protagonista.', en: 'A song for the dance floor and a message for the guest of honor.' } },
 ];

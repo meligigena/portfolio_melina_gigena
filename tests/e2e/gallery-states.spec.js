@@ -90,7 +90,8 @@ test('multiple projects keep semantic order, support keyboard selection and rebu
   }
   const data = page.getByRole('button', { name: 'Análisis de datos', exact: true });
   await data.click();
-  await expect(section).toHaveAttribute('data-mode', 'empty');
+  await expect(page.locator('.project-card')).toHaveCount(1);
+  await expect(section).toHaveAttribute('data-mode', /native|reduced/);
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
   await page.getByRole('button', { name: 'Todos', exact: true }).click();
   await expect(page.locator('.project-counter')).toHaveText('1 de 4');

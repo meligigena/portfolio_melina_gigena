@@ -12,6 +12,13 @@
     <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>Melina Gigena</title>
+    <script>
+      // Page transitions are progressive: if the browser aborts one, ignore the rejected promises.
+      for (const type of ['pageswap', 'pagereveal']) addEventListener(type, (event) => {
+        const transition = event.viewTransition;
+        if (transition) for (const promise of [transition.ready, transition.finished, transition.updateCallbackDone]) promise?.catch(() => {});
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
