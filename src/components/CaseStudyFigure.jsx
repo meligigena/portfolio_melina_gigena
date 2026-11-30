@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Icon from './Icon';
 import { useLanguage } from '../i18n/language';
 
-export default function CaseStudyFigure({ capture, className = '', priority = false, transitionName }) {
+export default function CaseStudyFigure({ capture, className = '', priority = false, transitionName, hideCaption = false }) {
   const dialog = useRef(null);
   const imageViewport = useRef(null);
   const titleId = useId();
@@ -38,7 +38,7 @@ export default function CaseStudyFigure({ capture, className = '', priority = fa
       <img src={capture.src} alt={alt} width={capture.width} height={capture.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} style={transitionName ? { viewTransitionName: transitionName } : undefined} />
       <span className="cs-expand" aria-hidden="true"><Icon name="diagonal" /> {t({ es: 'Ampliar', en: 'Enlarge' })}</span>
     </button>
-    <figcaption>{caption}</figcaption>
+    {!hideCaption && <figcaption>{caption}</figcaption>}
     <dialog ref={dialog} className="cs-image-dialog" aria-labelledby={titleId} onClose={() => setOpen(false)} onClick={(event) => {
       if (event.target === event.currentTarget) dialog.current.close();
     }}>

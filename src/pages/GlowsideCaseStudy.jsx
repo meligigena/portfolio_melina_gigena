@@ -61,7 +61,7 @@ export default function GlowsideCaseStudy() {
           </div>
           <a className="text-link gs-hero-access" href="#acceso">{t({ es: 'Usuario y contraseña de prueba', en: 'Demo username and password' })} <Icon name="down" /></a>
         </div>
-        <div className="cs-hero-visual gs-hero-visual"><CaseStudyFigure capture={siteCaptures.home} priority transitionName="cover-glowside" /><span className="cs-visual-note"><Icon name="spark" /> {t({ es: 'Sitio + reservas + panel', en: 'Site + booking + panel' })}</span></div>
+        <div className="cs-hero-visual gs-hero-visual"><CaseStudyFigure capture={siteCaptures.home} priority transitionName="cover-glowside" hideCaption /></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Diseño, frontend, lógica de reservas y panel de administración', en: 'Design, frontend, booking logic and admin panel' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Que reservar sea simple para el paciente sin perder el control de la agenda', en: 'Making booking simple for patients without losing control of the calendar' })}</dd></div></dl>
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{glowside.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>

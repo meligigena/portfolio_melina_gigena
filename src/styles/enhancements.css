@@ -52,3 +52,13 @@
 @media (prefers-reduced-motion: reduce) {
   .availability-dot::after { animation: none; }
 }
+
+/* ---------- Not found page ---------- */
+.not-found { min-height: calc(100dvh - 120px); display: flex; flex-direction: column; justify-content: center; padding-block: 120px 80px; }
+.not-found-code { display: flex; align-items: center; gap: .08em; font-family: var(--font-display); font-size: clamp(110px, 20vw, 240px); font-weight: 700; line-height: .9; letter-spacing: -.04em; }
+.not-found-code .icon { width: .62em; height: .62em; stroke-width: .9; color: var(--pink-deep); animation: not-found-spin 9s linear infinite; }
+@keyframes not-found-spin { to { transform: rotate(360deg); } }
+.not-found h1 { margin-top: 26px; font-family: var(--font-display); font-size: clamp(30px, 4vw, 52px); letter-spacing: -1.5px; }
+.not-found-text { max-width: 520px; margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.not-found-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+@media (prefers-reduced-motion: reduce) { .not-found-code .icon { animation: none; } }

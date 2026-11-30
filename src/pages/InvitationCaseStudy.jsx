@@ -50,7 +50,7 @@ export default function InvitationCaseStudy() {
           <div className="cs-hero-actions"><DemoLink /><a className="text-link" href="#integracion">{t({ es: 'Explorar la integración', en: 'Explore the integration' })} <Icon name="down" /></a></div>
           <p className="cs-demo-note">{t({ es: 'Demostración pública del proyecto. Los datos e importes de la demo son ilustrativos.', en: 'Public demo of the project. Data and amounts in the demo are illustrative.' })}</p>
         </div>
-        <div className="cs-hero-visual"><CaseStudyFigure capture={demoCaptures.desktop} priority transitionName="cover-invitacion" /><span className="cs-visual-note"><Icon name="spark" /> {t({ es: 'Una experiencia hecha a medida', en: 'A custom-made experience' })}</span></div>
+        <div className="cs-hero-visual"><CaseStudyFigure capture={demoCaptures.desktop} priority transitionName="cover-invitacion" hideCaption /></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Diseño visual, frontend e integraciones', en: 'Visual design, frontend and integrations' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Conectar la experiencia del invitado con la gestión del evento', en: 'Connecting the guest experience with event management' })}</dd></div></dl>
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{invitation.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>

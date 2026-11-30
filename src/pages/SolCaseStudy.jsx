@@ -43,7 +43,7 @@ export default function SolCaseStudy() {
           <p className="cs-introduction">{t({ es: 'Desarrollé el sitio de Sol, diseñadora gráfica, para presentar sus trabajos por cliente con formatos pensados para redes, y un panel privado para que ella misma cargue clientes, piezas y videos.', en: 'I built the site for Sol, a graphic designer, to present her work per client with formats designed for social media, plus a private panel so she can add clients, pieces and videos herself.' })}</p>
           <div className="cs-hero-actions">{visit}<a className="text-link" href="#flujo">{t({ es: 'Cómo funciona el panel', en: 'How the panel works' })} <Icon name="down" /></a></div>
         </div>
-        <div className="cs-hero-visual sol-hero-visual"><CaseStudyFigure capture={solCaptures.home} priority transitionName="cover-sol-fanara" /><span className="cs-visual-note"><Icon name="spark" /> {t({ es: 'Las piezas son de Sol; el sitio, mío', en: 'The pieces are Sol’s; the site is mine' })}</span></div>
+        <div className="cs-hero-visual sol-hero-visual"><CaseStudyFigure capture={solCaptures.home} priority transitionName="cover-sol-fanara" hideCaption /></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Frontend, animaciones, base de datos, panel de administración y despliegue', en: 'Frontend, animation, database, admin panel and deployment' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Que cada pieza se luzca con su formato y que Sol pueda actualizar todo sola', en: 'Make every piece shine in its own format and let Sol update everything on her own' })}</dd></div></dl>
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{sol.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
@@ -55,7 +55,7 @@ export default function SolCaseStudy() {
           <div className="cs-section-intro"><h2 id="overview-title">{t({ es: 'Lo que se ve', en: 'What visitors see' })}<br />{t({ es: 'y lo que lo sostiene.', en: 'and what powers it.' })}</h2><p>{t({ es: 'Una SPA en React con carga diferida para los casos y el panel, y Supabase como fuente de contenido.', en: 'A React SPA with lazy-loaded case pages and panel, and Supabase as the content source.' })}</p></div>
           <div className="gs-overview-grid">
             <article className="gs-side" data-case-reveal><span className="cs-tool-label"><Icon name="pin" /> {t({ es: 'Sitio público', en: 'Public site' })}</span><h3>{t({ es: 'Para quien visita', en: 'For visitors' })}</h3><ul>
-              <li>{t({ es: 'Diez clientes con su caso de estudio propio', en: 'Ten clients, each with its own case study' })}</li>
+              <li>{t({ es: 'Clientes con su caso de estudio propio', en: 'Clients, each with its own case study' })}</li>
               <li>{t({ es: 'Stories, posts, carruseles, catálogos, banners y videos', en: 'Stories, posts, carousels, catalogs, banners and videos' })}</li>
               <li>{t({ es: 'Recorrido horizontal con scroll en escritorio', en: 'Horizontal scroll-driven browsing on desktop' })}</li>
               <li>{t({ es: 'Videos que arrancan en silencio y se pausan fuera de pantalla', en: 'Videos start muted and pause off-screen' })}</li>

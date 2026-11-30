@@ -49,75 +49,13 @@ export const about = {
 
 // Each skill lists the project ids where it was used (see content/projects.js).
 export const skillAreas = [
-  { id: 'web', icon: 'code', title: { es: 'Desarrollo web', en: 'Web development' }, skills: [
-    { name: 'React', projects: ['glowside', 'sol-fanara'] },
-    { name: 'Next.js', projects: ['glowside'] },
-    { name: 'TypeScript', projects: ['glowside'] },
-    { name: 'JavaScript', projects: ['sol-fanara', 'invitacion'] },
-    { name: 'HTML5 y CSS3', label: { en: 'HTML5 & CSS3' }, projects: ['invitacion', 'sol-fanara', 'glowside'] },
-    { name: 'Tailwind CSS', projects: ['glowside'] },
-    { name: 'Vite', projects: ['sol-fanara'] },
-    { name: 'GSAP', projects: ['sol-fanara'] },
-  ] },
-  { id: 'backend', icon: 'layers', title: { es: 'Software y backend', en: 'Software and backend' }, skills: [
-    { name: 'C#', projects: ['academicos'] },
-    { name: 'Java', projects: [] },
-    { name: 'Python', projects: [] },
-    { name: 'Node.js', projects: ['invitacion'] },
-    { name: 'APIs REST', label: { en: 'REST APIs' }, projects: ['invitacion'] },
-    { name: 'POO y SOLID', label: { en: 'OOP & SOLID' }, projects: ['academicos'] },
-    { name: 'Arquitectura en capas', label: { en: 'Layered architecture' }, projects: ['academicos'] },
-    { name: 'Reglas de negocio', label: { en: 'Business rules' }, projects: ['glowside'] },
-  ] },
-  { id: 'data', icon: 'database', title: { es: 'Bases de datos', en: 'Databases' }, skills: [
-    { name: 'SQL', projects: ['academicos', 'sol-fanara'] },
-    { name: 'SQL Server', projects: ['academicos'] },
-    { name: 'Supabase', projects: ['sol-fanara'] },
-    { name: 'Políticas RLS', label: { en: 'RLS policies' }, projects: ['sol-fanara'] },
-    { name: 'CRUD', projects: ['academicos', 'sol-fanara'] },
-    { name: 'SQLite', projects: [] },
-  ] },
-  { id: 'bi', icon: 'chart', title: { es: 'Análisis de datos y BI', en: 'Data analysis and BI' }, skills: [
-    { name: 'Power BI', projects: ['power-bi'] },
-    { name: 'Power Query', projects: ['power-bi'] },
-    { name: 'DAX', projects: ['power-bi'] },
-    { name: 'ETL', projects: [] },
-    { name: 'Modelado de datos', label: { en: 'Data modeling' }, projects: [] },
-    { name: 'Excel', projects: [] },
-    { name: 'Google Sheets', projects: ['invitacion'] },
-  ] },
-  { id: 'tools', icon: 'branch', title: { es: 'Herramientas y automatización', en: 'Tools and automation' }, skills: [
-    { name: 'Git y GitHub', label: { en: 'Git & GitHub' }, projects: ['glowside', 'sol-fanara', 'invitacion'] },
-    { name: 'Playwright', projects: ['glowside'] },
-    { name: 'Vitest', projects: ['glowside'] },
-    { name: 'Vercel', projects: ['glowside', 'sol-fanara', 'invitacion'] },
-    { name: 'Google Apps Script', projects: ['invitacion'] },
-    { name: 'AWS', projects: [] },
-  ] },
-  { id: 'ai', icon: 'spark', title: { es: 'Desarrollo asistido por IA', en: 'AI-assisted development' }, skills: [
-    { name: 'Claude Code', projects: [] },
-    { name: 'OpenAI Codex', projects: [] },
-    { name: 'Agentes y subagentes', label: { en: 'Agents & subagents' }, projects: [] },
-    { name: 'MCP', projects: [] },
-    { name: 'Skills, Plugins y Hooks', label: { en: 'Skills, Plugins & Hooks' }, projects: [] },
-  ] },
+  { id: 'web', icon: 'code', title: { es: 'Desarrollo web', en: 'Web development' }, preview: { es: 'React, Next.js, TypeScript y Tailwind CSS', en: 'React, Next.js, TypeScript and Tailwind CSS' }, skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', { es: 'HTML5 y CSS3', en: 'HTML5 & CSS3' }, 'Tailwind CSS', 'Vite', 'GSAP', { es: 'Diseño responsive', en: 'Responsive design' }] },
+  { id: 'backend', icon: 'layers', title: { es: 'Software y backend', en: 'Software and backend' }, preview: { es: 'C#, Java, Python, Node.js y APIs REST', en: 'C#, Java, Python, Node.js and REST APIs' }, skills: ['C#', 'Java', 'Python', 'Node.js', { es: 'APIs REST', en: 'REST APIs' }, { es: 'POO', en: 'OOP' }, 'SOLID', { es: 'Arquitectura en capas', en: 'Layered architecture' }] },
+  { id: 'data', icon: 'database', title: { es: 'Bases de datos', en: 'Databases' }, preview: { es: 'SQL, SQL Server, Supabase y SQLite', en: 'SQL, SQL Server, Supabase and SQLite' }, skills: ['SQL', 'SQL Server', 'Supabase', { es: 'Políticas RLS', en: 'RLS policies' }, 'CRUD', 'SQLite', { es: 'Modelado relacional', en: 'Relational modeling' }] },
+  { id: 'bi', icon: 'chart', title: { es: 'Análisis de datos y BI', en: 'Data analysis and BI' }, preview: { es: 'Power BI, Power Query, DAX y Excel', en: 'Power BI, Power Query, DAX and Excel' }, skills: ['Power BI', 'Power Query', 'DAX', 'ETL', { es: 'Modelado de datos', en: 'Data modeling' }, 'Excel', 'Google Sheets'] },
+  { id: 'tools', icon: 'branch', title: { es: 'Herramientas y automatización', en: 'Tools and automation' }, preview: { es: 'Git, Playwright, Vercel y Apps Script', en: 'Git, Playwright, Vercel and Apps Script' }, skills: [{ es: 'Git y GitHub', en: 'Git & GitHub' }, 'Playwright', 'Vitest', 'Vercel', 'Google Apps Script', 'AWS'] },
+  { id: 'ai', icon: 'spark', title: { es: 'Desarrollo asistido por IA', en: 'AI-assisted development' }, preview: { es: 'Claude Code, Codex, agentes y MCP', en: 'Claude Code, Codex, agents and MCP' }, skills: ['Claude Code', 'OpenAI Codex', { es: 'Agentes y subagentes', en: 'Agents & subagents' }, 'MCP', { es: 'Skills, Plugins y Hooks', en: 'Skills, Plugins & Hooks' }] },
 ];
-
-// Where a skill has no project yet, explain where it comes from instead of leaving the panel empty.
-export const skillOrigins = {
-  Java: { es: 'Materias de la carrera en UTN.', en: 'University coursework at UTN.' },
-  Python: { es: 'Certificación del Consejo Profesional de Ciencias Informáticas (2022).', en: 'Certified by the Córdoba IT Professional Council (2022).' },
-  SQLite: { es: 'Proyectos académicos y de práctica.', en: 'Academic and practice projects.' },
-  ETL: { es: 'Curso de Power BI Desktop, en curso.', en: 'Power BI Desktop course, in progress.' },
-  'Modelado de datos': { es: 'Curso de Power BI Desktop y materias de la carrera.', en: 'Power BI Desktop course and university coursework.' },
-  Excel: { es: 'Uso diario en el Estudio Contable Adansia: conciliaciones, control y análisis de datos.', en: 'Daily use at Adansia accounting firm: reconciliations, data checks and analysis.' },
-  AWS: { es: 'AWS Cloud Practitioner Essentials (mayo de 2026).', en: 'AWS Cloud Practitioner Essentials (May 2026).' },
-  'Claude Code': { es: 'Desarrollo agéntico: subagentes, MCP, Skills, Hooks y AGENTS.md.', en: 'Agentic development: subagents, MCP, Skills, Hooks and AGENTS.md.' },
-  'OpenAI Codex': { es: 'Curso Completo de Codex en Udemy (octubre de 2026).', en: 'Complete Codex course on Udemy (October 2026).' },
-  'Agentes y subagentes': { es: 'Orquestación multiagente aplicada a mis proyectos.', en: 'Multi-agent orchestration applied to my projects.' },
-  MCP: { es: 'Conexión de herramientas externas a agentes de código.', en: 'Connecting external tools to coding agents.' },
-  'Skills, Plugins y Hooks': { es: 'Personalización de flujos de trabajo con agentes.', en: 'Customizing agent workflows.' },
-};
 
 export const journey = {
   title: { es: 'Mi recorrido.', en: 'My journey.' },

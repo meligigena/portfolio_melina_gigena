@@ -31,15 +31,16 @@ export default function Contact() {
       <div className="contact-heading"><h2 id="contact-title">{t({ es: 'Contacto.', en: 'Contact.' })}</h2><Icon name="spark" className="contact-spark" /></div>
       <p className="contact-lead">{t({ es: '¿Buscás a alguien con ganas de aprender y de construir soluciones? Escribime, respondo rápido.', en: 'Looking for someone eager to learn and build solutions? Drop me a line, I reply quickly.' })}</p>
       <p className="contact-availability"><span className="availability-dot" aria-hidden="true" />{t(profile.availability.role)} · {t(profile.availability.hours)}</p>
+      <div className="contact-channels">
+        <a className="channel channel-email contact-email" href={profile.links.email} target="_blank" rel="noopener noreferrer" aria-label={t({ es: `Email: escribir a ${profile.email} en Gmail (nueva pestaña)`, en: `Email: write to ${profile.email} via Gmail (new tab)` })}><Icon name="mail" /> Email</a>
+        <a className="channel channel-whatsapp" href={`${profile.links.whatsapp}?text=${whatsappText}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp</a>
+        <a className="channel channel-linkedin" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
+        <a className="channel" href={profile.links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
+      </div>
       <div className="contact-email-row">
-        <a className="contact-email" href={profile.links.email} target="_blank" rel="noopener noreferrer" aria-label={t({ es: `Escribir a ${profile.email} en Gmail (nueva pestaña)`, en: `Email ${profile.email} via Gmail (new tab)` })}>{profile.email} <Icon name="diagonal" /></a>
+        <span className="contact-address">{profile.email}</span>
         <button type="button" className={`copy-email ${copied ? 'is-copied' : ''}`} onClick={copy}>{copied ? t({ es: '¡Copiado!', en: 'Copied!' }) : t({ es: 'Copiar email', en: 'Copy email' })}</button>
         <span className="sr-only" role="status">{copied ? t({ es: 'Email copiado al portapapeles.', en: 'Email copied to clipboard.' }) : ''}</span>
-      </div>
-      <div className="contact-channels">
-        <a className="channel channel-whatsapp" href={`${profile.links.whatsapp}?text=${whatsappText}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp</a>
-        <a className="channel" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
-        <a className="channel" href={profile.links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
       </div>
       <div className="contact-bottom">
         <p><Icon name="pin" />{t(profile.location)}</p>

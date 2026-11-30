@@ -1,27 +1,5 @@
-/* ---------- About: skill explorer ---------- */
+/* ---------- About: skills ---------- */
 .skills { align-self: start; }
-.skills-hint { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 12px; color: var(--muted); }
-.skills-hint .icon { width: 16px; height: 16px; color: var(--pink-deep); }
-.skills .skill-area { padding-block: 14px; border-bottom: 1px solid var(--line); }
-.skills .skill-area:first-of-type { border-top: 1px solid var(--line); }
-.skill-area h3 { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0; margin-bottom: 10px; }
-.skill-area h3 .icon { width: 19px; height: 19px; color: var(--pink-deep); }
-.skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.skill-chip { position: relative; min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 100px; background: white; font-size: 12.5px; transition: background 180ms, border-color 180ms, color 180ms, transform 180ms; }
-.skill-chip.has-projects { padding-right: 22px; }
-.skill-chip.has-projects::after { content: ''; position: absolute; top: 50%; right: 10px; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--pink-deep); }
-.skill-chip:hover { border-color: var(--pink-deep); background: var(--pink-soft); transform: translateY(-1px); }
-.skill-chip[aria-pressed='true'] { background: black; border-color: black; color: white; }
-.skill-chip[aria-pressed='true']::after { background: var(--pink); }
-.skill-detail { min-height: 112px; margin-top: 18px; padding: 18px 20px; border-radius: 14px; background: var(--pink-soft); }
-.skill-detail-empty { font-size: 13px; color: var(--muted); }
-.skill-detail-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.5px; }
-.skill-detail-caption { margin-top: 4px; font-size: 13px; color: var(--muted); }
-.skill-projects { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.skill-projects button { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 14px; border: 1px solid black; border-radius: 100px; background: white; font-size: 13px; font-weight: 500; text-align: left; transition: background 180ms, color 180ms; }
-.skill-projects button .icon { width: 15px; height: 15px; transition: transform 200ms; }
-.skill-projects button:hover { background: black; color: white; }
-.skill-projects button:hover .icon { transform: translateX(3px); }
 
 /* ---------- About: journey timeline ---------- */
 .journey { grid-column: 1 / -1; padding-top: 38px; border-top: 1px solid var(--line); }
@@ -68,9 +46,6 @@
 .project-status.is-upcoming { display: inline-flex; align-items: center; gap: 6px; border-style: dashed; }
 .project-status.is-upcoming::before { content: ''; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--pink-deep); }
 .project-card.is-upcoming { border-style: dashed; }
-.code-cover-frame { background: #1d1b22; }
-.code-cover { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: min(78%, 360px); margin-top: -18px; }
-.code-cover span { padding: 8px 14px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 8px; color: white; font-size: 12px; background: rgb(255 255 255 / calc(.04 + var(--layer) * .05)); margin-left: calc(var(--layer) * 18px); }
 .chart-cover-frame { background: linear-gradient(160deg, #fff7d9, #fde7ef); }
 .chart-cover { display: flex; align-items: flex-end; gap: 10px; height: 62%; width: min(70%, 320px); padding-bottom: 6px; border-bottom: 1.5px solid rgb(0 0 0 / 25%); }
 .chart-cover span { flex: 1; height: var(--height); border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #f2c811, #e0a000); transform-origin: bottom; animation: chart-grow 1.2s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--index) * 90ms); }
@@ -86,7 +61,6 @@
   .journey-track { --period: 120px; --rail: 40px; }
 }
 @media (max-width: 600px) {
-  .skill-chip { font-size: 12px; min-height: 36px; }
   .journey-track { --period: 0px; --rail: 36px; }
   .journey-item { grid-template-columns: var(--rail) minmax(0, 1fr); }
   .journey-period { grid-column: 2; grid-row: 1; padding: 6px 0 0 12px; text-align: left; font-size: 12px; }
@@ -102,4 +76,3 @@
   .project-card.is-spotlight { animation: none; outline: 3px solid var(--pink-deep); outline-offset: 6px; }
 }
 .academic-strip dd .academic-value { font-size: inherit; font-weight: inherit; color: inherit; display: inline; }
-.skill-detail { min-height: 0; margin-top: 12px; padding: 14px 16px; }

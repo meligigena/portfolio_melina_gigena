@@ -30,7 +30,7 @@ export default function Intro() {
       <div className="portrait-orbit" aria-hidden="true" />
       <span className="portrait-spark" aria-hidden="true"><Icon name="asterisk" /></span>
       <figure className="portrait-frame">
-        <img src={portrait} alt="Melina Gigena" width="800" height="1067" fetchPriority="high" />
+        <img src={portrait} alt="Melina Gigena" width="786" height="1067" fetchPriority="high" />
         <figcaption><Icon name="pin" /> {t(profile.location)}</figcaption>
       </figure>
       <div className="portrait-note"><Icon name="code" /><span>{t(profile.portraitNote)[0]} <br />{t(profile.portraitNote)[1]}</span></div>

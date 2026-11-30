@@ -1,9 +1,8 @@
 import { useRef } from 'react';
-import { about } from '../content/profile';
+import { about, skillAreas } from '../content/profile';
 import useProfileReveal from '../animations/useProfileReveal';
 import { useLanguage } from '../i18n/language';
 import Icon from './Icon';
-import SkillExplorer from './SkillExplorer';
 import Journey from './Journey';
 
 export default function ProfileDetails() {
@@ -20,7 +19,12 @@ export default function ProfileDetails() {
       </ul>
       <div className="current-study"><Icon name="chart" /><div><strong>{t(about.learning.title)}</strong><p>{about.learning.course} <span className="small-tag">{t(about.learning.tag)}</span></p></div></div>
     </div>
-    <SkillExplorer />
+    <div className="skills" role="region" aria-label={t({ es: 'Habilidades', en: 'Skills' })}>
+      {skillAreas.map((area, index) => <details className="skill-area" key={area.id} open={index === 0}>
+        <summary><Icon name={area.icon} /><span><strong>{t(area.title)}</strong><span className="skill-preview">{t(area.preview)}</span></span><span className="details-toggle" aria-hidden="true" /></summary>
+        <ul className="skill-tags">{area.skills.map((skill) => <li key={t(skill)}>{t(skill)}</li>)}</ul>
+      </details>)}
+    </div>
     <Journey />
   </section>;
 }

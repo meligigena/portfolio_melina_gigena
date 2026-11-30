@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { certificates } from '../content/certificates';
 import { useLanguage } from '../i18n/language';
+import { useSmoothAnchors } from '../smoothScroll';
 
 const sections = [
   { id: 'sobre-mi', label: { es: 'Sobre mí', en: 'About' } },
@@ -22,6 +23,7 @@ export default function Header({ anchorBase = '' }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  useSmoothAnchors();
   const items = sections.filter((section) => !section.optional || certificates.length > 0);
   const sectionIds = items.map((item) => item.id).join(' ');
 

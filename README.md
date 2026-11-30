@@ -1,6 +1,6 @@
 # Portfolio de Melina Gigena
 
-Portfolio personal en español, con recorrido principal y un caso de estudio independiente. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
+Portfolio personal en español e inglés, con recorrido principal y tres casos de estudio: Glowside, Sol Fanara e invitación XV. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
 
 ## Iniciar en local
 
@@ -36,8 +36,11 @@ El build comprueba los hashes de los PDF: solo publica los certificados original
 
 ## Contenido y estructura
 
-- `src/content/profile.js`: presentación, habilidades, experiencia y enlaces.
-- `src/content/projects.js`: proyectos. Hay exactamente dos: Sol Fanara e invitación digital.
+- `src/content/profile.js`: presentación, disponibilidad, habilidades (acordeón por área), recorrido y enlaces de contacto.
+- `src/content/projects.js`: proyectos de la galería (Glowside, Sol Fanara e invitación digital) y `upcomingProjects`, que solo aparecen bajo su filtro.
+- `src/content/glowsideCaseStudy.js`, `solCaseStudy.js` e `invitationCaseStudy.js`: textos y capturas de cada caso de estudio.
+- `src/pages`: páginas de detalle y `NotFound.jsx`.
+- `src/i18n`: contexto de idioma (`language.js`) y proveedor (`LanguageProvider.jsx`).
 - `src/content/certificates.js`: certificados locales, títulos, emisores, fechas y vistas previas.
 - `src/components`: contenido semántico e interfaz.
 - `src/animations`: integración con `useGSAP`, entrada coordinada y galería con ScrollTrigger.
@@ -49,6 +52,26 @@ El build comprueba los hashes de los PDF: solo publica los certificados original
 - `tests/unit`: geometría verificada con el runner de Node, sin paquetes adicionales.
 
 Para agregar un proyecto, incorporar un objeto a `projects.js` e indicar sus categorías con `categories: ['software']`, `categories: ['data']` o ambas cuando corresponda. El campo `category` conserva la descripción visible. El recorrido se calcula con las posiciones reales de las tarjetas. Solo los objetos con URL generan un enlace; los proyectos futuros muestran su estado. El filtro inicial es Todos; Análisis de datos muestra un estado vacío hasta incorporar proyectos reales de esa categoría.
+
+## Idiomas
+
+Todo el texto visible usa la forma `{ es, en }` y se lee con `t()` desde `useLanguage()`. Los valores sin traducción (nombres propios, tecnologías) pueden ser cadenas simples. El idioma elegido se guarda en `localStorage` con la clave `portfolio-language` y actualiza `<html lang>`; sin preferencia guardada, el sitio arranca en español. Para agregar un texto nuevo basta con escribir ambas versiones en el contenido o en el componente.
+
+## Navegación
+
+Los enlaces internos (`href="#seccion"`) recorren la página con un scroll animado en lugar de saltar: `src/smoothScroll.js` intercepta los clics, ajusta la duración a la distancia y recalcula el destino en cada cuadro para no fallar con la galería fija ni con imágenes diferidas. La rueda, el tacto o el teclado cancelan el recorrido. Los enlaces para saltar contenido (`.skip-link`, `.gallery-skip`) y el movimiento reducido van directo.
+
+Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara` y `/proyectos/invitacion-xv` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
+
+## Vista previa al compartir
+
+`public/og-image.jpg` (1200 × 630) es la imagen que muestran LinkedIn, WhatsApp y otras redes al pegar el enlace; las etiquetas Open Graph y Twitter están en `index.html`. Se generó a partir de la foto y las fuentes del sitio. Si cambian la foto o la disponibilidad, conviene regenerarla.
+
+## Capturas de los casos de estudio
+
+- Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
+- Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
+- Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.
 
 ## Galería
 
@@ -66,7 +89,7 @@ Perfil, habilidades, experiencia, proyectos, certificados y contacto tienen entr
 
 ## Procedencia de assets
 
-- Foto: derivada de `assets/foto_cv/foto_cv.JPEG`, orientada y comprimida a WebP.
+- Foto: derivada de `assets/foto_cv/foto_cv.JPEG`, orientada, recortada (786 × 1067, sin la franja del borde derecho) y comprimida a WebP.
 - Portada de Sol Fanara: captura real del título Portfolio del home, tomada con Playwright el 19 de octubre de 2026. El sitio y sus servicios no se modificaron.
 - Invitación XV Mía Jazmín: capturas reales de la demo pública `https://invitacion-15s-mia-jazmin.vercel.app/demo`, obtenidas con Playwright el 27 de octubre de 2026. El detalle utiliza nuevas capturas PNG con `deviceScaleFactor: 2`: apertura desktop (2880×1800), apertura mobile (780×1688), calendario (752×1644), reproductor (2850×1182) y formulario vacío (1240×1738). Sus archivos terminan en `@2x.png`; se recomprimieron sin pérdida, conservando los mismos píxeles. Solo se abrieron el sobre y el formulario; se bloquearon solicitudes distintas de GET y conexiones con Google Apps Script. La portada de la galería conserva el JPEG anterior. El proyecto externo no se modificó.
 - Certificados: los cuatro PDF de `assets/certificados`, importados individualmente. Las miniaturas WebP provienen de sus primeras páginas, renderizadas con herramientas ya disponibles en el entorno; no requieren un visor PDF en la aplicación.
@@ -102,7 +125,7 @@ Verificación del 27 de octubre de 2026: `npm run build`, `npm run lint` y las s
 
 Los certificados se visualizan y descargan desde archivos locales incluidos en el build. Agregar o cambiar certificados requiere actualizar sus datos y volver a generar el build. Supabase, autenticación, subida desde la web y panel privado quedan para una iteración posterior.
 
-La configuración utiliza Vercel con Node 24.x y salida `dist`. El contacto abre la redacción de Gmail en una pestaña nueva con el destinatario precargado; también ofrece GitHub y LinkedIn, sin formulario ni backend.
+La configuración utiliza Vercel con Node 24.x y salida `dist`. El contacto ofrece botones de Email (abre la redacción de Gmail en una pestaña nueva), WhatsApp con un mensaje precargado, LinkedIn y GitHub, además de copiar el email; no hay formulario ni backend.
 
 ### Publicación en el portfolio existente
 

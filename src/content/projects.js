@@ -34,7 +34,6 @@ export const projects = [
     category: { es: 'Desarrollo web', en: 'Web development' },
     status: { es: 'Publicado', en: 'Live' },
     description: { es: 'Un portfolio web interactivo para presentar trabajos de diseño gráfico.', en: 'An interactive web portfolio to showcase graphic design work.' },
-    contribution: { es: 'Frontend responsive y panel de administración con Supabase Database, Auth y Storage, operaciones CRUD y políticas RLS. Despliegue en Vercel.', en: 'Responsive frontend and admin panel with Supabase Database, Auth and Storage, CRUD operations and RLS policies. Deployed on Vercel.' },
     technologies: ['React', 'Vite', 'JavaScript', 'GSAP/ScrollTrigger', 'Supabase', 'Vercel'],
     url: 'https://solfanara.com',
     detailURL: '/proyectos/sol-fanara',
@@ -58,19 +57,6 @@ export const projects = [
     coverClass: 'invitation-demo-cover',
     coverWidth: 1440,
     coverHeight: 900,
-  },
-  {
-    id: 'academicos',
-    categories: ['software'],
-    title: { es: 'Sistemas académicos con C# y SQL Server', en: 'Academic systems with C# and SQL Server' },
-    category: { es: 'Proyecto académico · UTN', en: 'Academic project · UTN' },
-    status: { es: 'Académico', en: 'Academic' },
-    description: { es: 'Aplicaciones conectadas a bases de datos relacionales, desarrolladas durante la carrera.', en: 'Applications connected to relational databases, built during my degree.' },
-    contribution: { es: 'Programación orientada a objetos, principios SOLID, arquitectura en capas y operaciones CRUD sobre SQL Server.', en: 'Object-oriented programming, SOLID principles, layered architecture and CRUD operations on SQL Server.' },
-    technologies: ['C#', 'SQL Server', { es: 'POO', en: 'OOP' }, 'SOLID', { es: 'Arquitectura en capas', en: 'Layered architecture' }],
-    coverType: 'code',
-    coverLabel: { es: 'Arquitectura en capas', en: 'Layered architecture' },
-    note: { es: 'Código de uso académico, sin demo pública.', en: 'Academic code, no public demo.' },
   },
 ];
 

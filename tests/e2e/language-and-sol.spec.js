@@ -25,6 +25,9 @@ test('Sol Fanara case study shows real captures and interactive explanations', a
   await page.goto('/proyectos/sol-fanara');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Portfolio de Sol Fanara', { timeout: 15000 });
   await expect(page).toHaveTitle('Sol Fanara — Caso de estudio | Melina Gigena');
+  await expect(page.locator('.cs-hero figcaption')).toHaveCount(0);
+  await expect(page.getByText(/Diez clientes|Las piezas son de Sol/)).toHaveCount(0);
+  await expect(page.getByText('Clientes con su caso de estudio propio')).toBeVisible();
   await expect(page.getByRole('link', { name: /Visitar solfanara.com/ }).first()).toHaveAttribute('href', 'https://solfanara.com');
   await page.getByRole('tablist', { name: 'Explorar los formatos' }).getByRole('tab', { name: /Catálogos/ }).click();
   await expect(page.getByRole('button', { name: 'Ampliar Catálogos de Aqualand' })).toBeVisible();
@@ -40,4 +43,25 @@ test('Sol Fanara case study shows real captures and interactive explanations', a
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
+});
+
+test('unknown addresses show the custom not-found page', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/esta-pagina-no-existe');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página no existe.');
+  await expect(page).toHaveTitle('Página no encontrada | Melina Gigena');
+  await page.getByRole('link', { name: 'Volver al inicio' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('#projects-title')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('share preview tags point to the published image', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://portfolio-melina-gigena.vercel.app/og-image.jpg');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  const image = await request.get('/og-image.jpg');
+  expect(image.ok()).toBe(true);
+  expect(image.headers()['content-type']).toContain('image/jpeg');
 });
