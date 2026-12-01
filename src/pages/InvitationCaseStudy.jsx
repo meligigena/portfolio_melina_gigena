@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import Icon from '../components/Icon';
+import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
 import HeroHighlight from '../components/HeroHighlight';
 import IntegrationFlow from '../components/IntegrationFlow';
@@ -54,7 +55,7 @@ export default function InvitationCaseStudy() {
         <div className="cs-hero-visual"><CaseStudyFigure capture={demoCaptures.desktop} priority transitionName="cover-invitacion" hideCaption /><HeroHighlight>{t({ es: <><em>Automatizar</em> lo repetitivo, <em>facilitar</em> la gestión e <em>integrar</em> la web con Google.</>, en: <><em>Automate</em> the repetitive, <em>simplify</em> planning and <em>integrate</em> the site with Google.</> })}</HeroHighlight></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Diseño visual, frontend e integraciones', en: 'Visual design, frontend and integrations' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Facilitar la organización del evento integrando la web con Google: los invitados se cargan solos y las presentaciones se generan automáticamente', en: 'Making event planning easier by integrating the site with Google: guests are added on their own and slideshows are generated automatically' })}</dd></div></dl>
-          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{invitation.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{invitation.technologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={invitation.aiAgent} /></ul>
         </div>
       </section>
 

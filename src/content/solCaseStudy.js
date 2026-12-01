@@ -12,6 +12,7 @@ export const sol = {
   description: { es: 'Portfolio web para una diseñadora gráfica: casos por cliente con formatos multimedia animados y un panel privado para actualizar todo sin tocar código.', en: 'Web portfolio for a graphic designer: per-client case studies with animated media formats and a private panel to update everything without touching code.' },
   url: 'https://solfanara.com',
   detailPath: '/proyectos/sol-fanara',
+  aiAgent: 'OpenAI Codex',
   technologies: ['React 19', 'React Router', 'Vite', 'GSAP/ScrollTrigger', 'Supabase', 'PostgreSQL + RLS', 'Vercel'],
 };
 

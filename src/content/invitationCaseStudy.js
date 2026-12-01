@@ -16,6 +16,7 @@ export const invitation = {
   description: { es: 'Una experiencia web personalizada que combina animaciones, confirmación de asistencia y automatización de datos con Google Workspace.', en: 'A custom web experience that combines animation, RSVP and data automation with Google Workspace.' },
   demoURL: 'https://invitacion-15s-mia-jazmin.vercel.app/demo',
   detailPath: '/proyectos/invitacion-xv',
+  aiAgent: 'OpenAI Codex',
   technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Google Apps Script', 'Google Sheets', 'Google Slides'],
   cover,
 };

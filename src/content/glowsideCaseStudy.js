@@ -27,6 +27,7 @@ export const glowside = {
   adminURL: 'https://glowside-demo.vercel.app/admin',
   detailPath: '/proyectos/glowside',
   credentials: { email: 'doctora@glowside.demo', password: 'glowside-demo' },
+  aiAgent: 'Claude Code',
   technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'zod', 'Vitest', 'Playwright', 'Vercel'],
   cover: siteHome,
 };

@@ -138,7 +138,7 @@ test('case study supports direct access, refresh and navigation', async ({ page 
     await expect(link).toHaveAttribute('target', '_blank');
   }
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
-  await expect(page.locator('.project-technologies li')).toHaveText(['HTML', 'CSS', 'JavaScript', 'Vercel', 'Google Apps Script', 'Google Sheets', 'Google Slides']);
+  await expect(page.locator('.project-technologies li')).toHaveText(['HTML', 'CSS', 'JavaScript', 'Vercel', 'Google Apps Script', 'Google Sheets', 'Google Slides', 'OpenAI Codex · agente de IA']);
   await expect.poll(() => page.locator('img').evaluateAll((images) => images.every((image) => !image.complete || image.naturalWidth > 0))).toBe(true);
   await page.getByRole('link', { name: 'Volver a mis proyectos', exact: true }).click();
   await expect(page).toHaveURL(/\/#proyectos$/);

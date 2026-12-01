@@ -99,6 +99,8 @@
 .project-description { margin-top: 11px; color: #484448; font-size: 15px; line-height: 1.5; }
 .project-technologies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
 .project-technologies li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
+.project-technologies .tech-ai { display: inline-flex; align-items: center; gap: 5px; border-color: var(--pink-deep); background: var(--pink-soft); color: var(--pink-deep); font-weight: 600; }
+.project-technologies .tech-ai .icon { width: 11px; height: 11px; }
 .project-note { font-size: 14px; color: var(--muted); margin-top: 23px; }
 .project-bottom { margin-top: auto; padding-top: 19px; display: flex; justify-content: space-between; align-items: center; }
 .project-link { display: inline-flex; align-items: center; gap: 15px; font-size: 14px; font-weight: 600; min-height: 44px; }

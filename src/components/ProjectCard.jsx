@@ -1,4 +1,5 @@
 import Icon from './Icon';
+import AiAgentTag from './AiAgentTag';
 import { useLanguage } from '../i18n/language';
 
 function ChartCover() {
@@ -20,7 +21,7 @@ export default function ProjectCard({ project, index }) {
       <div className="project-meta"><span>{t(project.category)}</span><span className={`project-status ${project.url ? 'is-published' : ''} ${project.upcoming ? 'is-upcoming' : ''}`}>{t(project.status)}</span></div>
       <h3 id={`project-${project.id}`}>{t(project.title)}</h3>
       <p className="project-description">{t(project.description)}</p>
-      {project.technologies.length > 0 && <ul className="project-technologies" aria-label={t({ es: 'Tecnologías', en: 'Technologies' })}>{project.technologies.map((tech) => <li key={t(tech)}>{t(tech)}</li>)}</ul>}
+      {project.technologies.length > 0 && <ul className="project-technologies" aria-label={t({ es: 'Tecnologías', en: 'Technologies' })}>{project.technologies.map((tech) => <li key={t(tech)}>{t(tech)}</li>)}{project.aiAgent && <AiAgentTag agent={project.aiAgent} />}</ul>}
       {project.note && <p className="project-note">{t(project.note)}</p>}
       <div className="project-bottom">
         <div className="project-actions">

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import Icon from '../components/Icon';
+import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
 import HeroHighlight from '../components/HeroHighlight';
 import CaseStudySequence from '../components/CaseStudySequence';
@@ -65,7 +66,7 @@ export default function GlowsideCaseStudy() {
         <div className="cs-hero-visual gs-hero-visual"><CaseStudyFigure capture={siteCaptures.home} priority transitionName="cover-glowside" hideCaption /><HeroHighlight>{t({ es: <>De turnos por WhatsApp y procesos manuales a un sistema <em>centralizado</em> y <em>automatizado</em>.</>, en: <>From WhatsApp bookings and manual work to one <em>centralized</em>, <em>automated</em> system.</> })}</HeroHighlight></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Diseño, frontend, lógica de reservas y panel de administración', en: 'Design, frontend, booking logic and admin panel' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Detecté una oportunidad de negocio: pasar de turnos por WhatsApp y procesos manuales a un sistema centralizado y automatizado', en: 'I spotted a business opportunity: moving from WhatsApp bookings and manual processes to one centralized, automated system' })}</dd></div></dl>
-          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{glowside.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{glowside.technologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={glowside.aiAgent} /></ul>
         </div>
       </section>
 

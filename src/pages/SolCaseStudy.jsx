@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import Icon from '../components/Icon';
+import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
 import CaseStudySequence from '../components/CaseStudySequence';
 import IntegrationFlow from '../components/IntegrationFlow';
@@ -45,8 +46,8 @@ export default function SolCaseStudy() {
         </div>
         <div className="cs-hero-visual sol-hero-visual"><CaseStudyFigure capture={solCaptures.home} priority transitionName="cover-sol-fanara" hideCaption /></div>
         <div className="cs-project-facts">
-          <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Frontend, animaciones, base de datos, panel de administración y despliegue', en: 'Frontend, animation, database, admin panel and deployment' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Que cada pieza se luzca con su formato y que Sol pueda actualizar todo sola', en: 'Make every piece shine in its own format and let Sol update everything on her own' })}</dd></div></dl>
-          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{sol.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+          <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Frontend, animaciones, base de datos, panel de administración y despliegue', en: 'Frontend, animation, database, admin panel and deployment' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Que imágenes y videos carguen rápido sin perder calidad: al subirlos desde el panel, se transforman a formatos y pesos livianos antes de guardarse', en: 'Making images and videos load fast without losing quality: when uploaded from the panel, they are converted to lighter formats and sizes before being stored' })}</dd></div></dl>
+          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{sol.technologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={sol.aiAgent} /></ul>
         </div>
       </section>
 

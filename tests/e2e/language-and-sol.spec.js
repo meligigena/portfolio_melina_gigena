@@ -28,6 +28,8 @@ test('Sol Fanara case study shows real captures and interactive explanations', a
   await expect(page.locator('.cs-hero figcaption')).toHaveCount(0);
   await expect(page.getByText(/Diez clientes|Las piezas son de Sol/)).toHaveCount(0);
   await expect(page.getByText('Clientes con su caso de estudio propio')).toBeVisible();
+  await expect(page.locator('.cs-project-facts')).toContainText('se transforman a formatos y pesos livianos antes de guardarse');
+  await expect(page.locator('.cs-project-facts .tech-ai')).toHaveText('OpenAI Codex · agente de IA');
   await expect(page.getByRole('link', { name: /Visitar solfanara.com/ }).first()).toHaveAttribute('href', 'https://solfanara.com');
   await page.getByRole('tablist', { name: 'Explorar los formatos' }).getByRole('tab', { name: /Catálogos/ }).click();
   await expect(page.getByRole('button', { name: 'Ampliar Catálogos de Aqualand' })).toBeVisible();
@@ -70,6 +72,7 @@ test('case study heroes highlight the key idea of each project', async ({ page }
   await page.goto('/proyectos/glowside');
   await expect(page.locator('.cs-hero-highlight')).toHaveText('De turnos por WhatsApp y procesos manuales a un sistema centralizado y automatizado.');
   await expect(page.locator('.cs-project-facts')).toContainText('Detecté una oportunidad de negocio');
+  await expect(page.locator('.cs-project-facts .tech-ai')).toHaveText('Claude Code · agente de IA');
   await page.goto('/proyectos/invitacion-xv');
   await expect(page.locator('.cs-hero-highlight')).toHaveText('Automatizar lo repetitivo, facilitar la gestión e integrar la web con Google.');
   await expect(page.locator('.cs-hero-highlight em')).toHaveText(['Automatizar', 'facilitar', 'integrar']);

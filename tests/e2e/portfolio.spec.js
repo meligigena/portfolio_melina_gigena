@@ -57,15 +57,15 @@ test('public content, links and local resources', async ({ page }) => {
   await expect(page.locator('.project-card')).toHaveCount(3);
   await expect(page.locator('[data-project="academicos"]')).toHaveCount(0);
   await expect(page.getByText('Mi aporte')).toHaveCount(0);
-  await expect(page.locator('[data-project="glowside"] .project-technologies li')).toHaveText(['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'Playwright']);
+  await expect(page.locator('[data-project="glowside"] .project-technologies li')).toHaveText(['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'Playwright', 'Claude Code · agente de IA']);
   await expect(page.locator('[data-project="glowside"] a')).toHaveCount(2);
   await expect(page.locator('[data-project="sol-fanara"] .project-link').first()).toHaveAttribute('href', 'https://solfanara.com');
   await expect(page.locator('[data-project="sol-fanara"] .project-link').first()).toHaveAttribute('target', '_blank');
   await expect(page.locator('[data-project="sol-fanara"] .project-detail-link')).toHaveAttribute('href', '/proyectos/sol-fanara');
-  await expect(page.locator('[data-project="sol-fanara"] .project-technologies li')).toHaveText(['React', 'Vite', 'JavaScript', 'GSAP/ScrollTrigger', 'Supabase', 'Vercel']);
+  await expect(page.locator('[data-project="sol-fanara"] .project-technologies li')).toHaveText(['React', 'Vite', 'JavaScript', 'GSAP/ScrollTrigger', 'Supabase', 'Vercel', 'OpenAI Codex · agente de IA']);
   await expect(page.locator('[data-project="invitacion"]')).toContainText('Demo disponible');
   await expect(page.locator('[data-project="invitacion"] a')).toHaveCount(2);
-  await expect(page.locator('[data-project="invitacion"] .project-technologies li')).toHaveText(['HTML', 'CSS', 'JavaScript', 'Vercel', 'Google Apps Script', 'Google Sheets', 'Google Slides']);
+  await expect(page.locator('[data-project="invitacion"] .project-technologies li')).toHaveText(['HTML', 'CSS', 'JavaScript', 'Vercel', 'Google Apps Script', 'Google Sheets', 'Google Slides', 'OpenAI Codex · agente de IA']);
   await expect(page.locator('.gallery-heading > p')).toHaveCount(0);
   await expect(page.locator('.section-heading > p')).toHaveCount(0);
   await expect(page.locator('.portrait-note')).toHaveText('Curiosidad para aprender, tecnología para crear.');
