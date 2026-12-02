@@ -79,3 +79,25 @@ test('case study heroes highlight the key idea of each project', async ({ page }
   await expect(page.locator('.cs-project-facts')).toContainText('integrando la web con Google');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 });
+
+test('VAT ledger case study walks through the extension and the processing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/proyectos/libros-iva');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Automatización de libros de IVA para un estudio contable');
+  await expect(page).toHaveTitle('Libros de IVA — Caso de estudio | Melina Gigena');
+  await expect(page.getByRole('link', { name: /Probar la demo/ }).first()).toHaveAttribute('href', 'https://estudio-contable-ten.vercel.app/demo');
+  await expect(page.locator('.cs-hero-highlight em')).toHaveText(['recorre ARCA', 'carga el libro', 'revisa']);
+  await page.getByRole('tablist', { name: 'Explorar el recorrido de la extensión' }).getByRole('tab', { name: /Mis Retenciones/ }).click();
+  await expect(page.getByRole('button', { name: 'Ampliar Mis Retenciones (simulado)' })).toBeVisible();
+  await page.getByRole('group', { name: 'Explorar el procesamiento' }).getByRole('button', { name: /Reglas contables/ }).click();
+  await expect(page.locator('#sistema .cs-flow-description')).toContainText('Notas de crédito en negativo');
+  await expect(page.locator('.iva-features li')).toHaveCount(4);
+  for (const image of await page.locator('img:visible').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});

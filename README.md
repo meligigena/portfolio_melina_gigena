@@ -1,6 +1,6 @@
 # Portfolio de Melina Gigena
 
-Portfolio personal en español e inglés, con recorrido principal y tres casos de estudio: Glowside, Sol Fanara e invitación XV. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
+Portfolio personal en español e inglés, con recorrido principal y cuatro casos de estudio: Glowside, Sol Fanara, invitación XV y automatización de libros de IVA. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
 
 ## Iniciar en local
 
@@ -37,8 +37,8 @@ El build comprueba los hashes de los PDF: solo publica los certificados original
 ## Contenido y estructura
 
 - `src/content/profile.js`: presentación, disponibilidad, habilidades (acordeón por área), recorrido y enlaces de contacto.
-- `src/content/projects.js`: proyectos de la galería (Glowside, Sol Fanara e invitación digital) y `upcomingProjects`, que solo aparecen bajo su filtro.
-- `src/content/glowsideCaseStudy.js`, `solCaseStudy.js` e `invitationCaseStudy.js`: textos y capturas de cada caso de estudio.
+- `src/content/projects.js`: proyectos de la galería (Glowside, Sol Fanara, invitación digital y libros de IVA) y `upcomingProjects`, que solo aparecen bajo su filtro.
+- `src/content/glowsideCaseStudy.js`, `solCaseStudy.js`, `invitationCaseStudy.js` e `ivaCaseStudy.js`: textos y capturas de cada caso de estudio.
 - `src/pages`: páginas de detalle y `NotFound.jsx`.
 - `src/i18n`: contexto de idioma (`language.js`) y proveedor (`LanguageProvider.jsx`).
 - `src/content/certificates.js`: certificados locales, títulos, emisores, fechas y vistas previas.
@@ -61,7 +61,7 @@ Todo el texto visible usa la forma `{ es, en }` y se lee con `t()` desde `useLan
 
 Los enlaces internos (`href="#seccion"`) recorren la página con un scroll animado en lugar de saltar: `src/smoothScroll.js` intercepta los clics, ajusta la duración a la distancia y recalcula el destino en cada cuadro para no fallar con la galería fija ni con imágenes diferidas. La rueda, el tacto o el teclado cancelan el recorrido. Los enlaces para saltar contenido (`.skip-link`, `.gallery-skip`) y el movimiento reducido van directo.
 
-Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara` y `/proyectos/invitacion-xv` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
+Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv` y `/proyectos/libros-iva` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
 
 ## Vista previa al compartir
 
@@ -71,6 +71,7 @@ Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara` y `/proyectos/invitacio
 
 - Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
 - Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
+- Libros de IVA (`src/assets/projects/iva`): capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
 - Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.
 
 ## Galería

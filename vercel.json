@@ -8,6 +8,8 @@
     { "source": "/proyectos/glowside", "destination": "/index.html" },
     { "source": "/proyectos/glowside/", "destination": "/index.html" },
     { "source": "/proyectos/sol-fanara", "destination": "/index.html" },
-    { "source": "/proyectos/sol-fanara/", "destination": "/index.html" }
+    { "source": "/proyectos/sol-fanara/", "destination": "/index.html" },
+    { "source": "/proyectos/libros-iva", "destination": "/index.html" },
+    { "source": "/proyectos/libros-iva/", "destination": "/index.html" }
   ]
 }

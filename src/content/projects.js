@@ -1,6 +1,7 @@
 import solCover from '../assets/sol-fanara.webp';
 import { invitation } from './invitationCaseStudy';
 import { glowside } from './glowsideCaseStudy';
+import { iva } from './ivaCaseStudy';
 
 export const projectCategories = [
   { id: 'all', label: { es: 'Todos', en: 'All' } },
@@ -60,6 +61,24 @@ export const projects = [
     coverClass: 'invitation-demo-cover',
     coverWidth: 1440,
     coverHeight: 900,
+  },
+  {
+    id: 'libros-iva',
+    categories: ['software'],
+    title: iva.title,
+    category: { es: 'Automatización · Sistema web', en: 'Automation · Web system' },
+    status: { es: 'En producción', en: 'In production' },
+    description: { es: 'Sistema web y extensión de Chrome que recorren ARCA y cargan los comprobantes en el libro de IVA de cada cliente, sin tocar su formato. Una tarea de horas por cliente pasó a tomar minutos.', en: 'A web system and Chrome extension that walk through ARCA and load every invoice into each client’s VAT ledger without breaking its format. A task of hours per client now takes minutes.' },
+    technologies: iva.technologies,
+    url: iva.demoURL,
+    linkLabel: { es: 'Ver demo', en: 'View demo' },
+    detailURL: iva.detailPath,
+    cover: iva.cover,
+    coverAlt: { es: 'Captura real de la demo: carga del Libro de Ventas con una empresa ficticia y el aviso de que la extensión trajo los comprobantes desde ARCA.', en: 'Real demo screenshot: sales ledger upload with a fictional company and a notice that the extension brought the invoices from ARCA.' },
+    coverLabel: { es: 'Demo + extensión', en: 'Demo + extension' },
+    coverClass: 'iva-demo-cover',
+    coverWidth: 2880,
+    coverHeight: 1800,
   },
 ];
 
