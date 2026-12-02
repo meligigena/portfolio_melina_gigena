@@ -167,7 +167,7 @@ test('desktop carousel moves left, centers both endpoints and reverses on scroll
   expect(range.distance).toBeGreaterThan(0);
   expect(range.distance).toBeLessThan(3000);
   const first = page.locator('[data-project="glowside"]');
-  const last = page.locator('[data-project="libros-iva"]');
+  const last = page.locator('[data-project="invitacion"]');
   const trackX = () => page.locator('.projects-track').evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
 
   await page.evaluate((y) => window.scrollTo(0, y), range.start);
@@ -232,6 +232,9 @@ test('clicking a visible project link preserves the current scroll sequence', as
   const opening = page.locator('[data-project="glowside"]');
   await expect.poll(async () => Math.abs((await cardState(opening)).center - (await cardState(opening)).viewport / 2)).toBeLessThanOrEqual(2);
   await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
+  const second = page.locator('[data-project="libros-iva"]');
+  await expect.poll(async () => Math.abs((await cardState(second)).center - (await cardState(second)).viewport / 2)).toBeLessThanOrEqual(2);
+  await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
   const first = page.locator('[data-project="sol-fanara"]');
   await expect.poll(async () => Math.abs((await cardState(first)).center - (await cardState(first)).viewport / 2)).toBeLessThanOrEqual(2);
   const initialY = await page.evaluate(() => scrollY);
@@ -239,7 +242,7 @@ test('clicking a visible project link preserves the current scroll sequence', as
   await page.getByRole('link', { name: 'Ver proyecto', exact: true }).click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL('https://solfanara.com/');
-  await expect(page.locator('.project-counter')).toHaveText('2 de 4');
+  await expect(page.locator('.project-counter')).toHaveText('3 de 4');
   expect(await page.evaluate(() => scrollY)).toBe(initialY);
   await popup.close();
 });
@@ -250,17 +253,17 @@ test('keyboard controls and native horizontal gestures', async ({ page }, testIn
   await next.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.project-counter')).toHaveText('2 de 4');
-  const middle = page.locator('[data-project="sol-fanara"]');
+  const middle = page.locator('[data-project="libros-iva"]');
   await expect.poll(async () => Math.abs((await cardState(middle)).center - (await cardState(middle)).viewport / 2)).toBeLessThanOrEqual(2);
   await next.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.project-counter')).toHaveText('3 de 4');
-  const third = page.locator('[data-project="invitacion"]');
+  const third = page.locator('[data-project="sol-fanara"]');
   await expect.poll(async () => Math.abs((await cardState(third)).center - (await cardState(third)).viewport / 2)).toBeLessThanOrEqual(2);
   await next.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.project-counter')).toHaveText('4 de 4');
-  const last = page.locator('[data-project="libros-iva"]');
+  const last = page.locator('[data-project="invitacion"]');
   await expect.poll(async () => Math.abs((await cardState(last)).center - (await cardState(last)).viewport / 2)).toBeLessThanOrEqual(2);
   if (testInfo.project.name === 'desktop') expect((await cardState(last)).scale).toBeGreaterThanOrEqual(1.08);
   const previous = page.getByRole('button', { name: 'Proyecto anterior' });
@@ -326,7 +329,7 @@ test('viewport changes rebuild and clean up the gallery', async ({ page }, testI
   await expect(page.locator('.pin-spacer')).toHaveCount(1);
   const range = await galleryRange(page);
   await page.evaluate((y) => window.scrollTo(0, y), range.start + range.distance);
-  const last = page.locator('[data-project="libros-iva"]');
+  const last = page.locator('[data-project="invitacion"]');
   await expect.poll(async () => Math.abs((await cardState(last)).center - (await cardState(last)).viewport / 2)).toBeLessThanOrEqual(2);
   expect((await cardState(last)).scale).toBeGreaterThanOrEqual(1.08);
 });
@@ -336,7 +339,7 @@ test('the final project stays centered before pinning ends and then releases', a
   await ready(page);
   const range = await galleryRange(page);
   await page.evaluate((y) => window.scrollTo(0, y), range.start + range.distance - 140);
-  const last = page.locator('[data-project="libros-iva"]');
+  const last = page.locator('[data-project="invitacion"]');
   await expect.poll(async () => Math.abs((await cardState(last)).center - (await cardState(last)).viewport / 2)).toBeLessThanOrEqual(2);
   const state = await cardState(last);
   expect(state.left).toBeGreaterThanOrEqual(0);
