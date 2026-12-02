@@ -70,6 +70,7 @@ export const projects = [
     status: { es: 'En producción', en: 'In production' },
     description: { es: 'Sistema web y extensión de Chrome que recorren ARCA y cargan los comprobantes en el libro de IVA de cada cliente, sin tocar su formato. Una tarea de horas por cliente pasó a tomar minutos.', en: 'A web system and Chrome extension that walk through ARCA and load every invoice into each client’s VAT ledger without breaking its format. A task of hours per client now takes minutes.' },
     technologies: iva.technologies,
+    aiAgent: iva.aiAgent,
     url: iva.demoURL,
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: iva.detailPath,

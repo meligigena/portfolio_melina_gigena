@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import Icon from '../components/Icon';
+import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
 import CaseStudySequence from '../components/CaseStudySequence';
 import HeroHighlight from '../components/HeroHighlight';
@@ -46,7 +47,7 @@ export default function IvaCaseStudy() {
         <div className="cs-hero-visual iva-hero-visual"><CaseStudyFigure capture={ivaCaptures.sales} priority transitionName="cover-libros-iva" hideCaption /><HeroHighlight>{t({ es: <>La extensión <em>recorre ARCA</em>, el sistema <em>carga el libro</em> y la persona solo <em>revisa</em>.</>, en: <>The extension <em>walks through ARCA</em>, the system <em>fills in the ledger</em> and the user only <em>reviews</em>.</> })}</HeroHighlight></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Relevamiento del proceso, extensión de Chrome, sistema web y pruebas', en: 'Process analysis, Chrome extension, web system and testing' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Automatizar una tarea manual, repetitiva y con margen de error, respetando el libro de cada cliente con su formato propio', en: 'Automating a manual, repetitive and error-prone task while respecting each client’s ledger and its own format' })}</dd></div></dl>
-          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{iva.fullTechnologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{iva.fullTechnologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={iva.aiAgent} /></ul>
         </div>
       </section>
 

@@ -94,6 +94,7 @@ test('VAT ledger case study walks through the extension and the processing', asy
   await page.getByRole('group', { name: 'Explorar el procesamiento' }).getByRole('button', { name: /Reglas contables/ }).click();
   await expect(page.locator('#sistema .cs-flow-description')).toContainText('Notas de crédito en negativo');
   await expect(page.locator('.iva-features li')).toHaveCount(4);
+  await expect(page.locator('.cs-project-facts .tech-ai')).toHaveText('Claude Code · agente de IA');
   for (const image of await page.locator('img:visible').all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);

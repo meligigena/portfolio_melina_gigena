@@ -58,7 +58,7 @@ test('public content, links and local resources', async ({ page }) => {
   await expect(page.locator('[data-project="academicos"]')).toHaveCount(0);
   await expect(page.locator('[data-project="libros-iva"] .project-detail-link')).toHaveAttribute('href', '/proyectos/libros-iva');
   await expect(page.locator('[data-project="libros-iva"] .project-link').first()).toHaveAttribute('href', 'https://estudio-contable-ten.vercel.app/demo');
-  await expect(page.locator('[data-project="libros-iva"] .project-technologies li')).toHaveText(['Python', 'FastAPI', 'openpyxl', 'JavaScript', 'Chrome Extension (MV3)', 'Vercel']);
+  await expect(page.locator('[data-project="libros-iva"] .project-technologies li')).toHaveText(['Python', 'FastAPI', 'openpyxl', 'JavaScript', 'Chrome Extension (MV3)', 'Vercel', 'Claude Code · agente de IA']);
   await expect(page.getByText('Mi aporte')).toHaveCount(0);
   await expect(page.locator('[data-project="glowside"] .project-technologies li')).toHaveText(['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'Playwright', 'Claude Code · agente de IA']);
   await expect(page.locator('[data-project="glowside"] a')).toHaveCount(2);

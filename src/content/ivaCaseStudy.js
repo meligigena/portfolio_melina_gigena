@@ -11,6 +11,7 @@ export const iva = {
   description: { es: 'Sistema web y extensión de Chrome que automatizan la carga de los libros de IVA Ventas y Compras de un estudio contable. La extensión recorre ARCA y el sistema carga los comprobantes en el Excel de cada cliente sin tocar su formato propio.', en: 'A web system and Chrome extension that automate an accounting firm’s sales and purchases VAT ledgers. The extension walks through ARCA (Argentina’s tax agency) and the system loads every invoice into each client’s Excel ledger without breaking its own format.' },
   demoURL: 'https://estudio-contable-ten.vercel.app/demo',
   detailPath: '/proyectos/libros-iva',
+  aiAgent: 'Claude Code',
   technologies: ['Python', 'FastAPI', 'openpyxl', 'JavaScript', 'Chrome Extension (MV3)', 'Vercel'],
   fullTechnologies: ['Python', 'FastAPI', 'Jinja2', 'openpyxl', 'xlrd/xlwt', 'JavaScript', 'Chrome Extension MV3', 'Vercel', 'pytest', 'Playwright'],
   cover: salesSystem,
