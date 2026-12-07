@@ -37,7 +37,7 @@ El build comprueba los hashes de los PDF: solo publica los certificados original
 ## Contenido y estructura
 
 - `src/content/profile.js`: presentación, disponibilidad, habilidades (acordeón por área), recorrido y enlaces de contacto.
-- `src/content/projects.js`: proyectos de la galería (Glowside, libros de IVA, Sol Fanara, invitación digital y reporte de tickets) y `upcomingProjects` (hoy vacío), que solo aparecen bajo su filtro.
+- `src/content/projects.js`: proyectos de la galería (Glowside, libros de IVA, reporte de tickets, Sol Fanara e invitación digital) y `upcomingProjects` (hoy vacío), que solo aparecen bajo su filtro.
 - `src/content/glowsideCaseStudy.js`, `solCaseStudy.js`, `invitationCaseStudy.js`, `ivaCaseStudy.js` y `ticketsCaseStudy.js`: textos y capturas de cada caso de estudio.
 - `src/pages`: páginas de detalle y `NotFound.jsx`.
 - `src/i18n`: contexto de idioma (`language.js`) y proveedor (`LanguageProvider.jsx`).
@@ -71,7 +71,7 @@ Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion
 
 - Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
 - Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
-- Libros de IVA (`src/assets/projects/iva`): capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
+- Libros de IVA (`src/assets/projects/iva`): `portada.jpg` es una ilustración con comprobantes ficticios, hecha para leerse en la tarjeta. El resto son capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
 - Reporte de tickets (`src/assets/projects/tickets`): la portada une dos capturas de la versión web del reporte, una por tema.
 - Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.
 

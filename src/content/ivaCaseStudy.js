@@ -1,3 +1,4 @@
+import cover from '../assets/projects/iva/portada.jpg';
 import salesSystem from '../assets/projects/iva/sistema-ventas.jpg';
 import arcaLogin from '../assets/projects/iva/arca-login.jpg';
 import myInvoices from '../assets/projects/iva/mis-comprobantes.jpg';
@@ -14,7 +15,7 @@ export const iva = {
   aiAgent: 'Claude Code',
   technologies: ['Python', 'FastAPI', 'openpyxl', 'JavaScript', 'Chrome Extension (MV3)', 'Vercel'],
   fullTechnologies: ['Python', 'FastAPI', 'Jinja2', 'openpyxl', 'xlrd/xlwt', 'JavaScript', 'Chrome Extension MV3', 'Vercel', 'pytest', 'Playwright'],
-  cover: salesSystem,
+  cover,
 };
 
 const desktop = { width: 2880, height: 1800, pixelRatio: 2 };

@@ -15,6 +15,7 @@ const count = Number(new URLSearchParams(window.location.search).get('count') ??
 const items = Array.from({ length: count }, (_, index) => ({
   ...projects[index % projects.length],
   id: 'fixture-' + index,
+  categories: ['software'],
 }));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
