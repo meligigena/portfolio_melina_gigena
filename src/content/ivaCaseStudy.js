@@ -48,3 +48,28 @@ export const ivaFeatures = [
   { icon: 'branch', title: { es: 'Controles a la vista', en: 'Visible checks' }, text: { es: 'Valida la empresa de cada archivo y marca en amarillo lo que conviene revisar antes de cerrar el mes.', en: 'Validates the company behind every file and highlights in yellow what should be reviewed before closing the month.' } },
   { icon: 'database', title: { es: 'Sin guardar datos', en: 'No data stored' }, text: { es: 'No tiene base de datos ni guarda archivos: todo se procesa en el momento y se devuelve. La extensión nunca toca la clave fiscal.', en: 'No database and no stored files: everything is processed on the spot and returned. The extension never touches the tax password.' } },
 ];
+
+// One month of sales and purchases ledgers for 9 companies. Totals and size groups only: never name the companies.
+export const ivaMetrics = {
+  reduction: 97,
+  comparison: [
+    { label: { es: 'A mano', en: 'By hand' }, value: { es: '26 h', en: '26 h' }, hours: 26 },
+    { label: { es: 'Con el sistema', en: 'With the system' }, value: { es: '47 min', en: '47 min' }, hours: 47 / 60, highlight: true },
+  ],
+  stages: [
+    { label: { es: 'Compras', en: 'Purchases' }, value: { es: '10,6 h', en: '10.6 h' }, hours: 10.6 },
+    { label: { es: 'Ventas', en: 'Sales' }, value: { es: '6,2 h', en: '6.2 h' }, hours: 6.2 },
+    { label: { es: 'Volver a controlar', en: 'Double-checking' }, value: { es: '5,5 h', en: '5.5 h' }, hours: 5.5 },
+    { label: { es: 'Conciliar los adicionales', en: 'Reconciling additional files' }, value: { es: '3,6 h', en: '3.6 h' }, hours: 3.6 },
+  ],
+  savings: [
+    { label: { es: 'Ahorro por año', en: 'Saved per year' }, value: { es: '300 h', en: '300 h' }, text: { es: 'Unas 38 jornadas de trabajo de 8 horas.', en: 'About 38 eight-hour workdays.' } },
+    { label: { es: 'Datos copiados a mano', en: 'Values copied by hand' }, before: { es: '14.500', en: '14,500' }, value: '0', text: { es: 'Por mes. El sistema los carga en cada libro.', en: 'Per month. The system loads them into each ledger.' } },
+    { label: { es: 'Archivos para bajar y abrir', en: 'Files to download and open' }, before: '72', value: '3', text: { es: 'Por mes. Solo quedan los adicionales de tres empresas.', en: 'Per month. Only three companies’ additional files remain.' } },
+    { label: { es: 'Errores esperados', en: 'Expected errors' }, before: '22', value: { es: 'casi 0', en: 'near 0' }, text: { es: 'Por mes. Lo que no cierra aparece como aviso.', en: 'Per month. Anything that doesn’t add up shows as a warning.' } },
+  ],
+  sizes: [
+    { name: { es: 'Las 4 con más comprobantes', en: 'The 4 with the most invoices' }, manual: { es: '2,4 a 7,4 h', en: '2.4 to 7.4 h' }, system: { es: '5 a 5,5 min', en: '5 to 5.5 min' }, reduction: { es: '96,5 a 98,8 %', en: '96.5 to 98.8%' } },
+    { name: { es: 'Las 5 más chicas', en: 'The 5 smallest' }, manual: { es: '1,5 a 1,6 h', en: '1.5 to 1.6 h' }, system: '5 min', reduction: { es: '94 a 95 %', en: '94 to 95%' } },
+  ],
+};

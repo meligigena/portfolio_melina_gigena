@@ -6,6 +6,7 @@ import CaseStudyFigure from '../components/CaseStudyFigure';
 import CaseStudySequence from '../components/CaseStudySequence';
 import HeroHighlight from '../components/HeroHighlight';
 import IntegrationFlow from '../components/IntegrationFlow';
+import IvaMetrics from '../components/IvaMetrics';
 import useCaseStudyAnimation from '../animations/useCaseStudyAnimation';
 import { useLanguage } from '../i18n/language';
 import { iva, ivaCaptures, extensionSteps, processingFlow, ivaFeatures } from '../content/ivaCaseStudy';
@@ -40,7 +41,7 @@ export default function IvaCaseStudy() {
           <a className="text-link cs-back" href="/#proyectos"><Icon name="arrow" /> {t({ es: 'Volver al portfolio', en: 'Back to portfolio' })}</a>
           <p className="cs-availability"><span /> {t({ es: 'En producción · Demo pública', en: 'In production · Public demo' })}</p>
           <h1 id="case-title">{t(iva.title)}</h1>
-          <p className="cs-lead">{t({ es: 'Una tarea manual de horas por cliente, convertida en minutos de revisión.', en: 'A manual task of hours per client, turned into minutes of review.' })}</p>
+          <p className="cs-lead">{t({ es: '26 horas de trabajo manual por mes, convertidas en 47 minutos.', en: '26 hours of manual work a month, turned into 47 minutes.' })}</p>
           <p className="cs-introduction">{t({ es: 'Desarrollé una extensión de Chrome que recorre ARCA y un sistema web que carga los comprobantes en el libro de IVA de cada cliente, respetando su formato. El estudio lo usa todos los meses.', en: 'I built a Chrome extension that walks through ARCA, Argentina’s tax agency site, and a web system that loads every invoice into each client’s VAT ledger while keeping its format. The firm uses it every month.' })}</p>
           <div className="cs-hero-actions">{demo}<a className="text-link" href="#recorrido">{t({ es: 'Ver el recorrido', en: 'See the walkthrough' })} <Icon name="down" /></a></div>
         </div>
@@ -71,7 +72,9 @@ export default function IvaCaseStudy() {
         </div>
       </section>
 
-      <nav className="cs-section-nav page-width" aria-label={t({ es: 'Contenido del caso de estudio', en: 'Case study contents' })}><a href="#recorrido">{t({ es: 'La extensión', en: 'The extension' })}</a><a href="#sistema">{t({ es: 'El sistema', en: 'The system' })}</a><a href="#reglas">{t({ es: 'Reglas y controles', en: 'Rules and checks' })}</a><a href="#demo">{t({ es: 'Probar la demo', en: 'Try the demo' })}</a></nav>
+      <nav className="cs-section-nav page-width" aria-label={t({ es: 'Contenido del caso de estudio', en: 'Case study contents' })}><a href="#tiempo">{t({ es: 'El tiempo', en: 'Time saved' })}</a><a href="#recorrido">{t({ es: 'La extensión', en: 'The extension' })}</a><a href="#sistema">{t({ es: 'El sistema', en: 'The system' })}</a><a href="#reglas">{t({ es: 'Reglas y controles', en: 'Rules and checks' })}</a><a href="#demo">{t({ es: 'Probar la demo', en: 'Try the demo' })}</a></nav>
+
+      <IvaMetrics />
 
       <section className="gs-booking" id="recorrido" aria-labelledby="route-title"><div className="page-width">
         <div className="cs-section-intro"><h2 id="route-title">{t({ es: 'La extensión', en: 'The extension' })}<br />{t({ es: 'hace el recorrido.', en: 'does the walking.' })}</h2><p>{t({ es: 'Después de que la persona ingresa con su clave fiscal, la extensión de Chrome recorre ARCA sola. Este es el camino del Libro de Compras.', en: 'Once the user signs in with their tax password, the Chrome extension walks through ARCA on its own. This is the route for the purchases ledger.' })}</p></div>

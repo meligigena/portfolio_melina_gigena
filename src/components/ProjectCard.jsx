@@ -19,6 +19,7 @@ export default function ProjectCard({ project, index }) {
       {project.cover ? <picture>{project.coverTall && <source media={tallCoverMedia} srcSet={project.coverTall} />}<img src={project.cover} alt={t(project.coverAlt)} width="1200" height="1000" loading="lazy" style={project.detailURL ? { viewTransitionName: `cover-${project.id}` } : undefined} /></picture>
         : <ChartCover />}
       <span className="cover-label">{project.coverLabel ? t(project.coverLabel) : 'solfanara.com'}</span>
+      {project.coverMetric && <p className="cover-metric"><strong>{t(project.coverMetric.value)}</strong> {t(project.coverMetric.label)}</p>}
     </div>
     <div className="project-body">
       <div className="project-meta"><span>{t(project.category)}</span><span className={`project-status ${project.url ? 'is-published' : ''} ${project.upcoming ? 'is-upcoming' : ''}`}>{t(project.status)}</span></div>

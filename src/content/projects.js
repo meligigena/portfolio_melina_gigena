@@ -39,7 +39,7 @@ export const projects = [
     title: iva.title,
     category: { es: 'Automatización · Sistema web', en: 'Automation · Web system' },
     status: { es: 'En producción', en: 'In production' },
-    description: { es: 'Sistema web y extensión de Chrome que recorren ARCA y cargan los comprobantes en el libro de IVA de cada cliente, sin tocar su formato. Una tarea de horas por cliente pasó a tomar minutos.', en: 'A web system and Chrome extension that walk through ARCA and load every invoice into each client’s VAT ledger without breaking its format. A task of hours per client now takes minutes.' },
+    description: { es: 'Sistema web y extensión de Chrome que recorren ARCA y cargan los comprobantes en el libro de IVA de cada cliente, sin tocar su formato. El trabajo del mes pasó de 26 horas a 47 minutos.', en: 'A web system and Chrome extension that walk through ARCA and load every invoice into each client’s VAT ledger without breaking its format. A month’s work went from 26 hours to 47 minutes.' },
     technologies: iva.technologies,
     aiAgent: iva.aiAgent,
     url: iva.demoURL,
@@ -48,6 +48,7 @@ export const projects = [
     cover: ivaCover,
     coverAlt: { es: 'Ilustración de un libro de IVA Ventas con facturas ficticias ya cargadas y verificadas.', en: 'Illustration of a sales VAT ledger with fictional invoices already loaded and checked.' },
     coverLabel: { es: 'Demo + extensión', en: 'Demo + extension' },
+    coverMetric: { value: { es: '−97 %', en: '−97%' }, label: { es: 'de tiempo', en: 'time spent' } },
   },
   {
     id: 'tickets-ti',

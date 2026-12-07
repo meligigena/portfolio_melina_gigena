@@ -24,7 +24,7 @@
 .journey-body h4 { font-size: 18px; font-weight: 600; }
 .journey-role { margin-top: 3px; font-size: 13px; }
 .journey-description { margin-top: 8px; font-size: 14px; color: var(--muted); }
-.journey-related { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 10px; padding: 6px 14px; border: 1px solid var(--pink-deep); border-radius: 100px; background: white; color: var(--pink-deep); font-size: 12px; font-weight: 500; transition: background 180ms, color 180ms; }
+.journey-related { display: inline-flex; text-align: left; align-items: center; gap: 8px; min-height: 40px; margin-top: 10px; padding: 6px 14px; border: 1px solid var(--pink-deep); border-radius: 100px; background: white; color: var(--pink-deep); font-size: 12px; font-weight: 500; transition: background 180ms, color 180ms; }
 .journey-related .icon { width: 14px; height: 14px; transition: transform 200ms; }
 .journey-related:hover { background: var(--pink-deep); color: white; }
 .journey-related:hover .icon { transform: translateX(3px); }
