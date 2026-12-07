@@ -199,11 +199,11 @@ test('the demo opens a new tab and the detail page opens in the same tab', async
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('2 de 4');
+  await expect(page.locator('.project-counter')).toHaveText('2 de 5');
   await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('3 de 4');
+  await expect(page.locator('.project-counter')).toHaveText('3 de 5');
   await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('4 de 4');
+  await expect(page.locator('.project-counter')).toHaveText('4 de 5');
   const card = page.locator('[data-project="invitacion"]');
   await expect.poll(() => card.evaluate((element) => {
     const box = element.getBoundingClientRect();

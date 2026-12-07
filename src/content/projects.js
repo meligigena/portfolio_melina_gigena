@@ -2,6 +2,7 @@ import solCover from '../assets/sol-fanara.webp';
 import { invitation } from './invitationCaseStudy';
 import { glowside } from './glowsideCaseStudy';
 import { iva } from './ivaCaseStudy';
+import { tickets } from './ticketsCaseStudy';
 
 export const projectCategories = [
   { id: 'all', label: { es: 'Todos', en: 'All' } },
@@ -80,22 +81,23 @@ export const projects = [
     coverWidth: 1440,
     coverHeight: 900,
   },
-
+  {
+    id: 'tickets-ti',
+    categories: ['data'],
+    title: tickets.title,
+    category: { es: 'Análisis de datos · BI', en: 'Data analysis · BI' },
+    status: { es: 'Reporte interactivo', en: 'Interactive report' },
+    description: tickets.description,
+    technologies: tickets.technologies,
+    detailURL: tickets.detailPath,
+    cover: tickets.cover,
+    coverAlt: tickets.coverAlt,
+    coverLabel: 'Light + Dark',
+    coverClass: 'tickets-cover',
+    coverWidth: 1920,
+    coverHeight: 1080,
+  },
 ];
 
 // Work in progress: shown only under its category filter, never in "All".
-export const upcomingProjects = [
-  {
-    id: 'power-bi',
-    categories: ['data'],
-    upcoming: true,
-    title: { es: 'Dashboard en Power BI', en: 'Power BI dashboard' },
-    category: { es: 'Análisis de datos · BI', en: 'Data analysis · BI' },
-    status: { es: 'En proceso', en: 'In progress' },
-    description: { es: 'Mi primer tablero de Power BI, mientras completo el curso de Power BI Desktop: modelado de datos, Power Query, medidas en DAX y visualizaciones para la toma de decisiones.', en: 'My first Power BI dashboard, built while I finish the Power BI Desktop course: data modeling, Power Query, DAX measures and visuals that support decisions.' },
-    technologies: ['Power BI', 'Power Query', 'DAX', 'ETL', 'Excel'],
-    coverType: 'chart',
-    coverLabel: { es: 'Próximamente', en: 'Coming soon' },
-    note: { es: 'Lo voy a publicar acá cuando esté terminado.', en: 'I’ll publish it here once it’s finished.' },
-  },
-];
+export const upcomingProjects = [];

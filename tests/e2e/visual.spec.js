@@ -31,7 +31,7 @@ test('responsive sections remain legible and produce review screenshots', async 
   await expect(page.locator('.project-filters')).toHaveCSS('opacity', '1');
   await snapshot(page, 'proyectos', testInfo.project.name);
   await page.getByRole('button', { name: 'Análisis de datos', exact: true }).click();
-  await expect(page.locator('[data-project="power-bi"]')).toBeVisible();
+  await expect(page.locator('[data-project="tickets-ti"]')).toBeVisible();
   await snapshot(page, 'datos', testInfo.project.name);
   await page.getByRole('button', { name: 'Todos', exact: true }).click();
   await scrollTo(page, '#certificados');

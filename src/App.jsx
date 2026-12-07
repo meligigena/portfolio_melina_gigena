@@ -11,6 +11,7 @@ const InvitationCaseStudy = lazy(() => import('./pages/InvitationCaseStudy'));
 const GlowsideCaseStudy = lazy(() => import('./pages/GlowsideCaseStudy'));
 const SolCaseStudy = lazy(() => import('./pages/SolCaseStudy'));
 const IvaCaseStudy = lazy(() => import('./pages/IvaCaseStudy'));
+const TicketsCaseStudy = lazy(() => import('./pages/TicketsCaseStudy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
   if (path === '/proyectos/glowside') return <Suspense fallback={loading}><GlowsideCaseStudy /></Suspense>;
   if (path === '/proyectos/sol-fanara') return <Suspense fallback={loading}><SolCaseStudy /></Suspense>;
   if (path === '/proyectos/libros-iva') return <Suspense fallback={loading}><IvaCaseStudy /></Suspense>;
+  if (path === '/proyectos/tickets-ti') return <Suspense fallback={loading}><TicketsCaseStudy /></Suspense>;
   if (path !== '') return <Suspense fallback={loading}><NotFound /></Suspense>;
   return <><a className="skip-link" href="#contenido">{t({ es: 'Saltar al contenido', en: 'Skip to content' })}</a><Header /><main id="contenido"><Intro /><ProfileDetails /><ProjectGallery /><Certificates /><Contact /></main></>;
 }

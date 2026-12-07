@@ -1,6 +1,6 @@
 # Portfolio de Melina Gigena
 
-Portfolio personal en español e inglés, con recorrido principal y cuatro casos de estudio: Glowside, Sol Fanara, invitación XV y automatización de libros de IVA. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
+Portfolio personal en español e inglés, con recorrido principal y cinco casos de estudio: Glowside, Sol Fanara, invitación XV, automatización de libros de IVA y reporte de tickets en Power BI. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
 
 ## Iniciar en local
 
@@ -37,8 +37,8 @@ El build comprueba los hashes de los PDF: solo publica los certificados original
 ## Contenido y estructura
 
 - `src/content/profile.js`: presentación, disponibilidad, habilidades (acordeón por área), recorrido y enlaces de contacto.
-- `src/content/projects.js`: proyectos de la galería (Glowside, Sol Fanara, invitación digital y libros de IVA) y `upcomingProjects`, que solo aparecen bajo su filtro.
-- `src/content/glowsideCaseStudy.js`, `solCaseStudy.js`, `invitationCaseStudy.js` e `ivaCaseStudy.js`: textos y capturas de cada caso de estudio.
+- `src/content/projects.js`: proyectos de la galería (Glowside, libros de IVA, Sol Fanara, invitación digital y reporte de tickets) y `upcomingProjects` (hoy vacío), que solo aparecen bajo su filtro.
+- `src/content/glowsideCaseStudy.js`, `solCaseStudy.js`, `invitationCaseStudy.js`, `ivaCaseStudy.js` y `ticketsCaseStudy.js`: textos y capturas de cada caso de estudio.
 - `src/pages`: páginas de detalle y `NotFound.jsx`.
 - `src/i18n`: contexto de idioma (`language.js`) y proveedor (`LanguageProvider.jsx`).
 - `src/content/certificates.js`: certificados locales, títulos, emisores, fechas y vistas previas.
@@ -51,7 +51,7 @@ El build comprueba los hashes de los PDF: solo publica los certificados original
 - `tests/e2e`: pruebas de interacción con Playwright Test.
 - `tests/unit`: geometría verificada con el runner de Node, sin paquetes adicionales.
 
-Para agregar un proyecto, incorporar un objeto a `projects.js` e indicar sus categorías con `categories: ['software']`, `categories: ['data']` o ambas cuando corresponda. El campo `category` conserva la descripción visible. El recorrido se calcula con las posiciones reales de las tarjetas. Solo los objetos con URL generan un enlace; los proyectos futuros muestran su estado. El filtro inicial es Todos; Análisis de datos muestra un estado vacío hasta incorporar proyectos reales de esa categoría.
+Para agregar un proyecto, incorporar un objeto a `projects.js` e indicar sus categorías con `categories: ['software']`, `categories: ['data']` o ambas cuando corresponda. El campo `category` conserva la descripción visible. El recorrido se calcula con las posiciones reales de las tarjetas. Solo los objetos con URL generan un enlace; los proyectos futuros muestran su estado. El filtro inicial es Todos.
 
 ## Idiomas
 
@@ -61,7 +61,7 @@ Todo el texto visible usa la forma `{ es, en }` y se lee con `t()` desde `useLan
 
 Los enlaces internos (`href="#seccion"`) recorren la página con un scroll animado en lugar de saltar: `src/smoothScroll.js` intercepta los clics, ajusta la duración a la distancia y recalcula el destino en cada cuadro para no fallar con la galería fija ni con imágenes diferidas. La rueda, el tacto o el teclado cancelan el recorrido. Los enlaces para saltar contenido (`.skip-link`, `.gallery-skip`) y el movimiento reducido van directo.
 
-Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv` y `/proyectos/libros-iva` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
+Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv`, `/proyectos/libros-iva` y `/proyectos/tickets-ti` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
 
 ## Vista previa al compartir
 
@@ -72,7 +72,14 @@ Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion
 - Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
 - Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
 - Libros de IVA (`src/assets/projects/iva`): capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
+- Reporte de tickets (`src/assets/projects/tickets`): la portada une dos capturas de la versión web del reporte, una por tema.
 - Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.
+
+## Reporte de tickets
+
+`src/components/tickets` reproduce en React y SVG el reporte `Tracktchun Reporte.pbix`, hecho en Power BI Desktop con datos de un curso. Conserva el lienzo de 1920 × 1080, las páginas Light y Dark con sus botones, los filtros, la selección cruzada entre gráficos y las animaciones; en pantallas angostas el contenido pasa a columnas. Abre con la vista guardada en el archivo (abril, Alberto Casillas). «Total Tickets por Día» sigue el estilo de una segunda versión del reporte: un punto por día y, si se filtra un mes de varios años, un tramo por año.
+
+`scripts/build-tickets-data.py` genera `tickets.bin` y `agents.json` desde los Excel originales, que no están en el repositorio. No exporta identificadores de tickets ni datos de empleados. Las medidas están en `ticketData.js`; «Tickets por Agente» es el total dividido por los agentes con tickets en la selección.
 
 ## Galería
 
