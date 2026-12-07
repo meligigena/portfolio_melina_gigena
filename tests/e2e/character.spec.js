@@ -48,10 +48,10 @@ test('contact shows the real photo without covering the text', async ({ page }) 
     const photo = page.locator('.contact-photo');
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toHaveCSS('opacity', '1');
-    await expect(photo.locator('figcaption')).toHaveText('Esta soy yo :)');
+    await expect(photo.locator('figcaption')).toHaveCount(0);
     await expect.poll(() => photo.locator('img').evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
     const overlaps = await page.evaluate(() => {
-      const parts = [...document.querySelectorAll('.contact-photo img, .contact-photo figcaption')].map((element) => element.getBoundingClientRect());
+      const parts = [...document.querySelectorAll('.contact-photo img')].map((element) => element.getBoundingClientRect());
       return [...document.querySelectorAll('.contact-heading h2, .contact-lead, .contact-availability, .channel')].filter((element) => {
         const range = document.createRange();
         range.selectNodeContents(element);

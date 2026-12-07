@@ -7,35 +7,26 @@ export default function useIntroAnimation(root) {
       const timeline = gsap.timeline({ defaults: { duration: 0.65, ease: 'power3.out' } });
       timeline.addLabel('entrance', 0)
         .from('.intro-copy > *', { y: 18, stagger: 0.045 }, 'entrance')
-        .from('.portrait-frame', { y: 26, rotation: 3, scale: 0.97, duration: 2.3, ease: 'power2.out' }, 'entrance')
-        .from('.portrait-note', { x: 12, y: 14, rotation: 2 }, 'entrance+=0.12')
+        .from('.portrait-frame', { y: 26, scale: 0.97, duration: 2.3, ease: 'power2.out' }, 'entrance')
+        .from('.portrait-note', { y: 14 }, 'entrance+=0.12')
         .from('.academic-strip > div', { y: 14, stagger: 0.09, duration: 0.65 }, 'entrance+=0.2');
     });
 
-    // Gentle 3D tilt of the portrait that follows the pointer (mouse only).
+    // The star drifts gently against the pointer (mouse only); the portrait itself stays straight.
     media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
       const area = root.current.querySelector('.portrait-composition');
-      const frame = area.querySelector('.portrait-frame');
       const spark = area.querySelector('.portrait-spark');
-      const note = area.querySelector('.portrait-note');
-      gsap.set(area, { perspective: 900 });
-      const tilt = {
-        rx: gsap.quickTo(frame, 'rotationX', { duration: 0.6, ease: 'power3.out' }),
-        ry: gsap.quickTo(frame, 'rotationY', { duration: 0.6, ease: 'power3.out' }),
-        sx: gsap.quickTo(spark, 'x', { duration: 0.8, ease: 'power3.out' }),
-        sy: gsap.quickTo(spark, 'y', { duration: 0.8, ease: 'power3.out' }),
-        nx: gsap.quickTo(note, 'x', { duration: 0.7, ease: 'power3.out' }),
-        ny: gsap.quickTo(note, 'y', { duration: 0.7, ease: 'power3.out' }),
+      const drift = {
+        x: gsap.quickTo(spark, 'x', { duration: 0.8, ease: 'power3.out' }),
+        y: gsap.quickTo(spark, 'y', { duration: 0.8, ease: 'power3.out' }),
       };
       const move = (event) => {
         const box = area.getBoundingClientRect();
         const x = (event.clientX - box.left) / box.width - 0.5;
         const y = (event.clientY - box.top) / box.height - 0.5;
-        tilt.ry(x * 10); tilt.rx(-y * 8);
-        tilt.sx(x * -18); tilt.sy(y * -18);
-        tilt.nx(x * 12); tilt.ny(y * 10);
+        drift.x(x * -18); drift.y(y * -18);
       };
-      const leave = () => Object.values(tilt).forEach((set) => set(0));
+      const leave = () => Object.values(drift).forEach((set) => set(0));
       area.addEventListener('pointermove', move);
       area.addEventListener('pointerleave', leave);
       return () => {

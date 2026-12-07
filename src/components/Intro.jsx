@@ -27,13 +27,15 @@ export default function Intro() {
       </div>
     </div>
     <div className="portrait-composition">
-      <div className="portrait-orbit" aria-hidden="true" />
-      <span className="portrait-spark" aria-hidden="true"><Icon name="asterisk" /></span>
-      <figure className="portrait-frame">
-        <HeroCharacter />
-        <figcaption><Icon name="pin" /> {t(profile.location)}</figcaption>
-      </figure>
-      <div className="portrait-note"><Icon name="code" /><span>{t(profile.portraitNote)[0]} <br />{t(profile.portraitNote)[1]}</span></div>
+      <div className="portrait-stage">
+        <div className="portrait-orbit" aria-hidden="true" />
+        <figure className="portrait-frame">
+          <HeroCharacter />
+          <figcaption><Icon name="pin" /> {t(profile.location)}</figcaption>
+        </figure>
+        <span className="portrait-spark" aria-hidden="true"><Icon name="asterisk" /></span>
+      </div>
+      <p className="portrait-note">{t(profile.portraitNote)[0]} <br />{t(profile.portraitNote)[1]}</p>
     </div>
     <dl className="academic-strip">
       {profile.academic.map((item, index) => <div key={index}>

@@ -11,7 +11,9 @@
 .nav-links a:hover::after { transform: scaleX(.45); }
 .nav-links a[aria-current]::after { transform: scaleX(1); background: var(--pink-deep); }
 .site-header nav .nav-contact { transition: background 200ms, color 200ms, border-color 200ms; }
-.site-header nav .nav-contact:hover, .site-header nav .nav-contact[aria-current] { background: black; color: white; border-color: black; text-decoration: none; }
+@media (hover: hover) {
+  .site-header nav .nav-contact:hover { background: black; color: white; border-color: black; text-decoration: none; }
+}
 .scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--pink-deep); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .language-switch { display: inline-flex; padding: 3px; border: 1px solid rgb(0 0 0 / 22%); border-radius: 100px; }
 .language-switch button { min-width: 36px; min-height: 30px; padding: 2px 8px; border: 0; border-radius: 100px; background: transparent; font-size: 11px; font-weight: 600; letter-spacing: .4px; transition: background 180ms, color 180ms; }
@@ -32,7 +34,6 @@
 .availability-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #22a05a; animation: availability-pulse 2.2s ease-out infinite; }
 @keyframes availability-pulse { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
 .academic-value { font-variant-numeric: tabular-nums; }
-.portrait-frame { transform-style: preserve-3d; }
 
 @media (max-width: 800px) {
   .nav-links { gap: 22px; }

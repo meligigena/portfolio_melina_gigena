@@ -102,16 +102,17 @@ test('public content, links and local resources', async ({ page }) => {
   await expect(page.locator('.contact-email')).toHaveAttribute('target', '_blank');
   await expect(page.locator('.contact-email')).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(page.locator('a[href*="/cvs/"]')).toHaveCount(0);
-  const portraitCollision = await page.locator('.portrait-composition').evaluate((element) => {
-    const note = element.querySelector('.portrait-note').getBoundingClientRect();
-    const captionElement = element.querySelector('figcaption');
-    const text = [...captionElement.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
-    const range = document.createRange();
-    range.selectNodeContents(text);
-    const caption = range.getBoundingClientRect();
-    return note.left < caption.right && note.right > caption.left && note.top < caption.bottom && note.bottom > caption.top;
+  const portrait = await page.locator('.portrait-composition').evaluate((element) => {
+    const frame = element.querySelector('.portrait-frame');
+    const star = element.querySelector('.portrait-spark');
+    const matrix = new DOMMatrix(getComputedStyle(frame).transform);
+    return {
+      noteBelowFrame: element.querySelector('.portrait-note').getBoundingClientRect().top >= frame.getBoundingClientRect().bottom,
+      straight: matrix.b === 0 && matrix.c === 0 && matrix.is2D,
+      starInFront: Number(getComputedStyle(star).zIndex) > 0,
+    };
   });
-  expect(portraitCollision).toBe(false);
+  expect(portrait).toEqual({ noteBelowFrame: true, straight: true, starInFront: true });
   await page.locator('#contacto').scrollIntoViewIfNeeded();
   await expect(page.getByRole('heading', { name: 'Contacto.', exact: true })).toBeVisible();
   await expect(page.locator('.contact-content > .section-kicker')).toHaveCount(0);
@@ -298,13 +299,14 @@ test('keyboard controls and sideways swipes', async ({ page }, testInfo) => {
   await expect(page.locator('.project-counter')).toHaveText('4 de 5');
   const software = page.getByRole('button', { name: 'Desarrollo de software', exact: true });
   if (testInfo.project.name === 'mobile') {
-    // Phones scroll the filters away while browsing: go back up to them, as a person would.
+    // The filters stay at hand while browsing: tap one without going back up.
     const fourthAgain = page.locator('[data-project="sol-fanara"]');
     await expect.poll(async () => Math.abs((await cardState(fourthAgain)).center - (await cardState(fourthAgain)).viewport / 2)).toBeLessThanOrEqual(2);
     await page.waitForTimeout(700);
-    await page.locator('#proyectos').evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + scrollY - 80));
-  }
-  await software.click();
+    await expect(software).toBeInViewport({ ratio: 1 });
+    const box = await software.boundingBox();
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  } else await software.click();
   await expect(software).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.project-card')).toHaveCount(4);
   if (testInfo.project.name === 'mobile') {
@@ -407,7 +409,9 @@ test('phones and tablets browse every project with vertical scroll before the ne
     const card = page.locator('.project-card').nth(index);
     await expect.poll(async () => Math.abs((await cardState(card)).center - (await cardState(card)).viewport / 2)).toBeLessThanOrEqual(2);
     const state = await cardState(card);
-    expect(state.top).toBeGreaterThanOrEqual(header);
+    const filters = await page.locator('.project-filters').boundingBox();
+    expect(filters.y).toBeGreaterThanOrEqual(header - 1);
+    expect(state.top).toBeGreaterThanOrEqual(filters.y + filters.height);
     expect(state.bottom).toBeLessThanOrEqual((await page.locator('.gallery-controls').boundingBox()).y);
     expect(await card.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
     expect(await page.locator('#certificados').evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(state.height);

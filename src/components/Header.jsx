@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { certificates } from '../content/certificates';
 import { useLanguage } from '../i18n/language';
 import { useSmoothAnchors } from '../smoothScroll';
+import Icon from './Icon';
 
 const sections = [
   { id: 'sobre-mi', label: { es: 'Sobre mí', en: 'About' } },
@@ -80,7 +81,7 @@ export default function Header({ anchorBase = '' }) {
     <nav aria-label={t({ es: 'Navegación principal', en: 'Main navigation' })}>
       <div className="nav-links" id="site-menu">{items.map(link)}<LanguageSwitch className="menu-language" /></div>
       <LanguageSwitch className="header-language" />
-      <a className="nav-contact" href={`${anchorBase}#contacto`} aria-current={active === 'contacto' ? 'location' : undefined} onClick={close}>{t({ es: 'Contactame', en: 'Contact me' })} <span aria-hidden="true">↗</span></a>
+      <a className="nav-contact" href={`${anchorBase}#contacto`} aria-current={active === 'contacto' ? 'location' : undefined} onClick={close}>{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a>
       <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-menu" aria-label={menuOpen ? t({ es: 'Cerrar menú', en: 'Close menu' }) : t({ es: 'Abrir menú', en: 'Open menu' })} onClick={() => setMenuOpen((open) => !open)}><span aria-hidden="true" /></button>
     </nav>
     <span className="scroll-progress" ref={progress} aria-hidden="true" />

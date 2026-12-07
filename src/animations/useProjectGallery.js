@@ -6,6 +6,7 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
     const section = rootRef.current;
     const stage = section.querySelector('.gallery-stage');
     const heading = section.querySelector('.gallery-heading');
+    const filters = section.querySelector('.project-filters');
     const controls = section.querySelector('.gallery-controls');
     const viewport = section.querySelector('.projects-viewport');
     const track = section.querySelector('.projects-track');
@@ -29,14 +30,14 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         if (box.top <= middle && box.bottom > middle) place = { element, index, ratio: (middle - box.top) / box.height };
       });
     };
-    // Phones scroll the heading away, so the stage needs its height to stick right below it.
-    const syncHeading = () => section.style.setProperty('--heading-height', heading.offsetTop + heading.offsetHeight + 'px');
+    // Phones scroll the title away and keep the filters, so the stage needs to know how much sits above them.
+    const syncTitle = () => section.style.setProperty('--title-height', filters.offsetTop + 'px');
     // Sticking only makes sense if every card shows whole; otherwise the sideways carousel stays.
     const fitsScreen = () => {
       const { mode } = section.dataset;
       const { scrollLeft } = viewport;
       section.dataset.mode = 'sticky';
-      syncHeading();
+      syncTitle();
       const fits = cards.every((card) => card.scrollHeight <= card.clientHeight + 1);
       if (mode && mode !== 'sticky') {
         section.dataset.mode = mode;
@@ -84,7 +85,7 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
       const measure = () => {
         let step = 0;
         if (sticky) {
-          syncHeading();
+          syncTitle();
           step = Math.round(Math.max((slots[1].offsetLeft - slots[0].offsetLeft) * 1.1, viewport.offsetHeight * 0.9));
         }
         layout = getGalleryLayout(slots.map(centerOf), viewport.clientWidth / 2, step);
@@ -125,7 +126,8 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         if (driven && tween) {
           // A snap still running would fight this movement.
           tween.scrollTrigger.getTween(true)?.kill();
-          const target = tween.scrollTrigger.start + getProjectScroll(layout, index);
+          // Just past the start counts as stuck, which hides the title behind the header.
+          const target = tween.scrollTrigger.start + Math.max(getProjectScroll(layout, index), sticky ? 2 : 0);
           if (behavior !== 'smooth') window.scrollTo({ top: target, behavior: 'instant' });
           else {
             const position = { y: window.scrollY };
@@ -195,14 +197,9 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         const slot = event.target.closest('.project-slot');
         if (slot && !reduced && (!driven || event.target.matches(':focus-visible'))) select(Number(slot.dataset.index), 'instant');
       };
-      // Keyboard focus on a filter that phones already scrolled away: go back to where the heading shows.
-      const onHeadingFocus = (event) => {
-        if (!section.hasAttribute('data-stuck') || !event.target.matches(':focus-visible')) return;
-        const top = parseFloat(getComputedStyle(stage).top);
-        if (top < 0) window.scrollTo({ top: tween.scrollTrigger.start + top - 24, behavior: 'instant' });
-      };
-      // Focusing a control makes the browser scroll to it, which would skip projects: stay on the current one.
+      // Focusing a filter or a control makes the browser scroll to it, which would skip projects: stay on the current one.
       const onControlsFocus = (event) => { if (event.target.matches('.round-control:focus-visible')) select(active, 'instant'); };
+      const onFiltersFocus = (event) => { if (section.hasAttribute('data-stuck') && event.target.matches(':focus-visible')) select(active, 'instant'); };
       const cancelNavigation = () => navigation?.kill();
       const onKeyDown = (event) => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key) || reduced) return;
@@ -239,7 +236,7 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         viewport.addEventListener('pointermove', onPointerMove);
         viewport.addEventListener('pointerup', onPointerUp);
         viewport.addEventListener('pointercancel', onPointerCancel);
-        heading.addEventListener('focusin', onHeadingFocus);
+        filters.addEventListener('focusin', onFiltersFocus);
         controls.addEventListener('focusin', onControlsFocus);
       }
       const observer = new ResizeObserver(scheduleRefresh);
@@ -278,14 +275,14 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         viewport.removeEventListener('pointermove', onPointerMove);
         viewport.removeEventListener('pointerup', onPointerUp);
         viewport.removeEventListener('pointercancel', onPointerCancel);
-        heading.removeEventListener('focusin', onHeadingFocus);
+        filters.removeEventListener('focusin', onFiltersFocus);
         controls.removeEventListener('focusin', onControlsFocus);
         track.removeEventListener('focusin', onFocus);
         window.removeEventListener('wheel', cancelNavigation);
         window.removeEventListener('touchstart', cancelNavigation);
         cards.forEach((card) => ['transform', 'opacity', 'visibility'].forEach((property) => card.style.removeProperty(property)));
         track.style.removeProperty('transform');
-        section.style.removeProperty('--heading-height');
+        section.style.removeProperty('--title-height');
         section.style.removeProperty('--gallery-distance');
         delete section.dataset.stuck;
         delete section.dataset.mode;

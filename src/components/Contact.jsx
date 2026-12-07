@@ -19,7 +19,7 @@ export default function Contact() {
   return <section className="contact" id="contacto" aria-labelledby="contact-title" ref={root}>
     <div className="contact-content page-width">
       <div className="contact-heading"><h2 id="contact-title">{t({ es: 'Contacto.', en: 'Contact.' })}</h2><Icon name="spark" className="contact-spark" /></div>
-      <p className="contact-lead">{t({ es: '¿Buscás a alguien con ganas de aprender y de construir soluciones? Escribime, respondo rápido.', en: 'Looking for someone eager to learn and build solutions? Drop me a line, I reply quickly.' })}</p>
+      <p className="contact-lead">{t({ es: '¿Buscás a alguien con ganas de aprender y de construir soluciones? Escribime.', en: 'Looking for someone eager to learn and build solutions? Drop me a line.' })}</p>
       <p className="contact-availability"><span className="availability-dot" aria-hidden="true" />{t(profile.availability.role)} · {t(profile.availability.hours)}</p>
       <div className="contact-channels">
         <a className="channel channel-email contact-email" href={profile.links.email} target="_blank" rel="noopener noreferrer" aria-label={t({ es: `Email: escribir a ${profile.email} en Gmail (nueva pestaña)`, en: `Email: write to ${profile.email} via Gmail (new tab)` })}><Icon name="mail" /> Email</a>
@@ -29,7 +29,6 @@ export default function Contact() {
       </div>
       <figure className="contact-photo">
         <img src={portrait} alt={t({ es: 'Foto de Melina Gigena', en: 'Photo of Melina Gigena' })} width="786" height="1067" loading="lazy" />
-        <figcaption>{t({ es: 'Esta soy yo :)', en: 'This is me :)' })}</figcaption>
       </figure>
       <div className="contact-bottom">
         <p><Icon name="pin" />{t(profile.location)}</p>
