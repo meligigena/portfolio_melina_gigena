@@ -253,3 +253,19 @@ test('detail stays within the viewport and produces review screenshots', async (
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
 });
+
+test('header links on a project page open the chosen section of the home page', async ({ page }) => {
+  for (const id of ['sobre-mi', 'proyectos', 'certificados', 'contacto']) {
+    await page.goto('/proyectos/libros-iva');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const menu = page.locator('.menu-toggle');
+    if (id !== 'contacto' && await menu.isVisible()) await menu.click();
+    await page.locator(`.site-header nav a[href="/#${id}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+    await expect.poll(() => page.locator(`#${id}`).evaluate((element) => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      return Math.abs(Math.min(max, element.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(element).scrollMarginTop)) - scrollY);
+    })).toBeLessThanOrEqual(2);
+  }
+});

@@ -53,3 +53,28 @@ export function useSmoothAnchors() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 }
+
+// Arriving from another page with "/#section": the browser looks for the section before React draws it, so go there once
+// it exists and stay on it while fonts, images and the gallery settle. Back and reload keep the browser's own position.
+const SETTLE_TIME = 3000;
+export function useArrivalSection(enabled) {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const element = enabled && id && document.getElementById(id);
+    const visit = performance.getEntriesByType('navigation')[0]?.type;
+    if (!element || visit === 'reload' || visit === 'back_forward') return undefined;
+    const align = () => window.scrollTo({ top: targetTop(element), behavior: 'instant' });
+    const observer = new ResizeObserver(align);
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      inputs.forEach((type) => window.removeEventListener(type, stop));
+    };
+    const timer = setTimeout(stop, SETTLE_TIME);
+    inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+    align();
+    observer.observe(document.body);
+    return stop;
+  }, [enabled]);
+}

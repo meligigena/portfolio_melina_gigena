@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { certificates } from '../content/certificates';
 import { useLanguage } from '../i18n/language';
-import { useSmoothAnchors } from '../smoothScroll';
+import { useArrivalSection, useSmoothAnchors } from '../smoothScroll';
 import Icon from './Icon';
 
 const sections = [
@@ -25,6 +25,7 @@ export default function Header({ anchorBase = '' }) {
   const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   useSmoothAnchors();
+  useArrivalSection(!anchorBase);
   const items = sections.filter((section) => !section.optional || certificates.length > 0);
   const sectionIds = items.map((item) => item.id).join(' ');
 
