@@ -297,6 +297,13 @@ test('keyboard controls and sideways swipes', async ({ page }, testInfo) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('.project-counter')).toHaveText('4 de 5');
   const software = page.getByRole('button', { name: 'Desarrollo de software', exact: true });
+  if (testInfo.project.name === 'mobile') {
+    // Phones scroll the filters away while browsing: go back up to them, as a person would.
+    const fourthAgain = page.locator('[data-project="sol-fanara"]');
+    await expect.poll(async () => Math.abs((await cardState(fourthAgain)).center - (await cardState(fourthAgain)).viewport / 2)).toBeLessThanOrEqual(2);
+    await page.waitForTimeout(700);
+    await page.locator('#proyectos').evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + scrollY - 80));
+  }
   await software.click();
   await expect(software).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.project-card')).toHaveCount(4);
@@ -438,4 +445,16 @@ test('rotating the phone keeps the project on screen', async ({ page }, testInfo
     await expect(page.locator('.project-card').nth(2)).toBeInViewport();
     await page.waitForTimeout(500);
   }
+});
+
+test('reaching the arrows with the keyboard does not skip projects', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'desktop', 'The sticky gallery is for phones and tablets.');
+  await ready(page);
+  await page.keyboard.press('Tab');
+  await page.getByRole('button', { name: 'Proyecto siguiente' }).focus();
+  await page.waitForTimeout(700);
+  await expect(page.locator('.project-counter')).toHaveText('1 de 5');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(1200);
+  await expect(page.locator('.project-counter')).toHaveText('2 de 5');
 });

@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import portrait from '../assets/melina.webp';
 import { profile } from '../content/profile';
 import useContactAnimation from '../animations/useContactAnimation';
 import { useLanguage } from '../i18n/language';
@@ -26,6 +27,10 @@ export default function Contact() {
         <a className="channel channel-linkedin" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
         <a className="channel" href={profile.links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
       </div>
+      <figure className="contact-photo">
+        <img src={portrait} alt={t({ es: 'Foto de Melina Gigena', en: 'Photo of Melina Gigena' })} width="786" height="1067" loading="lazy" />
+        <figcaption>{t({ es: 'Esta soy yo :)', en: 'This is me :)' })}</figcaption>
+      </figure>
       <div className="contact-bottom">
         <p><Icon name="pin" />{t(profile.location)}</p>
       </div>

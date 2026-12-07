@@ -10,6 +10,7 @@ export default function useContactAnimation(root) {
       }).from('.contact-heading', { y: 36, opacity: 0 })
         .from('.contact-lead, .contact-availability', { y: 18, opacity: 0, stagger: 0.08 }, '-=0.45')
         .from('.channel', { y: 16, scale: 0.95, opacity: 0, stagger: 0.07, duration: 0.5, ease: 'back.out(2)' }, '-=0.35')
+        .from('.contact-photo', { y: 30, opacity: 0, duration: 0.9 }, 0.15)
         .from('.contact-bottom > *, .site-footer > *', { y: 16, opacity: 0, stagger: 0.09, duration: 0.55 }, '-=0.4');
 
       const star = root.current.querySelector('.contact-spark');

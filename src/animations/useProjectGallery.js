@@ -6,6 +6,7 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
     const section = rootRef.current;
     const stage = section.querySelector('.gallery-stage');
     const heading = section.querySelector('.gallery-heading');
+    const controls = section.querySelector('.gallery-controls');
     const viewport = section.querySelector('.projects-viewport');
     const track = section.querySelector('.projects-track');
     const slots = track ? [...track.children] : [];
@@ -122,6 +123,8 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         if (index < 0 || index >= slots.length || reduced) return;
         navigation?.kill();
         if (driven && tween) {
+          // A snap still running would fight this movement.
+          tween.scrollTrigger.getTween(true)?.kill();
           const target = tween.scrollTrigger.start + getProjectScroll(layout, index);
           if (behavior !== 'smooth') window.scrollTo({ top: target, behavior: 'instant' });
           else {
@@ -163,7 +166,7 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
             // Touch screens use position: sticky instead: the browser holds the stage, so fast swipes don't make it jump.
             pin: pinned,
             scrub: true,
-            snap: sticky ? { snapTo: (progress, trigger) => getSnapProgress(layout, progress, trigger.direction), inertia: false, delay: 0.12, duration: { min: 0.25, max: 0.45 }, ease: 'power2.out' } : undefined,
+            snap: sticky ? { snapTo: (progress, trigger) => navigation?.isActive() ? progress : getSnapProgress(layout, progress, trigger.direction), inertia: false, delay: 0.12, duration: { min: 0.25, max: 0.45 }, ease: 'power2.out' } : undefined,
             invalidateOnRefresh: true,
             onRefreshInit: measure,
             onRefresh: updateCards,
@@ -198,6 +201,8 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         const top = parseFloat(getComputedStyle(stage).top);
         if (top < 0) window.scrollTo({ top: tween.scrollTrigger.start + top - 24, behavior: 'instant' });
       };
+      // Focusing a control makes the browser scroll to it, which would skip projects: stay on the current one.
+      const onControlsFocus = (event) => { if (event.target.matches('.round-control:focus-visible')) select(active, 'instant'); };
       const cancelNavigation = () => navigation?.kill();
       const onKeyDown = (event) => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key) || reduced) return;
@@ -235,6 +240,7 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         viewport.addEventListener('pointerup', onPointerUp);
         viewport.addEventListener('pointercancel', onPointerCancel);
         heading.addEventListener('focusin', onHeadingFocus);
+        controls.addEventListener('focusin', onControlsFocus);
       }
       const observer = new ResizeObserver(scheduleRefresh);
       observer.observe(viewport);
@@ -273,6 +279,7 @@ export default function useProjectGallery(rootRef, controlsRef, onActiveChange, 
         viewport.removeEventListener('pointerup', onPointerUp);
         viewport.removeEventListener('pointercancel', onPointerCancel);
         heading.removeEventListener('focusin', onHeadingFocus);
+        controls.removeEventListener('focusin', onControlsFocus);
         track.removeEventListener('focusin', onFocus);
         window.removeEventListener('wheel', cancelNavigation);
         window.removeEventListener('touchstart', cancelNavigation);
