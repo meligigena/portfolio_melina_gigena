@@ -76,10 +76,9 @@ test('public content, links and local resources', async ({ page }) => {
   expect(await page.locator('.project-card').evaluateAll((cards) => cards.map((card) => card.dataset.project))).toEqual(['glowside', 'libros-iva', 'tickets-ti', 'sol-fanara', 'invitacion']);
   await expect(page.locator('[data-project="academicos"]')).toHaveCount(0);
   await expect(page.locator('.journey-related')).toHaveText(['Proyecto relacionado: Glowside', 'Proyecto relacionado: Automatización libros IVA']);
-  await expect(page.locator('[data-project="libros-iva"] .cover-metric')).toHaveText('−97 % de tiempo');
   await expect(page.locator('[data-project="libros-iva"] .project-detail-link')).toHaveAttribute('href', '/proyectos/libros-iva');
   await expect(page.locator('[data-project="libros-iva"] .project-link').first()).toHaveAttribute('href', 'https://estudio-contable-ten.vercel.app/demo');
-  await expect(page.locator('[data-project="libros-iva"] .project-technologies li')).toHaveText(['Python', 'FastAPI', 'openpyxl', 'JavaScript', 'Chrome Extension (MV3)', 'Vercel', 'Claude Code · agente de IA']);
+  await expect(page.locator('[data-project="libros-iva"] .project-technologies li')).toHaveText(['−97 % de tiempo', 'Python', 'FastAPI', 'openpyxl', 'JavaScript', 'Chrome Extension (MV3)', 'Vercel', 'Claude Code · agente de IA']);
   await expect(page.getByText('Mi aporte')).toHaveCount(0);
   await expect(page.locator('[data-project="glowside"] .project-technologies li')).toHaveText(['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'Playwright', 'Claude Code · agente de IA']);
   await expect(page.locator('[data-project="glowside"] a')).toHaveCount(2);

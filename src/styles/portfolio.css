@@ -91,8 +91,6 @@
 [data-project='glowside'] .project-cover img { position: absolute; inset: 0; }
 .gallery:not([data-mode='reduced']) [data-project='glowside'] .project-cover { flex-grow: 99; max-height: calc(var(--card-width) * .66); }
 .cover-label { position: absolute; bottom: 12px; left: 18px; font-size: 10px; padding: 2px 8px; border: 1px solid rgb(0 0 0 / 13%); border-radius: 20px; background: rgb(255 255 255 / 85%); }
-.cover-metric { position: absolute; top: 12px; right: 12px; display: flex; align-items: baseline; gap: 6px; padding: 5px 14px; border-radius: 40px; background: var(--pink-deep); color: white; font-size: 12px; line-height: 1.2; white-space: nowrap; box-shadow: 0 4px 14px rgb(0 0 0 / 25%); }
-.cover-metric strong { font-size: 24px; font-weight: 700; letter-spacing: -.6px; }
 .invitation-concept { display: flex; align-items: center; flex-direction: column; padding-top: 13px; width: 100%; }
 .invitation-concept > span:first-child { font-family: var(--font-script); font-size: clamp(48px, 5vw, 70px); line-height: 1.4; color: black; }
 .invitation-flourish { display: flex; align-items: center; gap: 10px; color: #555; }
@@ -107,6 +105,8 @@
 .project-description { margin-top: 11px; color: #484448; font-size: 15px; line-height: 1.5; }
 .project-technologies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
 .project-technologies li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
+/* A project's headline result: larger and solid, with the same height as the other tags. */
+.project-technologies .tech-metric { padding: 0 10px; border-color: var(--pink-deep); background: var(--pink-deep); color: white; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .project-technologies .tech-ai { display: inline-flex; align-items: center; gap: 5px; border-color: var(--pink-deep); background: var(--pink-soft); color: var(--pink-deep); font-weight: 600; }
 .project-technologies .tech-ai .icon { width: 11px; height: 11px; }
 .project-note { font-size: 14px; color: var(--muted); margin-top: 23px; }
@@ -329,8 +329,6 @@
   .project-bottom { padding-top: 15px; }
   .project-link, .coming-soon { font-size: 13px; }
   .cover-label { font-size: 9px; left: 14px; bottom: 10px; }
-  .cover-metric { top: 8px; right: 8px; padding: 4px 11px; font-size: 11px; }
-  .cover-metric strong { font-size: 20px; }
   .invitation-concept > span:first-child { font-size: 50px; }
   .gallery-controls { flex-wrap: wrap; gap: 15px; }
   .gallery-hint { font-size: 10px; gap: 5px; }
@@ -388,18 +386,11 @@
   .gallery[data-mode='pinned'] .projects-viewport { --card-width: min(72vw, 900px); padding-block: 54px 30px; }
   .gallery[data-mode='pinned'] .project-card { display: grid; grid-template-columns: 32% minmax(0, 1fr); }
   .gallery[data-mode='pinned'] .project-cover { height: 100%; min-height: 220px; border-right: 1px solid var(--line); border-bottom: 0; }
-  /* The tall crop shows the ARCA → Excel heading, so the figure moves below the ledger. */
-  .gallery[data-mode='pinned'] .cover-metric { top: auto; bottom: 10px; right: 10px; padding-inline: 12px; }
   .gallery[data-mode='pinned'] .project-body { padding: 18px 22px 12px; }
   .gallery[data-mode='pinned'] .project-body h3 { font-size: 24px; }
   .gallery[data-mode='pinned'] .project-description { font-size: 14px; margin-top: 8px; }
   .gallery[data-mode='pinned'] .project-technologies { margin-top: 10px; }
   .gallery[data-mode='pinned'] .invitation-concept > span:first-child { font-size: 37px; text-align: center; }
-}
-
-/* No room for both tags at the foot of the narrow tall cover. */
-@media (min-width: 1024px) and (max-width: 1260px) and (max-height: 850px) {
-  .gallery[data-mode='pinned'] [data-project='libros-iva'] .cover-label { display: none; }
 }
 
 @media (max-width: 360px) {

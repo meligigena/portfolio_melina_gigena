@@ -48,7 +48,7 @@ export const projects = [
     cover: ivaCover,
     coverAlt: { es: 'Ilustración de un libro de IVA Ventas con facturas ficticias ya cargadas y verificadas.', en: 'Illustration of a sales VAT ledger with fictional invoices already loaded and checked.' },
     coverLabel: { es: 'Demo + extensión', en: 'Demo + extension' },
-    coverMetric: { value: { es: '−97 %', en: '−97%' }, label: { es: 'de tiempo', en: 'time spent' } },
+    metric: { es: '−97 % de tiempo', en: '−97% time spent' },
   },
   {
     id: 'tickets-ti',
