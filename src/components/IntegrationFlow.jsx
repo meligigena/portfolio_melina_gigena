@@ -55,7 +55,7 @@ export default function IntegrationFlow({ steps = integrationSteps, title = 'Del
         </li>)}
       </ol>
     </div>
-    <div className="cs-flow-description" id={descriptionId} role="status" aria-live="polite" aria-atomic="true"><Icon name={steps[selected].icon} /><p><strong>{t(steps[selected].tool)}</strong>{t(steps[selected].detail)}</p></div>
+    <div className="cs-flow-description" id={descriptionId} role="status" aria-live="polite" aria-atomic="true"><Icon name={steps[selected].icon} /><div><p><strong>{t(steps[selected].tool)}</strong>{t(steps[selected].detail)}</p>{steps[selected].points && <ul className="cs-flow-points">{steps[selected].points.map((point) => <li key={t(point.term)}><b>{t(point.term)}:</b> {t(point.text)}</li>)}</ul>}</div></div>
     {footnote && <p className="cs-flow-footnote">{t(footnote)}</p>}
   </div>;
 }

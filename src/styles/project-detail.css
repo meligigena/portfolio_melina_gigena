@@ -51,6 +51,10 @@
 .cs-flow-description > .icon { color: var(--pink-deep); margin-top: 3px; }
 .cs-flow-description p { font-size: 14px; max-width: 850px; }
 .cs-flow-description strong { display: block; font-size: 14px; margin-bottom: 3px; }
+.cs-flow-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; margin-top: 12px; font-size: 14px; }
+.cs-flow-points li { position: relative; padding-left: 15px; }
+.cs-flow-points li::before { content: ''; position: absolute; top: .6em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--pink-deep); }
+.cs-flow-points b { font-weight: 600; }
 .cs-flow-footnote { font-size: 11px; color: var(--muted); margin-top: 13px; }
 .cs-section-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 42px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .cs-section-nav a { min-height: 44px; display: flex; align-items: center; }
@@ -182,6 +186,7 @@
   .cs-flow-connector > svg { transform: translate(-50%, -50%) rotate(90deg); }
   .cs-flow-description { margin: 0; flex-direction: column; align-self: center; padding: 24px; }
   .cs-flow-description p { font-size: 14px; }
+  .cs-flow-points { grid-template-columns: 1fr; }
   .cs-flow-description strong { margin-bottom: 15px; }
   .cs-flow-footnote { grid-column: 1 / -1; margin-top: 22px; }
   .cs-experience-layout { grid-template-columns: 1fr; gap: 38px; }
