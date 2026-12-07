@@ -16,6 +16,7 @@
   --font-display: 'Syne', Arial, sans-serif;
   --font-script: 'Pinyon Script', 'Brush Script MT', cursive;
   --font-logo: 'Manrope', Arial, sans-serif;
+  --header-height: 80px;
   --page-width: 1248px;
   --page-gutter: clamp(24px, 5vw, 80px);
 }

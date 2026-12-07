@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getGalleryLayout, getGalleryX, getProjectState, getProjectScroll } from '../../src/animations/projectGalleryGeometry.js';
+import { getGalleryLayout, getGalleryX, getProjectState, getProjectScroll, getScrollAtX, getSnapProgress } from '../../src/animations/projectGalleryGeometry.js';
 
 test('the first and last projects center completely as the track moves left', () => {
   const layout = getGalleryLayout([340, 1100, 1860], 720);
@@ -59,4 +59,28 @@ test('resizing and filtering rebuild the travel and clamp out-of-range progress'
   assert.equal(getGalleryX(narrow, 1), getGalleryX(narrow, 2));
   assert.equal(getProjectScroll(narrow, -1), 0);
   assert.equal(getProjectScroll(narrow, 2), 0);
+});
+
+test('the stepped layout rests on every project and can be reversed from x', () => {
+  const centers = [168, 518, 868];
+  const layout = getGalleryLayout(centers, 195, 500);
+  assert.equal(layout.distance, 1250);
+  centers.forEach((center, index) => {
+    for (const nudge of [-90, 0, 90]) {
+      const scroll = Math.max(0, index * 500 + nudge);
+      assert.equal(center + getGalleryX(layout, scroll / layout.distance), 195);
+    }
+  });
+  for (const scroll of [150, 250, 380, 700, 850]) {
+    assert.ok(Math.abs(getScrollAtX(layout, getGalleryX(layout, scroll / layout.distance)) - scroll) < 0.001);
+  }
+});
+
+test('snapping only finishes a half-done change, in the direction of travel', () => {
+  const layout = getGalleryLayout([168, 518, 868], 195, 500);
+  const snap = (scroll, direction) => Math.round(getSnapProgress(layout, scroll / layout.distance, direction) * layout.distance);
+  assert.equal(snap(80, 1), 80);
+  assert.equal(snap(250, 1), 500);
+  assert.equal(snap(250, -1), 0);
+  assert.equal(snap(1150, 1), 1150);
 });

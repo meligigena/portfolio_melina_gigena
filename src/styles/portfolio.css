@@ -1,4 +1,4 @@
-.site-header { position: sticky; top: 0; z-index: 100; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-inline: var(--page-gutter); background: var(--pink-header); border-bottom: 1px solid rgb(0 0 0 / 10%); }
+.site-header { position: sticky; top: 0; z-index: 100; height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-inline: var(--page-gutter); background: var(--pink-header); border-bottom: 1px solid rgb(0 0 0 / 10%); }
 .wordmark { font-family: var(--font-logo); font-weight: 600; font-size: 30px; letter-spacing: -1px; line-height: 1; min-height: 44px; display: inline-flex; align-items: center; padding-block: 6px; flex-shrink: 0; }
 .wordmark:hover { text-decoration: none; }
 .wordmark span { color: var(--pink-deep); }
@@ -81,8 +81,12 @@
 .project-slot { width: var(--card-width); flex-shrink: 0; scroll-snap-align: center; scroll-snap-stop: always; }
 .project-card { height: 100%; background: white; border: 1px solid rgb(0 0 0 / 13%); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transform-origin: center; box-shadow: 0 12px 32px rgb(111 42 68 / 6%); }
 .project-cover { position: relative; height: 205px; flex-shrink: 0; border-bottom: 1px solid var(--line); display: flex; justify-content: center; align-items: center; }
-/* Covers are 6:5 posters: the key content sits in a centered band that every card crop shows. */
+/* Covers are 6:5 posters: the key content sits in a centered band that every card crop shows. Glowside has a wide and a tall version instead. */
+.project-cover picture { display: contents; }
 .poster-cover img { width: 100%; height: 100%; object-fit: cover; }
+/* Glowside's cover takes the card's spare height so both devices read larger; it never stretches the card. */
+[data-project='glowside'] .project-cover img { position: absolute; inset: 0; }
+.gallery:not([data-mode='reduced']) [data-project='glowside'] .project-cover { flex-grow: 99; max-height: calc(var(--card-width) * .66); }
 .cover-label { position: absolute; bottom: 12px; left: 18px; font-size: 10px; padding: 2px 8px; border: 1px solid rgb(0 0 0 / 13%); border-radius: 20px; background: rgb(255 255 255 / 85%); }
 .invitation-concept { display: flex; align-items: center; flex-direction: column; padding-top: 13px; width: 100%; }
 .invitation-concept > span:first-child { font-family: var(--font-script); font-size: clamp(48px, 5vw, 70px); line-height: 1.4; color: black; }
@@ -124,6 +128,7 @@
 .project-counter > span { font-weight: 400; font-size: 12px; }
 .gallery-skip { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; padding-block: 12px; }
 .gallery-skip .icon { width: 15px; height: 15px; }
+.gallery-stage { display: contents; }
 .gallery[data-mode='pinned'] { height: 100svh; display: flex; flex-direction: column; padding-block: 112px 25px; }
 .gallery[data-mode='pinned'] #project-results { display: flex; flex: 1; min-height: 0; }
 .gallery[data-mode='pinned'] .projects-viewport { --card-width: min(58vw, 680px); flex: 1; min-height: 0; display: flex; align-items: center; padding-block: 62px 38px; overflow: clip; scroll-snap-type: none; }
@@ -135,6 +140,25 @@
 .gallery[data-mode='pinned'] .project-bottom { padding-top: 12px; }
 .gallery[data-mode='pinned'] .desktop-hint { display: inline; }
 .gallery[data-mode='pinned'] .touch-hint { display: none; }
+/* Phones and tablets held upright: the stage sticks below the header while the section's extra height moves the projects sideways.
+   Sizes use svh, which doesn't change when the browser bars hide. */
+.gallery[data-mode='sticky'] { padding-block: 0; }
+.gallery[data-mode='sticky']::after { content: ''; display: block; height: var(--gallery-distance, 0px); }
+.gallery[data-mode='sticky'] .gallery-stage { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); display: flex; flex-direction: column; padding-block: clamp(24px, 4svh, 52px) 20px; }
+.gallery[data-mode='sticky'] #project-results { display: flex; flex: 1; min-height: 0; }
+.gallery[data-mode='sticky'] .projects-viewport { flex: 1; min-width: 0; display: flex; align-items: center; overflow: hidden; overflow: clip; scroll-snap-type: none; touch-action: pan-y pinch-zoom; }
+.gallery[data-mode='sticky'] .projects-track { max-height: 100%; padding-inline: 0; will-change: transform; }
+.gallery[data-mode='sticky'] .project-slot { perspective: 1400px; }
+.gallery[data-mode='sticky'] .project-card { will-change: transform; }
+/* The text keeps its size and the cover takes whatever height is left. */
+.gallery[data-mode='sticky'] .project-cover { height: auto; flex: 99 1 calc(var(--card-width) * .5); min-height: 56px; max-height: calc(var(--card-width) * .66); container-type: size; }
+/* Taller than this, the tickets cover would cut its title and figures in half. */
+.gallery[data-mode='sticky'] [data-project='tickets-ti'] .project-cover { max-height: calc(var(--card-width) * .54); }
+.gallery[data-mode='sticky'] [data-project='tickets-ti'] .project-cover img { flex: none; width: 128%; max-width: none; height: 128%; }
+@container (max-height: 139px) { .cover-label { display: none; } }
+.gallery[data-mode='sticky'] .project-body { flex: 1 0 auto; }
+.gallery[data-mode='sticky'] .desktop-hint { display: inline; }
+.gallery[data-mode='sticky'] .touch-hint { display: none; }
 .gallery[data-mode='reduced'] { padding-block: 72px; }
 .gallery[data-mode='reduced'] .projects-viewport { overflow: visible; }
 .gallery[data-mode='reduced'] .projects-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(var(--page-width), calc(100% - var(--page-gutter) * 2)); margin-inline: auto; padding-inline: 0; gap: 28px; }
@@ -186,7 +210,7 @@
   .gallery[data-mode='pinned'] .gallery-heading h2 { font-size: 44px; }
 }
 @media (max-width: 800px) {
-  .site-header { height: 70px; }
+  :root { --header-height: 70px; }
   .site-header nav { gap: 22px; font-size: 12px; }
   .site-header nav .nav-contact { padding: 8px 15px; gap: 12px; }
   .intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
@@ -236,8 +260,8 @@
   .contact-heading > .icon { width: 100px; height: 100px; margin-right: 5%; }
 }
 @media (max-width: 600px) {
-  :root { --page-gutter: 24px; }
-  .site-header { height: 64px; padding-inline: 22px; }
+  :root { --page-gutter: 24px; --header-height: 64px; }
+  .site-header { padding-inline: 22px; }
   .wordmark { font-size: 24px; letter-spacing: -.7px; }
   .site-header nav { gap: clamp(10px, 3vw, 20px); font-size: 12px; }
   .certificates-nav { display: none; }
@@ -307,6 +331,21 @@
   .gallery-hint .icon { width: 13px; height: 13px; transform: rotate(-90deg); }
   .project-selector { gap: 12px; }
   .gallery-skip { margin-left: auto; font-size: 10px; padding-top: 0; }
+  .gallery[data-mode='sticky'] .gallery-stage { top: calc(var(--header-height) - var(--heading-height, 0px)); height: calc(100svh - var(--header-height) + var(--heading-height, 0px)); padding-block: 53px 10px; }
+  /* Stuck, the heading sits right behind the translucent header: hide it so it doesn't show through. */
+  .gallery[data-mode='sticky'] .gallery-heading { transition: opacity 160ms; }
+  .gallery[data-mode='sticky'][data-stuck] .gallery-heading { opacity: 0; }
+  .gallery[data-mode='sticky'] .projects-viewport { padding-block: 14px 10px; }
+  .gallery[data-mode='sticky'] .projects-track { gap: 14px; }
+  .gallery[data-mode='sticky'] .project-body { padding: clamp(11px, 2.2svh, 20px) 20px clamp(4px, 1.2svh, 14px); }
+  .gallery[data-mode='sticky'] .project-meta { margin-bottom: clamp(6px, 1.3svh, 12px); }
+  .gallery[data-mode='sticky'] .project-body h3 { font-size: clamp(20px, 3.4svh, 25px); }
+  .gallery[data-mode='sticky'] .project-description { font-size: clamp(13px, 2.1svh, 14px); line-height: 1.45; margin-top: clamp(6px, 1.3svh, 12px); }
+  .gallery[data-mode='sticky'] .project-technologies { margin-top: clamp(8px, 1.4svh, 13px); }
+  .gallery[data-mode='sticky'] .project-bottom { padding-top: clamp(2px, .9svh, 12px); }
+  .gallery[data-mode='sticky'] .gallery-controls { flex-wrap: nowrap; }
+  .gallery[data-mode='sticky'] .gallery-hint { display: none; }
+  .gallery[data-mode='sticky'] .gallery-skip { padding-top: 12px; }
   .gallery[data-mode='reduced'] .projects-track { grid-template-columns: 1fr; gap: 22px; }
   .gallery[data-mode='reduced'] { padding-block: 53px 30px; }
   .certificates { padding-block: 63px; }
@@ -349,6 +388,7 @@
 }
 
 @media (max-width: 360px) {
+  .gallery[data-mode='sticky'] .project-body { padding-inline: 15px; }
   .site-header { padding-inline: 16px; gap: 12px; }
   .site-header nav { gap: 10px; font-size: 11px; }
   .site-header nav .nav-contact { gap: 4px; }

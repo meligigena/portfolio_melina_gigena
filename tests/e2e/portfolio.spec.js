@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 async function ready(page) {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', /pinned|native|reduced/);
+  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', /pinned|sticky|native|reduced/);
 }
 
 async function overflow(page) {
@@ -18,6 +18,24 @@ async function galleryRange(page) {
       distance: spacer.offsetHeight - section.offsetHeight,
     };
   });
+}
+
+async function stickyRange(page) {
+  return page.locator('#proyectos').evaluate((section) => ({
+    start: section.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(section.querySelector('.gallery-stage')).top),
+    distance: parseFloat(section.style.getPropertyValue('--gallery-distance')),
+  }));
+}
+
+async function touchSwipe(page, from, by) {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+  for (let step = 1; step <= 10; step++) {
+    await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + by.x * step / 10, y: from.y + by.y * step / 10 }] });
+    await page.waitForTimeout(16);
+  }
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await session.detach();
 }
 
 async function cardState(card) {
@@ -250,7 +268,7 @@ test('clicking a visible project link preserves the current scroll sequence', as
   await popup.close();
 });
 
-test('keyboard controls and native horizontal gestures', async ({ page }, testInfo) => {
+test('keyboard controls and sideways swipes', async ({ page }, testInfo) => {
   await ready(page);
   const next = page.getByRole('button', { name: 'Proyecto siguiente' });
   await next.focus();
@@ -282,25 +300,13 @@ test('keyboard controls and native horizontal gestures', async ({ page }, testIn
   await software.click();
   await expect(software).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.project-card')).toHaveCount(4);
-  if (testInfo.project.name !== 'desktop') {
-    const viewport = page.locator('.projects-viewport');
-    const initialTop = await page.evaluate(() => window.scrollY);
-    if (testInfo.project.name === 'mobile') {
-      const bounds = await viewport.boundingBox();
-      const y = Math.max(110, Math.min(bounds.y + 90, 760));
-      const session = await page.context().newCDPSession(page);
-      const startX = bounds.x + bounds.width * 0.85;
-      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: startX, y }] });
-      for (let step = 1; step <= 8; step++) {
-        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: startX - bounds.width * 0.65 * step / 8, y }] });
-      }
-      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-      await session.detach();
-    } else {
-      await viewport.evaluate((element) => element.scrollBy({ left: element.clientWidth, behavior: 'instant' }));
-    }
+  if (testInfo.project.name === 'mobile') {
+    await expect(page.locator('.project-counter')).toHaveText('1 de 4');
+    await page.evaluate((y) => window.scrollTo(0, y), (await stickyRange(page)).start + 20);
+    await touchSwipe(page, { x: 320, y: 400 }, { x: -220, y: 0 });
     await expect(page.locator('.project-counter')).toHaveText('2 de 4');
-    expect(await page.evaluate(() => window.scrollY)).toBe(initialTop);
+    const second = page.locator('.project-card').nth(1);
+    await expect.poll(async () => Math.abs((await cardState(second)).center - (await cardState(second)).viewport / 2)).toBeLessThanOrEqual(2);
   }
   await page.locator('.gallery-skip').focus();
   await page.keyboard.press('Enter');
@@ -328,8 +334,11 @@ test('viewport changes rebuild and clean up the gallery', async ({ page }, testI
   test.skip(testInfo.project.name !== 'desktop', 'Breakpoint switching is tested once.');
   await ready(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', 'native');
+  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', 'sticky');
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
+  await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', 'native');
   await expect.poll(() => page.locator('.projects-track').evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41)).toBe(0);
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -376,4 +385,57 @@ test('project filters preserve focus and remove obsolete pinning', async ({ page
   await expect(page.locator('.project-card')).toHaveCount(5);
   await expect(page.locator('.project-counter')).toHaveText('1 de 5');
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
+});
+
+test('phones and tablets browse every project with vertical scroll before the next section', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'desktop', 'Desktop pinning has its own tests.');
+  await ready(page);
+  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', 'sticky');
+  const { start, distance } = await stickyRange(page);
+  const step = distance / 4.5;
+  const header = (await page.locator('.site-header').boundingBox()).height;
+  for (const index of [0, 1, 2, 3, 4, 2, 0]) {
+    await page.evaluate((y) => window.scrollTo(0, y), start + index * step + 4);
+    await expect(page.locator('.project-counter')).toHaveText(`${index + 1} de 5`);
+    const card = page.locator('.project-card').nth(index);
+    await expect.poll(async () => Math.abs((await cardState(card)).center - (await cardState(card)).viewport / 2)).toBeLessThanOrEqual(2);
+    const state = await cardState(card);
+    expect(state.top).toBeGreaterThanOrEqual(header);
+    expect(state.bottom).toBeLessThanOrEqual((await page.locator('.gallery-controls').boundingBox()).y);
+    expect(await card.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
+    expect(await page.locator('#certificados').evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(state.height);
+  }
+  await page.evaluate((y) => window.scrollTo(0, y), start + distance + 300);
+  await expect(page.locator('#certificados')).toBeInViewport();
+  await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
+});
+
+test('a vertical swipe advances one project and settles it in the center', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Touch gestures are tested on the phone.');
+  await ready(page);
+  const { start } = await stickyRange(page);
+  await page.evaluate((y) => window.scrollTo(0, y), start + 80);
+  for (const index of [1, 2]) {
+    await touchSwipe(page, { x: 195, y: 650 }, { x: 0, y: -400 });
+    await expect(page.locator('.project-counter')).toHaveText(`${index + 1} de 5`);
+    const card = page.locator('.project-card').nth(index);
+    await expect.poll(async () => Math.abs((await cardState(card)).center - (await cardState(card)).viewport / 2)).toBeLessThanOrEqual(2);
+    await page.waitForTimeout(600);
+  }
+});
+
+test('rotating the phone keeps the project on screen', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Rotation is tested on the phone.');
+  await ready(page);
+  const { start, distance } = await stickyRange(page);
+  await page.evaluate((y) => window.scrollTo(0, y), start + 2 * distance / 4.5);
+  await expect(page.locator('.project-counter')).toHaveText('3 de 5');
+  await page.waitForTimeout(500);
+  for (const [size, mode] of [[{ width: 844, height: 390 }, 'native'], [{ width: 390, height: 844 }, 'sticky']]) {
+    await page.setViewportSize(size);
+    await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', mode);
+    await expect(page.locator('.project-counter')).toHaveText('3 de 5');
+    await expect(page.locator('.project-card').nth(2)).toBeInViewport();
+    await page.waitForTimeout(500);
+  }
 });

@@ -2,6 +2,9 @@ import Icon from './Icon';
 import AiAgentTag from './AiAgentTag';
 import { useLanguage } from '../i18n/language';
 
+// Short desktop screens put the cover beside the text, in a tall frame (same condition as the pinned layout in portfolio.css).
+const tallCoverMedia = '(min-width: 1024px) and (min-height: 700px) and (max-height: 850px) and (prefers-reduced-motion: no-preference)';
+
 function ChartCover() {
   return <div className="chart-cover" aria-hidden="true">
     {[42, 68, 55, 82, 63, 91].map((height, index) => <span key={index} style={{ '--height': `${height}%`, '--index': index }} />)}
@@ -13,7 +16,7 @@ export default function ProjectCard({ project, index }) {
   const coverClass = project.coverType ? `${project.coverType}-cover-frame` : 'poster-cover';
   return <article className={`project-card ${project.upcoming ? 'is-upcoming' : ''}`} data-project={project.id} aria-labelledby={`project-${project.id}`}>
     <div className={`project-cover ${coverClass}`}>
-      {project.cover ? <img src={project.cover} alt={t(project.coverAlt)} width="1200" height="1000" loading="lazy" style={project.detailURL ? { viewTransitionName: `cover-${project.id}` } : undefined} />
+      {project.cover ? <picture>{project.coverTall && <source media={tallCoverMedia} srcSet={project.coverTall} />}<img src={project.cover} alt={t(project.coverAlt)} width="1200" height="1000" loading="lazy" style={project.detailURL ? { viewTransitionName: `cover-${project.id}` } : undefined} /></picture>
         : <ChartCover />}
       <span className="cover-label">{project.coverLabel ? t(project.coverLabel) : 'solfanara.com'}</span>
     </div>

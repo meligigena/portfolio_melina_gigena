@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 async function fixture(page, count) {
   await page.goto('http://127.0.0.1:4174/tests/fixtures/gallery.html?count=' + count);
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', /empty|pinned|native/);
+  await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', /empty|pinned|sticky|native/);
 }
 
 test('every project centers without overlap while all cards move to the left', async ({ page }, testInfo) => {

@@ -1,4 +1,5 @@
 import glowsideCover from '../assets/covers/glowside.jpg';
+import glowsideCoverTall from '../assets/covers/glowside-tall.jpg';
 import ivaCover from '../assets/covers/libros-iva.jpg';
 import ticketsCover from '../assets/covers/tickets-ti.jpg';
 import solCover from '../assets/covers/sol-fanara.jpg';
@@ -28,7 +29,8 @@ export const projects = [
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: glowside.detailPath,
     cover: glowsideCover,
-    coverAlt: { es: 'Portada de Glowside sobre fondo oliva: «Reservá tu turno», la reserva en un celular dentro de un arco y parte de la agenda del panel.', en: 'Glowside cover on an olive background: “Reservá tu turno” (book your appointment), the booking on a phone inside an arch and part of the admin calendar.' },
+    coverTall: glowsideCoverTall,
+    coverAlt: { es: 'Portada de Glowside sobre fondo oliva: «Reservá tu turno» arriba, la agenda semanal con turnos en una notebook y, delante, la reserva en un celular.', en: 'Glowside cover on an olive background: “Reservá tu turno” (book your appointment) at the top, the weekly calendar full of appointments on a laptop and the booking on a phone in front.' },
     coverLabel: { es: 'Demo + panel admin', en: 'Demo + admin panel' },
   },
   {
