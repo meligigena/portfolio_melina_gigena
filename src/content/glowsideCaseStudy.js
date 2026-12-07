@@ -29,7 +29,6 @@ export const glowside = {
   credentials: { email: 'doctora@glowside.demo', password: 'glowside-demo' },
   aiAgent: 'Claude Code',
   technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FullCalendar', 'zod', 'Vitest', 'Playwright', 'Vercel'],
-  cover: siteHome,
 };
 
 const desktop = { width: 2880, height: 1800, pixelRatio: 2 };

@@ -10,10 +10,10 @@ function ChartCover() {
 
 export default function ProjectCard({ project, index }) {
   const { t } = useLanguage();
-  const coverClass = project.coverClass || (project.coverType ? `${project.coverType}-cover-frame` : 'sol-cover');
+  const coverClass = project.coverType ? `${project.coverType}-cover-frame` : 'poster-cover';
   return <article className={`project-card ${project.upcoming ? 'is-upcoming' : ''}`} data-project={project.id} aria-labelledby={`project-${project.id}`}>
     <div className={`project-cover ${coverClass}`}>
-      {project.cover ? <img src={project.cover} alt={t(project.coverAlt)} width={project.coverWidth || 1440} height={project.coverHeight || 479} loading="lazy" style={project.detailURL ? { viewTransitionName: `cover-${project.id}` } : undefined} />
+      {project.cover ? <img src={project.cover} alt={t(project.coverAlt)} width="1200" height="1000" loading="lazy" style={project.detailURL ? { viewTransitionName: `cover-${project.id}` } : undefined} />
         : <ChartCover />}
       <span className="cover-label">{project.coverLabel ? t(project.coverLabel) : 'solfanara.com'}</span>
     </div>

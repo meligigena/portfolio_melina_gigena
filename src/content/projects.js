@@ -1,4 +1,8 @@
-import solCover from '../assets/sol-fanara.webp';
+import glowsideCover from '../assets/covers/glowside.jpg';
+import ivaCover from '../assets/covers/libros-iva.jpg';
+import ticketsCover from '../assets/covers/tickets-ti.jpg';
+import solCover from '../assets/covers/sol-fanara.jpg';
+import invitationCover from '../assets/covers/invitacion.jpg';
 import { invitation } from './invitationCaseStudy';
 import { glowside } from './glowsideCaseStudy';
 import { iva } from './ivaCaseStudy';
@@ -23,12 +27,9 @@ export const projects = [
     url: glowside.demoURL,
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: glowside.detailPath,
-    cover: glowside.cover,
-    coverAlt: { es: 'Captura real de la demo de Glowside: fondo oliva, frase principal en tipografía serif y foto de la doctora en un marco de arco.', en: 'Real screenshot of the Glowside demo: olive background, serif headline and the doctor’s photo in an arched frame.' },
+    cover: glowsideCover,
+    coverAlt: { es: 'Portada de Glowside sobre fondo oliva: «Reservá tu turno», la reserva en un celular dentro de un arco y parte de la agenda del panel.', en: 'Glowside cover on an olive background: “Reservá tu turno” (book your appointment), the booking on a phone inside an arch and part of the admin calendar.' },
     coverLabel: { es: 'Demo + panel admin', en: 'Demo + admin panel' },
-    coverClass: 'glowside-demo-cover',
-    coverWidth: 2880,
-    coverHeight: 1800,
   },
   {
     id: 'libros-iva',
@@ -42,12 +43,9 @@ export const projects = [
     url: iva.demoURL,
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: iva.detailPath,
-    cover: iva.cover,
+    cover: ivaCover,
     coverAlt: { es: 'Ilustración de un libro de IVA Ventas con facturas ficticias ya cargadas y verificadas.', en: 'Illustration of a sales VAT ledger with fictional invoices already loaded and checked.' },
     coverLabel: { es: 'Demo + extensión', en: 'Demo + extension' },
-    coverClass: 'iva-demo-cover',
-    coverWidth: 1200,
-    coverHeight: 1000,
   },
   {
     id: 'tickets-ti',
@@ -58,12 +56,9 @@ export const projects = [
     description: tickets.description,
     technologies: tickets.technologies,
     detailURL: tickets.detailPath,
-    cover: tickets.cover,
-    coverAlt: tickets.coverAlt,
+    cover: ticketsCover,
+    coverAlt: { es: 'Portada del reporte de tickets en diagonal: gráfico por día en tema claro y anillo con 97.498 tickets en tema oscuro.', en: 'Diagonal tickets report cover: daily chart in the light theme and a donut with 97,498 tickets in the dark theme.' },
     coverLabel: 'Light + Dark',
-    coverClass: 'tickets-cover',
-    coverWidth: 1920,
-    coverHeight: 1080,
   },
   {
     id: 'sol-fanara',
@@ -77,7 +72,7 @@ export const projects = [
     url: 'https://solfanara.com',
     detailURL: '/proyectos/sol-fanara',
     cover: solCover,
-    coverAlt: { es: 'Captura real del inicio de Sol Fanara: título Portfolio sobre fondo blanco.', en: 'Real screenshot of Sol Fanara’s home page: the word Portfolio on a white background.' },
+    coverAlt: { es: 'Portada de Sol Fanara: la palabra Portfolio a pincel, en blanco, sobre un collage de sus trabajos a color.', en: 'Sol Fanara cover: the word Portfolio in white brush lettering over a color collage of Sol’s work.' },
   },
   {
     id: 'invitacion',
@@ -91,12 +86,9 @@ export const projects = [
     url: invitation.demoURL,
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: invitation.detailPath,
-    cover: invitation.cover,
-    coverAlt: { es: 'Captura real de la demo de XV Mía Jazmín: sobre plateado y esferas de disco sobre fondo negro.', en: 'Real screenshot of the Mía Jazmín quinceañera demo: silver envelope and disco balls on a black background.' },
+    cover: invitationCover,
+    coverAlt: { es: 'Portada de la invitación de XV Mía Jazmín: un celular con el sobre plateado entre dos bolas de disco.', en: 'Mía Jazmín quinceañera invitation cover: a phone showing the silver envelope between two disco balls.' },
     coverLabel: { es: 'Demo interactiva', en: 'Interactive demo' },
-    coverClass: 'invitation-demo-cover',
-    coverWidth: 1440,
-    coverHeight: 900,
   },
 ];
 

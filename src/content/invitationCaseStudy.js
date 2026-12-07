@@ -1,4 +1,3 @@
-import cover from '../assets/projects/invitation/invitation-desktop-envelope.jpg';
 import desktop from '../assets/projects/invitation/invitation-desktop-envelope@2x.png';
 import mobile from '../assets/projects/invitation/invitation-mobile-envelope@2x.png';
 import calendar from '../assets/projects/invitation/invitation-mobile-date@2x.png';
@@ -18,7 +17,6 @@ export const invitation = {
   detailPath: '/proyectos/invitacion-xv',
   aiAgent: 'OpenAI Codex',
   technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Google Apps Script', 'Google Sheets', 'Google Slides'],
-  cover,
 };
 
 export const demoCaptures = {

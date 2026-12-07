@@ -69,10 +69,11 @@ Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion
 
 ## Capturas de los casos de estudio
 
+- Portadas de las tarjetas (`src/assets/covers`, formato 6:5): composiciones hechas con capturas de cada proyecto, salvo la de libros de IVA, que es una ilustración con comprobantes ficticios. La tarjeta recorta los bordes, así que lo importante va en la franja central.
 - Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
 - Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
-- Libros de IVA (`src/assets/projects/iva`): `portada.jpg` es una ilustración con comprobantes ficticios, hecha para leerse en la tarjeta. El resto son capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
-- Reporte de tickets (`src/assets/projects/tickets`): la portada une dos capturas de la versión web del reporte, una por tema.
+- Libros de IVA (`src/assets/projects/iva`): capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
+- Reporte de tickets (`src/assets/projects/tickets`): `cover.jpg`, la imagen del detalle, une dos capturas de la versión web del reporte, una por tema.
 - Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.
 
 ## Reporte de tickets
