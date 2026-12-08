@@ -1,0 +1,21 @@
+/* --s is the width of one 16:9 screen: the largest that keeps the pair whole inside the frame. */
+.report-screens { container-type: size; width: 100%; height: 100%; background: #3a2761; color: white; overflow: hidden; }
+.rs-layout { --x: .56; --y: .3; --s: min(92cqw / (1 + var(--x)), 88cqh / (.5625 + var(--y))); display: flex; align-items: center; justify-content: center; height: 100%; }
+.rs-title { display: none; font-family: var(--font-display); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+.rs-pair { position: relative; flex: none; width: calc(var(--s) * (1 + var(--x))); height: calc(var(--s) * (.5625 + var(--y))); }
+.rs-pair img { position: absolute; width: var(--s); height: auto; aspect-ratio: 16 / 9; border-radius: calc(var(--s) * .022); box-shadow: 0 0 0 1px rgb(199 184 231 / 55%), 0 calc(var(--s) * .03) calc(var(--s) * .09) rgb(0 0 0 / 42%); }
+.rs-history { left: 0; top: 0; }
+.rs-ranking { right: 0; bottom: 0; }
+.rs-link { position: absolute; right: 0; top: calc(var(--s) * .08); padding: .5em .95em; border-radius: 2em; background: white; color: #3a2761; box-shadow: 0 .3em 1.2em rgb(0 0 0 / 35%); font-size: calc(var(--s) * .05); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+
+/* Wide strips: the name goes beside the screens. */
+@container (min-aspect-ratio: 24 / 10) {
+  .rs-layout { --x: .5; --y: .26; --s: min(60cqw / (1 + var(--x)), 88cqh / (.5625 + var(--y))); justify-content: space-between; padding-inline: 18px 16px; }
+  .rs-title { display: block; font-size: min(5.6cqw, 17cqh); }
+}
+/* Tall frames: the name on top and the screens one under the other. */
+@container (max-aspect-ratio: 11 / 10) {
+  .rs-layout { --x: .12; --y: .5; --s: min(86cqw / (1 + var(--x)), 57cqh / (.5625 + var(--y))); flex-direction: column; justify-content: flex-start; gap: 6cqh; padding-top: 8cqh; }
+  .rs-title { display: block; font-size: 11.5cqw; }
+  .rs-link { display: none; }
+}

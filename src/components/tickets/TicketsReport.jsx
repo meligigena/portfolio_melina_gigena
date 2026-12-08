@@ -4,12 +4,17 @@ import Icon from '../Icon';
 import agentNames from '../../assets/projects/tickets/agents.json';
 import logo from '../../assets/projects/tickets/tractchun-logo.png';
 import { AreaChart, BarChart, DonutChart } from './charts';
+import AgentRanking from './AgentRanking';
+import useReportFormat from './useReportFormat';
 import { DAYS, loadTickets, monthOf, summarize, yearOf } from './ticketData';
 import '../../styles/tickets-report.css';
 
 const YEARS = [2016, 2017, 2018, 2019, 2020];
 // How the .pbix opens: April, with the agent Alberto Casillas selected.
 const SAVED_VIEW = { year: null, month: 3, agents: [agentNames.indexOf('Alberto Casillas')], ratings: [] };
+// The ranking opens on its own saved view: October 2020, first places.
+const RANKING_VIEW = { year: 2020, month: 9, agents: [], order: 'first' };
+const PAGES = ['light', 'dark', 'ranking'];
 const ALL_DATA = { year: null, month: null, agents: [], ratings: [] };
 const toggleIn = (list, value) => list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 
@@ -24,14 +29,9 @@ function Panel({ area, title = 'Total Tickets', by, children }) {
 }
 
 function ReportPage({ data, filters, setFilters, selection, setSelection, theme, goTo, play, compact }) {
-  const { t, language } = useLanguage();
-  const locale = language === 'en' ? 'en-US' : 'es-AR';
-  const format = useMemo(() => {
-    const integer = new Intl.NumberFormat(locale);
-    const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return { number: (value) => integer.format(value), decimal: (value) => decimal.format(value), percent: (share) => `${decimal.format(share * 100)}%` };
-  }, [locale]);
-  const months = useMemo(() => Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2020, month, 1)))), [locale]);
+  const { t } = useLanguage();
+  const format = useReportFormat();
+  const { locale, months } = format;
   const base = useMemo(() => summarize(data, filters, null), [data, filters]);
   const current = useMemo(() => selection ? summarize(data, filters, selection) : base, [data, filters, selection, base]);
   const days = useMemo(() => Array.from({ length: DAYS }, (_, day) => day).filter((day) => (filters.year === null || yearOf[day] === filters.year) && (filters.month === null || monthOf[day] === filters.month)), [filters.year, filters.month]);
@@ -61,6 +61,7 @@ function ReportPage({ data, filters, setFilters, selection, setSelection, theme,
       <label className="tr-slicer tr-month"><span>{t({ es: 'Nombre del mes', en: 'Month name' })}</span><select value={filters.month ?? ''} onChange={(event) => update({ month: event.target.value === '' ? null : Number(event.target.value) })}><option value="">{all}</option>{months.map((month, index) => <option key={month} value={index}>{month}</option>)}</select></label>
       <fieldset className="tr-slicer tr-agents"><legend>{t({ es: 'Nombre', en: 'Name' })}</legend><div className="tr-options">{agentNames.map((agent, index) => <label key={agent}><input type="checkbox" checked={filters.agents.includes(index)} onChange={() => update({ agents: toggleIn(filters.agents, index) })} /><span>{agent}</span></label>)}</div></fieldset>
       <fieldset className="tr-slicer tr-rating"><legend>Rating</legend><div className="tr-options">{[1, 2, 3, 4, 5].map((rating) => <label key={rating}><input type="checkbox" aria-label={rating === 1 ? t({ es: '1 estrella', en: '1 star' }) : `${rating} ${t({ es: 'estrellas', en: 'stars' })}`} checked={filters.ratings.includes(rating)} onChange={() => update({ ratings: toggleIn(filters.ratings, rating) })} /><span aria-hidden="true">{'⭐'.repeat(rating)}</span></label>)}</div></fieldset>
+      <div className="tr-nav tr-to-ranking"><button type="button" className="tr-go-ranking" title={t({ es: 'Ver ranking del desempeño de los agentes', en: 'See the agent performance ranking' })} onClick={() => goTo('ranking')}>{t({ es: 'Ranking Agentes', en: 'Agent Ranking' })}</button></div>
     </div>
     <p className="tr-title">{t({ es: 'Histórico de Tickets desde 2016 a 2020', en: 'Ticket history from 2016 to 2020' })}</p>
     <dl className="tr-cards">{cards.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
@@ -80,13 +81,15 @@ export default function TicketsReport() {
   const [data, setData] = useState(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [theme, setTheme] = useState('light');
+  const [page, setPage] = useState('light');
+  const [theme, setTheme] = useState('light'); // Where "Regresar" goes back to
+  const [ranking, setRanking] = useState(RANKING_VIEW);
   const [filters, setFilters] = useState(SAVED_VIEW);
   const [selection, setSelection] = useState(null);
   const [inView, setInView] = useState(false);
   const [compact, setCompact] = useState(false);
   const [canExpand] = useState(() => Boolean(document.fullscreenEnabled));
-  const turned = useRef(false);
+  const focusAfter = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -104,31 +107,48 @@ export default function TicketsReport() {
     return () => { size.disconnect(); view.disconnect(); };
   }, []);
 
-  // Each theme is its own page, so the buttons are new elements: keep keyboard focus on the one just used.
+  // Each page is drawn anew, so its buttons are new elements: keep keyboard focus on the one that matches the one just used.
   useEffect(() => {
-    if (turned.current) root.current.querySelector(`.tr-go-${theme}`)?.focus({ preventScroll: true });
-  }, [theme]);
+    if (!focusAfter.current) return;
+    root.current.querySelector(focusAfter.current)?.focus({ preventScroll: true });
+    focusAfter.current = null;
+    // Pages have different heights on narrow screens: start the new one from the top.
+    if (root.current.getBoundingClientRect().top < 0) root.current.scrollIntoView({ block: 'start' });
+  }, [page]);
 
-  const goTo = (next) => { turned.current = true; setTheme(next); };
+  const goTo = (next, focus = next === 'ranking' ? '.tr-go-back' : `.tr-go-${next}`) => {
+    focusAfter.current = next === page ? null : focus;
+    setPage(next);
+    if (next !== 'ranking') setTheme(next);
+  };
+  const goBack = () => goTo(theme, '.tr-go-ranking');
+  const onRanking = page === 'ranking';
   const show = (next) => { setSelection(null); setFilters(next); };
   const expand = () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else root.current.requestFullscreen().catch(() => {});
   };
 
-  return <div className={`tr-report ${compact ? 'is-compact' : ''} is-${theme}`} ref={root}>
-    <div className="tr-frame">
-      {data ? <ReportPage key={theme} data={data} filters={filters} setFilters={setFilters} selection={selection} setSelection={setSelection} theme={theme} goTo={goTo} play={inView} compact={compact} />
-        : <div className="tr-loading" role="status">{failed ? <><p>{t({ es: 'No se pudieron cargar los datos del reporte.', en: 'The report data couldn’t be loaded.' })}</p><button type="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{t({ es: 'Reintentar', en: 'Try again' })}</button></> : <p>{t({ es: 'Cargando el reporte…', en: 'Loading the report…' })}</p>}</div>}
+  return <>
+    <div className="tr-switch" role="group" aria-label={t({ es: 'Elegir reporte', en: 'Choose a report' })}>
+      <button type="button" aria-pressed={!onRanking} onClick={() => setPage(theme)}>{t({ es: 'Histórico de tickets', en: 'Ticket history' })}</button>
+      <button type="button" aria-pressed={onRanking} onClick={() => setPage('ranking')}>{t({ es: 'Ranking de agentes', en: 'Agent ranking' })}</button>
     </div>
-    <div className="tr-toolbar">
-      <p aria-live="polite">{theme === 'light' ? t({ es: 'Página 1 de 2 · Light', en: 'Page 1 of 2 · Light' }) : t({ es: 'Página 2 de 2 · Dark', en: 'Page 2 of 2 · Dark' })}</p>
-      <div>
-        {selection && <button type="button" onClick={() => setSelection(null)}>{t({ es: 'Quitar selección', en: 'Clear selection' })}</button>}
-        <button type="button" onClick={() => show(ALL_DATA)}>{t({ es: 'Ver todos los datos', en: 'Show all data' })}</button>
-        <button type="button" onClick={() => show(SAVED_VIEW)}>{t({ es: 'Vista inicial', en: 'Initial view' })}</button>
-        {canExpand && <button type="button" onClick={expand}><Icon name="diagonal" /> {t({ es: 'Pantalla completa', en: 'Full screen' })}</button>}
+    <div className={`tr-report ${compact ? 'is-compact' : ''} is-${onRanking ? 'light' : theme}`} ref={root}>
+      <div className="tr-frame">
+        {data && onRanking ? <AgentRanking data={data} view={ranking} setView={setRanking} goBack={goBack} compact={compact} />
+          : data ? <ReportPage key={theme} data={data} filters={filters} setFilters={setFilters} selection={selection} setSelection={setSelection} theme={theme} goTo={goTo} play={inView} compact={compact} />
+          : <div className="tr-loading" role="status">{failed ? <><p>{t({ es: 'No se pudieron cargar los datos del reporte.', en: 'The report data couldn’t be loaded.' })}</p><button type="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{t({ es: 'Reintentar', en: 'Try again' })}</button></> : <p>{t({ es: 'Cargando el reporte…', en: 'Loading the report…' })}</p>}</div>}
+      </div>
+      <div className="tr-toolbar">
+        <p aria-live="polite">{t({ es: 'Página', en: 'Page' })} {PAGES.indexOf(page) + 1} {t({ es: 'de', en: 'of' })} {PAGES.length} · {onRanking ? t({ es: 'Ranking Agentes', en: 'Agent Ranking' }) : page === 'light' ? 'Light' : 'Dark'}</p>
+        <div>
+          {!onRanking && selection && <button type="button" onClick={() => setSelection(null)}>{t({ es: 'Quitar selección', en: 'Clear selection' })}</button>}
+          {!onRanking && <button type="button" onClick={() => show(ALL_DATA)}>{t({ es: 'Ver todos los datos', en: 'Show all data' })}</button>}
+          <button type="button" onClick={() => onRanking ? setRanking(RANKING_VIEW) : show(SAVED_VIEW)}>{t({ es: 'Vista inicial', en: 'Initial view' })}</button>
+          {canExpand && <button type="button" onClick={expand}><Icon name="diagonal" /> {t({ es: 'Pantalla completa', en: 'Full screen' })}</button>}
+        </div>
       </div>
     </div>
-  </div>;
+  </>;
 }

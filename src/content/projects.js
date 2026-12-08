@@ -1,7 +1,6 @@
 import glowsideCover from '../assets/covers/glowside.jpg';
 import glowsideCoverTall from '../assets/covers/glowside-tall.jpg';
 import ivaCover from '../assets/covers/libros-iva.jpg';
-import ticketsCover from '../assets/covers/tickets-ti.jpg';
 import solCover from '../assets/covers/sol-fanara.jpg';
 import invitationCover from '../assets/covers/invitacion.jpg';
 import { invitation } from './invitationCaseStudy';
@@ -55,13 +54,13 @@ export const projects = [
     categories: ['data'],
     title: tickets.title,
     category: { es: 'Análisis de datos · BI', en: 'Data analysis · BI' },
-    status: { es: 'Reporte interactivo', en: 'Interactive report' },
+    status: { es: 'Reportes interactivos', en: 'Interactive reports' },
     description: tickets.description,
     technologies: tickets.technologies,
     detailURL: tickets.detailPath,
-    cover: ticketsCover,
-    coverAlt: { es: 'Portada del reporte de tickets en diagonal: gráfico por día en tema claro y anillo con 97.498 tickets en tema oscuro.', en: 'Diagonal tickets report cover: daily chart in the light theme and a donut with 97,498 tickets in the dark theme.' },
-    coverLabel: 'Light + Dark',
+    coverType: 'screens',
+    coverAlt: tickets.coverAlt,
+    coverLabel: { es: '2 reportes conectados', en: '2 connected reports' },
   },
   {
     id: 'sol-fanara',

@@ -1,6 +1,6 @@
 # Portfolio de Melina Gigena
 
-Portfolio personal en español e inglés, con recorrido principal y cinco casos de estudio: Glowside, Sol Fanara, invitación XV, automatización de libros de IVA y reporte de tickets en Power BI. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
+Portfolio personal en español e inglés, con recorrido principal y cinco casos de estudio: Glowside, Sol Fanara, invitación XV, automatización de libros de IVA y reportes de soporte TI en Power BI. React 19.3.1, Vite 8.3.4, JavaScript, CSS y GSAP 3.15.0 con ScrollTrigger y `@gsap/react` 2.1.2.
 
 ## Iniciar en local
 
@@ -75,14 +75,18 @@ Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion
 - Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
 - Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
 - Libros de IVA (`src/assets/projects/iva`): capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
-- Reporte de tickets (`src/assets/projects/tickets`): `cover.jpg`, la imagen del detalle, une dos capturas de la versión web del reporte, una por tema.
+- Reportes de soporte TI (`src/assets/projects/tickets`): `screen-history.webp` y `screen-ranking.webp` son capturas de la versión web (todos los datos en tema claro y octubre de 2020). `ReportScreens.jsx` las usa en la tarjeta y en el detalle: no es una imagen fija, sino que acomoda las dos pantallas según la forma del recuadro.
 - Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.
 
-## Reporte de tickets
+## Reportes de soporte TI
 
 `src/components/tickets` reproduce en React y SVG el reporte `Tracktchun Reporte.pbix`, hecho en Power BI Desktop con datos de un curso. Conserva el lienzo de 1920 × 1080, las páginas Light y Dark con sus botones, los filtros, la selección cruzada entre gráficos y las animaciones; en pantallas angostas el contenido pasa a columnas. Abre con la vista guardada en el archivo (abril, Alberto Casillas). «Total Tickets por Día» sigue el estilo de una segunda versión del reporte: un punto por día y, si se filtra un mes de varios años, un tramo por año.
 
 `scripts/build-tickets-data.py` genera `tickets.bin` y `agents.json` desde los Excel originales, que no están en el repositorio. No exporta identificadores de tickets ni datos de empleados. Las medidas están en `ticketData.js`; «Tickets por Agente» es el total dividido por los agentes con tickets en la selección.
+
+`AgentRanking.jsx` reproduce la página «Ranking Agentes» de `Tractchun Reporte.pbix` (lienzo de 1280 × 720) y su tooltip «Detalle Ranking». Abre en octubre de 2020. Las tarjetas muestran los puestos 1 a 3 o, con «Últimos Lugares», 50 a 48; la tabla muestra el resto. Como en el original, año y mes admiten un solo valor, el filtro de agente afecta solo a la tabla y elegir una fila no filtra nada. «Ranking Agentes» y «Regresar» (o el logo) conectan los dos reportes; al regresar se vuelve al tema y a los filtros que había. `rankAgents.js` sigue las medidas con RANKX: el puesto final ordena la suma de los puestos por tickets, satisfacción y días abierto. Se comparó con el modelo de Power BI en los 60 meses. Si hay empate, la tarjeta permite alternar entre los agentes y los puestos salteados quedan vacíos.
+
+Las fotos de `src/assets/projects/tickets/agents` son las del curso, reducidas a 320 px. El nombre de archivo es el del agente en minúsculas, sin acentos y con guiones.
 
 ## Galería
 

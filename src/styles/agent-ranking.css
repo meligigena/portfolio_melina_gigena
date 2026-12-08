@@ -1,0 +1,109 @@
+/* The ranking page was drawn at 1280 × 720: --v is one of its pixels. */
+.rk-canvas { --v: calc(1.5 * var(--u)); }
+.rk-canvas .tr-sidebar { width: calc(220 * var(--v)); }
+.rk-logo { position: absolute; left: calc(24 * var(--v)); top: calc(5 * var(--v)); width: calc(172 * var(--v)); padding: 0; border: 0; background: none; }
+.rk-logo img { display: block; width: 100%; height: auto; }
+.rk-canvas :is(.tr-slicer, .tr-nav) { left: calc(26 * var(--v)); width: calc(168 * var(--v)); padding: calc(12 * var(--v)) calc(15 * var(--v)); border: 1px solid #cecece; border-radius: calc(15 * var(--v)); }
+.rk-canvas .tr-slicer { font-size: calc(13 * var(--v)); }
+.rk-canvas .tr-slicer > span, .rk-canvas .tr-slicer legend { margin-bottom: calc(8 * var(--v)); }
+.rk-canvas .tr-slicer select { height: calc(28 * var(--v)); border-color: #d8d8d8; }
+.rk-canvas .tr-nav { padding: calc(10 * var(--v)) calc(9 * var(--v)); }
+.rk-canvas .tr-nav button { gap: calc(12 * var(--v)); height: calc(42 * var(--v)); border-radius: calc(10 * var(--v)); font-size: calc(12.5 * var(--v)); }
+.rk-canvas .rk-order { top: calc(76 * var(--v)); }
+.rk-year { top: calc(158 * var(--v)); height: calc(90 * var(--v)); }
+.rk-month { top: calc(268 * var(--v)); height: calc(90 * var(--v)); }
+.rk-agents { top: calc(377 * var(--v)); height: calc(222 * var(--v)); }
+.rk-agents input[type='search'] { width: 100%; height: calc(26 * var(--v)); margin-bottom: calc(5 * var(--v)); padding: 0 calc(4 * var(--v)); border: 0; border-bottom: 1px solid #a19f9d; border-radius: 0; background: none; color: inherit; font: inherit; }
+.rk-agents .tr-options { height: calc(142 * var(--v)); overflow-y: auto; scrollbar-width: thin; }
+.rk-agents .tr-options label { min-height: calc(21 * var(--v)); }
+.rk-agents .tr-options input { width: calc(12 * var(--v)); height: calc(12 * var(--v)); }
+.rk-canvas .rk-back { top: calc(619 * var(--v)); }
+.rk-back .icon { width: calc(24 * var(--v)); height: calc(24 * var(--v)); padding: calc(4 * var(--v)); border: 1.5px solid currentColor; border-radius: 50%; transform: rotate(180deg); }
+.rk-title { position: absolute; left: calc(288 * var(--v)); top: calc(17 * var(--v)); color: #744ec2; font-size: calc(26 * var(--v)); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+
+.rk-podium { position: absolute; left: calc(245 * var(--v)); top: calc(67 * var(--v)); display: grid; gap: calc(24 * var(--v)); width: calc(610 * var(--v)); margin: 0; padding: 0; list-style: none; }
+.rk-card, .rk-detail { position: relative; display: grid; grid-template-columns: calc(188 * var(--v)) calc(198 * var(--v)) minmax(0, 1fr); grid-template-rows: calc(26 * var(--v)) 1fr; column-gap: calc(12 * var(--v)); height: calc(191 * var(--v)); padding: calc(9 * var(--v)) calc(10 * var(--v)); }
+.rk-card { border: 1px solid #cecece; border-radius: calc(15 * var(--v)); box-shadow: 0 0 5px rgb(0 0 0 / 10%); }
+.rk-portrait { position: relative; grid-row: 1 / -1; align-self: center; width: calc(172 * var(--v)); margin-left: calc(6 * var(--v)); aspect-ratio: 1; border-radius: 50%; background: #3a2761; }
+.rk-portrait img { position: absolute; inset: 4%; width: 92%; height: 92%; border-radius: 50%; object-fit: cover; }
+.rk-portrait span { position: absolute; left: -4%; bottom: 0; display: grid; place-items: center; width: 37%; aspect-ratio: 1; border-radius: 50%; background: #3a2761; color: white; font-size: calc(26 * var(--v)); font-weight: 700; line-height: 1; }
+.rk-name { align-self: center; padding-left: calc(10 * var(--v)); color: #3a2761; font-size: calc(16 * var(--v)); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.rk-figures { display: flex; flex-direction: column; justify-content: space-evenly; min-width: 0; margin: 0; padding-left: calc(10 * var(--v)); border-left: 1px solid #a19f9d; }
+.rk-card .rk-figures:first-of-type, .rk-detail .rk-figures:first-of-type { grid-column: 2; }
+.rk-figures > div { display: flex; flex-direction: column-reverse; }
+.rk-figures dt { color: #605e5c; font-size: calc(14.5 * var(--v)); line-height: 1.25; }
+.rk-figures dd { margin: 0; color: #252423; font-size: calc(15.5 * var(--v)); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.rk-tie { display: flex; align-items: center; justify-content: flex-end; gap: calc(5 * var(--v)); color: #605e5c; font-size: calc(13 * var(--v)); }
+.rk-tie button { position: relative; flex: none; width: calc(28 * var(--v)); height: calc(28 * var(--v)); padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; opacity: .6; }
+.rk-tie button[aria-pressed='true'] { border-color: #744ec2; opacity: 1; }
+.rk-tie button:hover { opacity: 1; }
+.rk-tie img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.rk-card.is-empty .rk-portrait { background: #e9e4f3; }
+.rk-card.is-empty > p { grid-column: 2 / -1; grid-row: 1 / -1; align-self: center; max-width: calc(300 * var(--v)); padding-left: calc(10 * var(--v)); color: #605e5c; font-size: calc(15 * var(--v)); line-height: 1.4; }
+
+.rk-table { position: absolute; left: calc(882 * var(--v)); top: calc(67 * var(--v)); width: calc(372 * var(--v)); height: calc(622 * var(--v)); padding: calc(10 * var(--v)) calc(14 * var(--v)); border: 1px solid #cecece; border-radius: calc(15 * var(--v)); box-shadow: 0 0 5px rgb(0 0 0 / 10%); }
+.rk-scroll { height: 100%; overflow-y: auto; scrollbar-width: thin; }
+.rk-table table { width: 100%; border-collapse: collapse; font-size: calc(16 * var(--v)); }
+.rk-table thead th { position: sticky; top: 0; z-index: 1; height: calc(36 * var(--v)); padding: 0; background: white; color: #35084a; font-size: calc(14.5 * var(--v)); font-weight: 700; text-align: center; }
+.rk-table th:first-child { width: 17%; }
+.rk-table th:nth-child(2) { width: 27%; }
+.rk-table th button { position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.rk-table th[aria-sort] button::after { content: ''; position: absolute; left: calc(50% - 5 * var(--v)); bottom: 0; border: calc(5 * var(--v)) solid transparent; border-top: 0; border-bottom-color: currentColor; }
+.rk-table th[aria-sort='descending'] button::after { rotate: 180deg; }
+.rk-table tbody tr { border-top: 1px solid #e6e6e6; cursor: pointer; transition: opacity .2s; }
+.rk-table tbody tr:hover { background: #f6f3fb; }
+.rk-table tbody tr.is-selected { background: #e6e6e6; box-shadow: inset 3px 0 #252423; }
+.rk-table tbody tr.is-dimmed { opacity: .55; }
+.rk-table tbody td { padding: calc(3 * var(--v)) 0; vertical-align: middle; text-align: center; }
+.rk-table tbody td:last-child { padding-left: calc(8 * var(--v)); text-align: left; }
+.rk-table tbody td > img { display: block; width: calc(78 * var(--v)); height: calc(78 * var(--v)); margin: auto; border-radius: 50%; }
+.rk-table tbody button { width: 100%; padding: calc(6 * var(--v)) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.rk-none { padding: calc(20 * var(--v)); color: #605e5c; font-size: calc(15 * var(--v)); line-height: 1.4; text-align: center; }
+
+/* "Detalle Ranking": the tooltip page, beside the row it describes. */
+.rk-detail.is-floating { position: absolute; right: calc(100% + 8 * var(--v)); top: clamp(0px, calc(var(--row) - 60 * var(--v)), calc(422 * var(--v))); z-index: 3; width: calc(600 * var(--v)); height: calc(200 * var(--v)); border: 1px solid #cecece; background: white; box-shadow: 0 6px 24px rgb(37 36 35 / 24%); pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rk-card > * { animation: rk-in .45s ease-out both; }
+  .rk-card .rk-portrait { animation-name: rk-grow; }
+  .rk-card:nth-child(2) > * { animation-delay: .08s; }
+  .rk-card:nth-child(3) > * { animation-delay: .16s; }
+}
+@keyframes rk-in { from { opacity: 0; transform: translateX(10px); } }
+@keyframes rk-grow { from { opacity: 0; transform: scale(.82); } }
+
+/* Narrow screens: one column, or the cards beside the table when there is room. */
+.is-compact .rk-canvas { --v: 1px; }
+.is-compact .rk-canvas :is(.tr-slicer, .tr-nav) { width: auto; height: auto; padding: 10px; border-radius: 10px; }
+.is-compact .rk-canvas .tr-slicer select { height: 40px; }
+.is-compact .rk-canvas .tr-nav button { height: 44px; font-size: 14px; }
+.is-compact .tr-sidebar > .rk-logo { grid-column: 1 / -1; width: 170px; }
+.is-compact .rk-canvas .rk-back { grid-row: 2; grid-column: 1; }
+.is-compact .rk-canvas .rk-order { grid-row: 2; grid-column: 2; }
+.is-compact .rk-agents { grid-column: 1 / -1; }
+.is-compact .rk-agents input[type='search'] { height: 40px; font-size: 16px; }
+.is-compact .rk-agents .tr-options { height: 140px; }
+.is-compact .rk-agents .tr-options label { min-height: 34px; }
+.is-compact .rk-agents .tr-options input { width: 17px; height: 17px; }
+.is-compact .rk-title { font-size: 19px; white-space: normal; }
+.is-compact .rk-podium { gap: 12px; }
+.is-compact :is(.rk-card, .rk-detail) { grid-template: auto auto / 104px minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px 10px; height: auto; padding: 12px; }
+.is-compact .rk-portrait { width: 100px; margin-left: 4px; }
+.is-compact .rk-portrait span { font-size: 18px; }
+.is-compact .rk-name { grid-column: 2 / -1; padding-left: 0; font-size: 16px; white-space: normal; }
+.is-compact .rk-portrait { grid-row: 1 / -1; align-self: start; }
+.is-compact .rk-figures { gap: 6px; padding-left: 8px; }
+.is-compact .rk-figures dt { font-size: 12px; }
+.is-compact .rk-tie { grid-column: 2 / -1; justify-content: flex-start; gap: 8px; }
+.is-compact .rk-tie button { width: 44px; height: 44px; }
+.is-compact .rk-card.is-empty { align-items: center; }
+.is-compact .rk-canvas > .rk-table { height: 560px; padding: 8px 10px; }
+.is-compact .rk-table table { font-size: 15px; }
+.is-compact .rk-table thead th { height: 44px; }
+.is-compact .rk-table tbody td > img { width: 60px; height: 60px; }
+.is-compact .rk-table tbody button { min-height: 44px; }
+.is-compact .rk-detail-row, .is-compact .rk-table tbody .rk-detail-row:hover { background: #f8f6fc; cursor: default; }
+.is-compact .rk-table .rk-detail-row > td { padding: 0; text-align: left; }
+@container (min-width: 600px) {
+  .is-compact .rk-canvas > :is(.rk-title, .rk-podium, .rk-table) { grid-column: 1 / -1; }
+}

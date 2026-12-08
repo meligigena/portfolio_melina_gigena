@@ -14,12 +14,12 @@ test('the report opens with the saved view and matches the Power BI file', async
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await open(page);
-  await expect(page).toHaveTitle('Reporte de tickets TI — Caso de estudio | Melina Gigena');
+  await expect(page).toHaveTitle('Reportes de soporte TI — Caso de estudio | Melina Gigena');
   await expect(cards(page)).toHaveText(['188', '91 %', '188', '4,47', '4,47']);
   for (const name of ['Excelente: 118 (62,77%) tickets', 'Bueno: 53 (28,19%) tickets', 'Sistema: 75 tickets', 'Acceso/Login: 56 tickets', '0-1 días: 69 tickets', '+10 días: 28 tickets']) await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Ver todos los datos' }).click();
   await expect(cards(page)).toHaveText(['97.498', '80 %', '1.950', '4,10', '4,55']);
-  await expect(page.locator('.tickets-findings li')).toHaveCount(4);
+  await expect(page.locator('.tickets-findings li')).toHaveCount(7);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
 });
@@ -51,12 +51,12 @@ test('Light and Dark are two pages that keep the filters and draw the charts aga
   expect(new Set(widths.map(Math.round)).size).toBeGreaterThan(4);
   expect(Math.abs(widths.at(-1) - settled)).toBeLessThan(2);
   await expect(page.locator('.tr-canvas')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
-  await expect(page.locator('.tr-toolbar')).toContainText('Página 2 de 2 · Dark');
+  await expect(page.locator('.tr-toolbar')).toContainText('Página 2 de 3 · Dark');
   await expect(page.getByRole('button', { name: 'Dark', exact: true })).toBeFocused();
   await expect(cards(page)).toHaveText(filtered);
   await page.getByRole('button', { name: 'Light', exact: true }).click();
   await expect(page.locator('.tr-canvas')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-  await expect(page.locator('.tr-toolbar')).toContainText('Página 1 de 2 · Light');
+  await expect(page.locator('.tr-toolbar')).toContainText('Página 1 de 3 · Light');
 });
 
 test('tickets per day shows one dot for each day, in both themes', async ({ page }) => {
@@ -109,7 +109,7 @@ test('a failed download offers a retry', async ({ page }) => {
 test('the report is available in English', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('portfolio-language', 'en'));
   await open(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('IT support tickets report in Power BI');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('IT support reports in Power BI');
   await expect(cards(page)).toHaveText(['188', '91%', '188', '4.47', '4.47']);
   await expect(page.getByRole('button', { name: 'System: 75 tickets' })).toBeVisible();
 });
@@ -117,14 +117,30 @@ test('the report is available in English', async ({ page }) => {
 test('the page explains each step and says it is a practice case', async ({ page }) => {
   await page.goto('/proyectos/tickets-ti');
   await expect(page.locator('.tickets-example')).toContainText('Tractchun es la empresa de ejemplo');
-  await expect(page.locator('.cs-hero-highlight')).toHaveText('De cinco planillas de Excel a un reporte claro e interactivo.');
+  await expect(page.locator('.cs-hero-highlight')).toHaveText('De cinco planillas de Excel a dos reportes claros y conectados.');
   const description = page.locator('#proceso .cs-flow-description');
   await page.getByRole('button', { name: /Power Query/ }).click();
   await expect(description).toContainText('Limpié y transformé los datos');
   await page.getByRole('button', { name: /DAX/ }).click();
   await expect(description).toContainText('Creé las medidas con fórmulas DAX');
   await page.locator('#proceso .cs-flow-node').last().click();
-  await expect(description.locator('li')).toHaveCount(6);
+  await expect(description.locator('li')).toHaveCount(9);
   await expect(page.locator('#closing-title')).toHaveText('Del datoa la decisión.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+});
+
+test('the cover shows both screens whole in the card and in the detail page', async ({ page }) => {
+  const overflow = (frame) => frame.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return [...element.querySelectorAll('img, .rs-title, .rs-link')].filter((item) => item.getClientRects().length).map((item) => item.getBoundingClientRect())
+      .filter((item) => item.left < box.left || item.right > box.right || item.top < box.top || item.bottom > box.bottom).length;
+  });
+  for (const [path, name] of [['/', '[data-project="tickets-ti"] .report-screens'], ['/proyectos/tickets-ti', '.tickets-hero-cover .report-screens']]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const frame = page.locator(name);
+    await expect(frame).toHaveAttribute('aria-label', /Los dos reportes conectados/);
+    await expect(frame.locator('img')).toHaveCount(2);
+    expect(await overflow(frame)).toBe(0);
+  }
 });

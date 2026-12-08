@@ -1,5 +1,6 @@
 import Icon from './Icon';
 import AiAgentTag from './AiAgentTag';
+import ReportScreens from './ReportScreens';
 import { useLanguage } from '../i18n/language';
 
 // Short desktop screens put the cover beside the text, in a tall frame (same condition as the pinned layout in portfolio.css).
@@ -16,7 +17,8 @@ export default function ProjectCard({ project, index }) {
   const coverClass = project.coverType ? `${project.coverType}-cover-frame` : 'poster-cover';
   return <article className={`project-card ${project.upcoming ? 'is-upcoming' : ''}`} data-project={project.id} aria-labelledby={`project-${project.id}`}>
     <div className={`project-cover ${coverClass}`}>
-      {project.cover ? <picture>{project.coverTall && <source media={tallCoverMedia} srcSet={project.coverTall} />}<img src={project.cover} alt={t(project.coverAlt)} width="1200" height="1000" loading="lazy" style={project.detailURL ? { viewTransitionName: `cover-${project.id}` } : undefined} /></picture>
+      {project.coverType === 'screens' ? <ReportScreens label={t(project.coverAlt)} lazy transitionName={`cover-${project.id}`} />
+        : project.cover ? <picture>{project.coverTall && <source media={tallCoverMedia} srcSet={project.coverTall} />}<img src={project.cover} alt={t(project.coverAlt)} width="1200" height="1000" loading="lazy" style={project.detailURL ? { viewTransitionName: `cover-${project.id}` } : undefined} /></picture>
         : <ChartCover />}
       <span className="cover-label">{project.coverLabel ? t(project.coverLabel) : 'solfanara.com'}</span>
     </div>
