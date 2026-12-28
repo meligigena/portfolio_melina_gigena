@@ -70,6 +70,8 @@ Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion
 
 No confundir `/portfolio` con la sección Proyectos de la página principal (`ProjectGallery.jsx`), que es independiente. La versión para clientes está en `src/pages/ClientsHome.jsx`, `src/components/clients`, `src/content/clients.js` (textos) y `src/styles/clients.css`. El fondo del inicio (`DevBackdrop.jsx`) está dibujado con HTML y CSS, y el personaje gira solo una vez al aparecer y la leyenda («Pasá el cursor» o «Deslizá el dedo») se va cuando alguien lo mueve. Para eso el sprite se descarga siempre, después de cargar la página. Toma de `projects.js` los proyectos con la categoría `software` y les cambia el título y la descripción.
 
+Los proyectos de `/portfolio` se apilan como tarjetas al bajar (`useProjectStack.js`): cada una queda fija con `position: sticky` y la siguiente la tapa. En celulares, si una tarjeta es más alta que la pantalla, se frena recién cuando se ve su final. Con el celular acostado o en pantallas muy bajas quedan en una lista común. Las ventanas del inicio se separan y el bloque de contacto se abre con el scroll. Con movimiento reducido no hay nada de esto.
+
 Las páginas de proyectos son las mismas en `/proyectos/...` y en `/portfolio/proyectos/...`; `src/site.js` detecta la versión y hace que el encabezado y los enlaces vuelvan siempre a la misma. Al agregar un proyecto de software hay que sumar también sus dos rutas de `/portfolio` en `vercel.json`.
 
 ## Vista previa al compartir

@@ -11,7 +11,7 @@ const systemParts = [
 export default function DevBackdrop() {
   const { t } = useLanguage();
   return <>
-    <div className="cl-window is-editor" aria-hidden="true"><div className="cl-window-face">
+    <div className="cl-window is-editor" aria-hidden="true"><div className="cl-window-drift"><div className="cl-window-face">
       <p className="cl-window-bar"><i /><i /><i /></p>
       <pre><code>
         <span><b>const</b> web = {'{'}</span>
@@ -24,13 +24,13 @@ export default function DevBackdrop() {
         <span>  web</span>
         <span>);<u /></span>
       </code></pre>
-    </div></div>
-    <div className="cl-window is-browser" aria-hidden="true"><div className="cl-window-face">
+    </div></div></div>
+    <div className="cl-window is-browser" aria-hidden="true"><div className="cl-window-drift"><div className="cl-window-face">
       <p className="cl-window-bar"><i /><i /><i /><span /></p>
       <div className="cl-wireframe"><span /><span /><span /><span /><span /></div>
-    </div></div>
-    <div className="cl-window is-system" aria-hidden="true"><ul className="cl-window-face">
+    </div></div></div>
+    <div className="cl-window is-system" aria-hidden="true"><div className="cl-window-drift"><ul className="cl-window-face">
       {systemParts.map((part) => <li key={part.icon}><Icon name={part.icon} />{t(part.label)}</li>)}
-    </ul></div>
+    </ul></div></div>
   </>;
 }

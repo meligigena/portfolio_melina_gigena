@@ -23,7 +23,7 @@ const clientCopy = {
   },
   'libros-iva': {
     title: { es: 'Libros de IVA automáticos', en: 'Automated VAT ledgers' },
-    result: { es: '26 h → 47 min', en: '26 h → 47 min' },
+    result: { before: '26 h', after: '47 min', fromMinutes: 1560, toMinutes: 47 },
     resultLabel: { es: 'de trabajo por mes, en un estudio contable.', en: 'of work a month, at an accounting firm.' },
     resultSpoken: { es: 'De 26 horas a 47 minutos', en: 'From 26 hours to 47 minutes' },
     description: { es: 'Una extensión trae los comprobantes desde ARCA y el sistema los carga en el libro de cada cliente, sin tocar su formato.', en: 'An extension brings the invoices from ARCA and the system loads them into each client’s ledger without breaking its format.' },

@@ -2,6 +2,8 @@ import { gsap, useGSAP } from './gsap';
 
 // How far each window follows the pointer, in pixels: the ones further back move more.
 const DEPTH = [22, 16, 10];
+// Where the editor, the browser and the system go as the page scrolls past the hero.
+const AWAY = [{ xPercent: -26, yPercent: -30, rotation: -16 }, { xPercent: 28, yPercent: -44, rotation: 14 }, { xPercent: 40, yPercent: 46, rotation: -14 }];
 
 export default function useClientsHero(root) {
   useGSAP(() => {
@@ -15,6 +17,9 @@ export default function useClientsHero(root) {
           left: '50%', top: '50%', xPercent: -50, yPercent: -50, rotation: 0, scale: 0.7,
           duration: 1.2, stagger: 0.09, ease: 'power4.out', clearProps: 'left,top,transform',
         }, 0.1);
+      gsap.utils.toArray('.cl-window-drift').forEach((element, index) => {
+        gsap.to(element, { ...AWAY[index], ease: 'none', scrollTrigger: { trigger: root.current, start: 0, end: 'bottom top', scrub: true } });
+      });
     });
     media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
       const area = root.current;

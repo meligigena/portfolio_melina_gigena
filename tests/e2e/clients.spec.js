@@ -92,6 +92,86 @@ test('dragging a finger across the character turns the head all the way', async 
   await context.close();
 });
 
+// Where a stacked card rests: its mark is the fixed point right above it.
+const rest = (page, index) => page.evaluate(async (i) => {
+  const card = document.querySelectorAll('.cl-project')[i];
+  const mark = document.querySelectorAll('.cl-stack-mark')[i];
+  scrollTo({ top: mark.getBoundingClientRect().bottom + scrollY - parseFloat(getComputedStyle(card).top), behavior: 'instant' });
+}, index);
+
+test('projects stack like a deck and each one is fully readable when it stops', async ({ page }) => {
+  await page.goto('/portfolio');
+  await expect(page.locator('.cl-stack[data-stacked]')).toHaveCount(1);
+  for (const index of projects.keys()) {
+    await rest(page, index);
+    const card = page.locator('.cl-project').nth(index);
+    await expect.poll(() => card.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
+      const texts = [...element.querySelectorAll('.cl-project-copy > *')];
+      const link = element.querySelector('.text-link').getBoundingClientRect();
+      return {
+        inside: box.top >= header && box.bottom <= innerHeight + 1,
+        straight: Math.abs(box.width - element.offsetWidth) < 1,
+        shown: texts.every((text) => getComputedStyle(text).opacity === '1' && text.getBoundingClientRect().bottom <= box.bottom),
+        onTop: element.contains(document.elementFromPoint(link.left + link.width / 2, link.top + link.height / 2)),
+      };
+    }), { message: `card ${index}` }).toEqual({ inside: true, straight: true, shown: true, onTop: true });
+  }
+  await expect(page.locator('.cl-project-result strong')).toHaveText('26 h → 47 min');
+});
+
+test('on phones with the browser bars showing, taller cards can be read to the end before being covered', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Only phones have cards taller than the screen.');
+  for (const [width, height] of [[390, 664], [360, 560]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/portfolio');
+    await expect(page.locator('.cl-stack[data-stacked]')).toHaveCount(1);
+    for (const index of projects.keys()) {
+      await rest(page, index);
+      await expect.poll(() => page.locator('.cl-project').nth(index).evaluate((element) => {
+        const last = [...element.querySelectorAll('.project-technologies li')].at(-1).getBoundingClientRect();
+        const link = element.querySelector('.text-link').getBoundingClientRect();
+        const onTop = (box) => element.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+        return { end: element.getBoundingClientRect().bottom <= innerHeight, last: onTop(last), link: onTop(link) };
+      }), { message: `${width}x${height}, card ${index}` }).toEqual({ end: true, last: true, link: true });
+    }
+  }
+});
+
+test('the keyboard brings a covered project back to the front', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Keyboard order does not depend on the width.');
+  await page.goto('/portfolio');
+  await expect(page.locator('.cl-stack[data-stacked]')).toHaveCount(1);
+  await rest(page, 2);
+  await page.locator('.cl-project').nth(2).locator('.cl-project-actions .button').focus();
+  for (const index of [1, 0]) {
+    await page.keyboard.press('Shift+Tab');
+    const focused = page.locator('.cl-project').nth(index).locator('.cl-project-actions .text-link');
+    await expect(focused).toBeFocused();
+    await expect.poll(() => focused.evaluate((link) => {
+      const box = link.getBoundingClientRect();
+      return link.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+    })).toBe(true);
+    await page.keyboard.press('Shift+Tab');
+  }
+});
+
+test('projects are a plain list when they do not fit the screen or with reduced motion', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Sets its own sizes.');
+  await page.goto('/portfolio');
+  await expect(page.locator('.cl-stack[data-stacked]')).toHaveCount(1);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator('.cl-stack[data-stacked]')).toHaveCount(0);
+  await expect(page.locator('.cl-project').first()).toHaveCSS('position', 'static');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator('.cl-stack[data-stacked]')).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.cl-stack[data-stacked]')).toHaveCount(0);
+  for (const text of await page.locator('.cl-project-copy > *').all()) await expect(text).toHaveCSS('opacity', '1');
+  await expect(page.locator('.cl-project-result strong')).toHaveText('26 h → 47 min');
+});
+
 test('contact opens WhatsApp with a message about a project, in both languages', async ({ page }) => {
   await page.goto('/portfolio');
   const whatsapp = page.locator('.cl-whatsapp');

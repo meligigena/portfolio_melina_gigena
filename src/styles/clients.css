@@ -59,18 +59,25 @@
 .is-system li + li::before { content: ''; position: absolute; left: 1.8cqi; bottom: calc(100% + .5cqi); width: 2px; height: 3.5cqi; margin-left: -1px; background: linear-gradient(var(--pink) 50%, transparent 0) 0 0 / 2px 6px; animation: cl-data 900ms linear infinite; }
 @keyframes cl-data { to { background-position: 0 6px; } }
 
-.cl-projects { padding-block: 92px 60px; }
+.cl-projects { padding-block: 92px 88px; overflow: clip; }
 .cl-projects h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(38px, 4.4vw, 62px); letter-spacing: -.045em; }
-.cl-project { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6%; align-items: center; padding-block: 52px; }
-.cl-project + .cl-project { border-top: 1px solid var(--line); }
+/* Projects are cards. With data-stacked (useProjectStack.js) each one stops on screen and the next slides over it. */
+.cl-stack { display: flow-root; margin-top: 40px; }
+.cl-stack-mark + .cl-project { margin-bottom: 0; }
+.cl-project + .cl-stack-mark { height: 28px; }
+.cl-stack[data-stacked] .cl-project + .cl-stack-mark { height: 34svh; }
+.cl-project { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5%; align-items: center; padding: 28px 44px 28px 28px; border-radius: 32px; background: var(--pink-soft); }
+.cl-project:nth-of-type(even) { padding: 28px 28px 28px 44px; background: var(--pink); }
+.cl-stack[data-stacked] .cl-project { position: sticky; top: var(--stack-top); min-height: var(--stack-height); transform-origin: 50% 0; box-shadow: 0 -14px 40px -18px rgb(111 42 68 / 30%); }
 .cl-project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .cl-project:nth-of-type(even) .cl-project-cover { order: 2; }
 .cl-project-cover { display: block; overflow: hidden; border-radius: 20px; }
+.cl-project-zoom { display: block; }
 .cl-project-cover img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 600ms cubic-bezier(.2, .7, .2, 1); }
 /* Keeps both the "ARCA → Excel" labels and the total in the crop. */
 [data-project='libros-iva'] .cl-project-cover img { object-position: 50% 20%; }
 .cl-project-cover:hover img { transform: scale(1.025); }
-.cl-project-category { font-size: 13px; color: var(--muted); }
+.cl-project-category { font-size: 13px; color: #5a4a51; }
 .cl-project h3 { margin-top: 10px; font-family: var(--font-display); font-weight: 600; font-size: clamp(27px, 2.7vw, 38px); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .cl-project-result { margin-top: 20px; font-size: 15px; }
 .cl-project-result strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 4vw, 56px); line-height: 1.1; letter-spacing: -.045em; color: var(--pink-deep); white-space: nowrap; }
@@ -80,11 +87,14 @@
 .cl-project-actions .button .icon { width: 18px; height: 18px; }
 .cl-project .project-technologies { margin-top: 26px; }
 .cl-project .project-technologies li { font-size: 11px; }
+.cl-project .project-technologies li:not(.tech-ai) { border-color: rgb(0 0 0 / 14%); background: rgb(255 255 255 / 55%); }
 
 .cl-contact { background: var(--pink-deep); color: white; }
 .cl-contact :focus-visible { outline-color: white; }
 .cl-contact-main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 7%; align-items: end; padding-block: 104px 88px; }
 .cl-contact h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(42px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.cl-contact-word { display: inline-block; overflow: hidden; padding-block: .06em .2em; margin-block: -.06em -.2em; vertical-align: top; }
+.cl-contact-word > span { display: inline-block; }
 .cl-contact-actions > p { font-size: 19px; line-height: 1.5; }
 .cl-whatsapp { margin-top: 24px; min-height: 60px; padding-inline: 28px; gap: 12px; background: white; color: black; font-size: 17px; }
 .cl-whatsapp:hover { background: black; color: white; }
@@ -101,9 +111,10 @@
   .cl-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 48px 40px; }
   .cl-hero h1 { font-size: clamp(44px, 11.5vw, 84px); }
   .cl-stage { width: min(560px, 100%); margin-inline: auto; }
-  .cl-project, .cl-project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 40px; }
+  .cl-project, .cl-project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; padding: 18px 18px 26px; border-radius: 26px; }
   .cl-project:nth-of-type(even) .cl-project-cover { order: 0; }
-  .cl-projects { padding-block: 68px 36px; }
+  .cl-projects { padding-block: 68px 56px; }
+  .cl-stack { margin-top: 28px; }
   .cl-project h3 { font-size: clamp(27px, 5vw, 38px); }
   .cl-project-result strong { font-size: clamp(40px, 11vw, 60px); }
   .cl-project-description { max-width: 560px; }
@@ -120,7 +131,16 @@
   .cl-stage { padding-block: 14px 30px; }
   .cl-hint { font-size: 14px; margin-bottom: 14px; }
   .cl-project-cover { border-radius: 15px; }
-  .cl-project-description { font-size: 16px; }
+  .cl-project, .cl-project:nth-of-type(even) { gap: 16px; padding: 12px 12px 18px; border-radius: 24px; }
+  .cl-project-copy { padding-inline: 6px; }
+  .cl-project h3 { margin-top: 6px; font-size: 25px; }
+  .cl-project-result { margin-top: 10px; font-size: 14px; }
+  .cl-project-result strong { font-size: 38px; }
+  .cl-project-description { margin-top: 10px; line-height: 1.5; }
+  .cl-project-actions { gap: 6px 18px; margin-top: 16px; }
+  .cl-project-actions .button { gap: 10px; padding-inline: 20px; }
+  .cl-project .project-technologies { margin-top: 14px; }
+  .cl-project-description { font-size: 15px; }
   .cl-whatsapp { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
