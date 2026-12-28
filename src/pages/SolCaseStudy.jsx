@@ -8,6 +8,7 @@ import IntegrationFlow from '../components/IntegrationFlow';
 import VariantPicker from '../components/sol/VariantPicker';
 import useCaseStudyAnimation from '../animations/useCaseStudyAnimation';
 import { useLanguage } from '../i18n/language';
+import { homePath } from '../site';
 import { sol, solCaptures, solFormats, solFlow, solMobile } from '../content/solCaseStudy';
 import '../styles/project-detail.css';
 import '../styles/glowside.css';
@@ -33,11 +34,11 @@ export default function SolCaseStudy() {
 
   return <>
     <a className="skip-link" href="#contenido">{t({ es: 'Saltar al contenido', en: 'Skip to content' })}</a>
-    <Header anchorBase="/" />
+    <Header anchorBase={homePath} />
     <main id="contenido" className="case-study gs-case sol-case" ref={root}>
       <section className="cs-hero page-width" aria-labelledby="case-title">
         <div className="cs-hero-copy">
-          <a className="text-link cs-back" href="/#proyectos"><Icon name="arrow" /> {t({ es: 'Volver al portfolio', en: 'Back to portfolio' })}</a>
+          <a className="text-link cs-back" href={`${homePath}#proyectos`}><Icon name="arrow" /> {t({ es: 'Volver al portfolio', en: 'Back to portfolio' })}</a>
           <p className="cs-availability"><span /> {t({ es: 'Sitio publicado', en: 'Live site' })}</p>
           <h1 id="case-title">{t(sol.title)}</h1>
           <p className="cs-lead">{t({ es: 'Un portfolio que se actualiza sin pedirle nada a una desarrolladora.', en: 'A portfolio that updates itself without calling a developer.' })}</p>
@@ -97,8 +98,8 @@ export default function SolCaseStudy() {
         </div>
       </section>
 
-      <section className="cs-closing page-width" id="cierre" aria-labelledby="closing-title"><Icon name="asterisk" /><div><h2 id="closing-title">{t({ es: 'Diseño que', en: 'Design that' })}<br />{t({ es: 'se administra solo.', en: 'runs itself.' })}</h2><p>{t({ es: 'Este proyecto me permitió unir animación, manejo de medios, base de datos con seguridad por filas y una herramienta pensada para una persona no técnica. Está cubierto por más de 300 pruebas automatizadas.', en: 'This project brought together animation, media handling, a database with row-level security and a tool designed for a non-technical user. It is covered by more than 300 automated tests.' })}</p><div className="cs-closing-skills"><span>{t({ es: 'Frontend y animación', en: 'Frontend and animation' })}</span><span>Supabase + RLS</span><span>{t({ es: 'Experiencia de administración', en: 'Admin experience' })}</span></div><div className="cs-closing-actions">{visit}<a className="text-link" href="/#proyectos">{t({ es: 'Volver a mis proyectos', en: 'Back to my projects' })} <Icon name="arrow" /></a></div></div></section>
+      <section className="cs-closing page-width" id="cierre" aria-labelledby="closing-title"><Icon name="asterisk" /><div><h2 id="closing-title">{t({ es: 'Diseño que', en: 'Design that' })}<br />{t({ es: 'se administra solo.', en: 'runs itself.' })}</h2><p>{t({ es: 'Este proyecto me permitió unir animación, manejo de medios, base de datos con seguridad por filas y una herramienta pensada para una persona no técnica. Está cubierto por más de 300 pruebas automatizadas.', en: 'This project brought together animation, media handling, a database with row-level security and a tool designed for a non-technical user. It is covered by more than 300 automated tests.' })}</p><div className="cs-closing-skills"><span>{t({ es: 'Frontend y animación', en: 'Frontend and animation' })}</span><span>Supabase + RLS</span><span>{t({ es: 'Experiencia de administración', en: 'Admin experience' })}</span></div><div className="cs-closing-actions">{visit}<a className="text-link" href={`${homePath}#proyectos`}>{t({ es: 'Volver a mis proyectos', en: 'Back to my projects' })} <Icon name="arrow" /></a></div></div></section>
     </main>
-    <footer className="cs-footer page-width"><a className="wordmark" href="/#inicio" aria-label={t({ es: 'Melina Gigena, inicio', en: 'Melina Gigena, home' })}>meli<span>.</span></a><p>{t({ es: 'Diseño y desarrollo por Melina Gigena.', en: 'Design and development by Melina Gigena.' })}</p><a className="text-link" href="/#contacto">{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a></footer>
+    <footer className="cs-footer page-width"><a className="wordmark" href={`${homePath}#inicio`} aria-label={t({ es: 'Melina Gigena, inicio', en: 'Melina Gigena, home' })}>meli<span>.</span></a><p>{t({ es: 'Diseño y desarrollo por Melina Gigena.', en: 'Design and development by Melina Gigena.' })}</p><a className="text-link" href={`${homePath}#contacto`}>{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a></footer>
   </>;
 }

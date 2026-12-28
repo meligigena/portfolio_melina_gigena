@@ -10,6 +10,7 @@ import StateMachine from '../components/glowside/StateMachine';
 import DemoAccess from '../components/glowside/DemoAccess';
 import useCaseStudyAnimation from '../animations/useCaseStudyAnimation';
 import { useLanguage } from '../i18n/language';
+import { homePath } from '../site';
 import { glowside, siteCaptures, bookingSteps, adminSteps, mobileCaptures, highlights } from '../content/glowsideCaseStudy';
 import '../styles/project-detail.css';
 import '../styles/glowside.css';
@@ -48,11 +49,11 @@ export default function GlowsideCaseStudy() {
 
   return <>
     <a className="skip-link" href="#contenido">{t({ es: 'Saltar al contenido', en: 'Skip to content' })}</a>
-    <Header anchorBase="/" />
+    <Header anchorBase={homePath} />
     <main id="contenido" className="case-study gs-case" ref={root}>
       <section className="cs-hero page-width" aria-labelledby="case-title">
         <div className="cs-hero-copy">
-          <a className="text-link cs-back" href="/#proyectos"><Icon name="arrow" /> {t({ es: 'Volver al portfolio', en: 'Back to portfolio' })}</a>
+          <a className="text-link cs-back" href={`${homePath}#proyectos`}><Icon name="arrow" /> {t({ es: 'Volver al portfolio', en: 'Back to portfolio' })}</a>
           <p className="cs-availability"><span /> {t({ es: 'MVP · Demo disponible', en: 'MVP · Live demo' })}</p>
           <h1 id="case-title">{t(glowside.title)}</h1>
           <p className="cs-lead">{t({ es: 'Un sistema de turnos pensado para una consulta real.', en: 'A booking system designed for a real practice.' })}</p>
@@ -123,8 +124,8 @@ export default function GlowsideCaseStudy() {
         <DemoAccess />
       </div></section>
 
-      <section className="cs-closing page-width" id="cierre" aria-labelledby="closing-title"><Icon name="asterisk" /><div><h2 id="closing-title">{t({ es: 'De la necesidad', en: 'From need' })}<br />{t({ es: 'al producto.', en: 'to product.' })}</h2><p>{t({ es: 'Glowside reúne diseño de interfaz, reglas de negocio y pruebas automatizadas: la disponibilidad, los precios y los estados viven en una capa de dominio independiente, cubierta con Vitest, y los flujos completos se prueban con Playwright en computadora y celular. El próximo paso es sumar una base de datos central y usuarios reales.', en: 'Glowside brings together interface design, business rules and automated testing: availability, pricing and statuses live in an independent domain layer covered with Vitest, and full flows are tested with Playwright on desktop and mobile. The next step is a central database and real user accounts.' })}</p><div className="cs-closing-skills"><span>{t({ es: 'Producto', en: 'Product' })}</span><span>{t({ es: 'Reglas de negocio', en: 'Business rules' })}</span><span>{t({ es: 'Experiencia de usuario', en: 'User experience' })}</span><span>Testing</span></div><div className="cs-closing-actions">{demoButton}<a className="text-link" href="/#proyectos">{t({ es: 'Volver a mis proyectos', en: 'Back to my projects' })} <Icon name="arrow" /></a></div></div></section>
+      <section className="cs-closing page-width" id="cierre" aria-labelledby="closing-title"><Icon name="asterisk" /><div><h2 id="closing-title">{t({ es: 'De la necesidad', en: 'From need' })}<br />{t({ es: 'al producto.', en: 'to product.' })}</h2><p>{t({ es: 'Glowside reúne diseño de interfaz, reglas de negocio y pruebas automatizadas: la disponibilidad, los precios y los estados viven en una capa de dominio independiente, cubierta con Vitest, y los flujos completos se prueban con Playwright en computadora y celular. El próximo paso es sumar una base de datos central y usuarios reales.', en: 'Glowside brings together interface design, business rules and automated testing: availability, pricing and statuses live in an independent domain layer covered with Vitest, and full flows are tested with Playwright on desktop and mobile. The next step is a central database and real user accounts.' })}</p><div className="cs-closing-skills"><span>{t({ es: 'Producto', en: 'Product' })}</span><span>{t({ es: 'Reglas de negocio', en: 'Business rules' })}</span><span>{t({ es: 'Experiencia de usuario', en: 'User experience' })}</span><span>Testing</span></div><div className="cs-closing-actions">{demoButton}<a className="text-link" href={`${homePath}#proyectos`}>{t({ es: 'Volver a mis proyectos', en: 'Back to my projects' })} <Icon name="arrow" /></a></div></div></section>
     </main>
-    <footer className="cs-footer page-width"><a className="wordmark" href="/#inicio" aria-label={t({ es: 'Melina Gigena, inicio', en: 'Melina Gigena, home' })}>meli<span>.</span></a><p>{t({ es: 'Diseño y desarrollo por Melina Gigena.', en: 'Design and development by Melina Gigena.' })}</p><a className="text-link" href="/#contacto">{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a></footer>
+    <footer className="cs-footer page-width"><a className="wordmark" href={`${homePath}#inicio`} aria-label={t({ es: 'Melina Gigena, inicio', en: 'Melina Gigena, home' })}>meli<span>.</span></a><p>{t({ es: 'Diseño y desarrollo por Melina Gigena.', en: 'Design and development by Melina Gigena.' })}</p><a className="text-link" href={`${homePath}#contacto`}>{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a></footer>
   </>;
 }

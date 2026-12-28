@@ -63,7 +63,18 @@ Los enlaces internos (`href="#seccion"`) recorren la página con un scroll anima
 
 Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv`, `/proyectos/libros-iva` y `/proyectos/tickets-ti` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
 
+## Dos versiones del sitio
+
+- `/` es la página principal, que funciona como CV: perfil, recorrido, todos los proyectos, certificados y contacto.
+- `/portfolio` es la versión para clientes: solo los proyectos de software y el contacto. No muestra estudios, experiencia, certificados ni el proyecto de Power BI, y ninguna de las dos enlaza a la otra.
+
+No confundir `/portfolio` con la sección Proyectos de la página principal (`ProjectGallery.jsx`), que es independiente. La versión para clientes está en `src/pages/ClientsHome.jsx`, `src/components/clients`, `src/content/clients.js` (textos) y `src/styles/clients.css`. El fondo del inicio (`DevBackdrop.jsx`) está dibujado con HTML y CSS, y el personaje gira solo una vez al aparecer y la leyenda («Pasá el cursor» o «Deslizá el dedo») se va cuando alguien lo mueve. Para eso el sprite se descarga siempre, después de cargar la página. Toma de `projects.js` los proyectos con la categoría `software` y les cambia el título y la descripción.
+
+Las páginas de proyectos son las mismas en `/proyectos/...` y en `/portfolio/proyectos/...`; `src/site.js` detecta la versión y hace que el encabezado y los enlaces vuelvan siempre a la misma. Al agregar un proyecto de software hay que sumar también sus dos rutas de `/portfolio` en `vercel.json`.
+
 ## Vista previa al compartir
+
+`/portfolio` tiene su propia vista previa: `public/og-portfolio.jpg` y los textos de `src/content/clientsMeta.js`. El build copia `dist/index.html` a `dist/portfolio.html` con esos datos, porque las redes leen el HTML sin ejecutar la aplicación.
 
 `public/og-image.jpg` (1200 × 630) es la imagen que muestran LinkedIn, WhatsApp y otras redes al pegar el enlace; las etiquetas Open Graph y Twitter están en `index.html`. Se generó a partir de la foto y las fuentes del sitio. Si cambian la foto o la disponibilidad, conviene regenerarla.
 

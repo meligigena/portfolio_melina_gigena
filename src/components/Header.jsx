@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { certificates } from '../content/certificates';
 import { useLanguage } from '../i18n/language';
+import { isClients } from '../site';
 import { useArrivalSection, useSmoothAnchors } from '../smoothScroll';
 import Icon from './Icon';
 
 const sections = [
   { id: 'sobre-mi', label: { es: 'Sobre mí', en: 'About' } },
-  { id: 'proyectos', label: { es: 'Proyectos', en: 'Projects' } },
+  { id: 'proyectos', label: { es: 'Proyectos', en: 'Projects' }, clients: true },
   { id: 'certificados', label: { es: 'Certificados', en: 'Certificates' }, optional: true },
 ];
 
@@ -26,7 +27,7 @@ export default function Header({ anchorBase = '' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   useSmoothAnchors();
   useArrivalSection(!anchorBase);
-  const items = sections.filter((section) => !section.optional || certificates.length > 0);
+  const items = sections.filter((section) => (isClients ? section.clients : !section.optional || certificates.length > 0));
   const sectionIds = items.map((item) => item.id).join(' ');
 
   useEffect(() => {

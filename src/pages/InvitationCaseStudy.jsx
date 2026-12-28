@@ -9,6 +9,7 @@ import CaseStudySequence from '../components/CaseStudySequence';
 import useCaseStudyAnimation from '../animations/useCaseStudyAnimation';
 import { invitation, demoCaptures, workspaceCaptures, formFeatures, messageSteps, guestActions } from '../content/invitationCaseStudy';
 import { useLanguage } from '../i18n/language';
+import { homePath } from '../site';
 import '../styles/project-detail.css';
 
 function DemoLink() {
@@ -40,11 +41,11 @@ export default function InvitationCaseStudy() {
 
   return <>
     <a className="skip-link" href="#contenido">{t({ es: 'Saltar al contenido', en: 'Skip to content' })}</a>
-    <Header anchorBase="/" />
+    <Header anchorBase={homePath} />
     <main id="contenido" className="case-study" ref={root}>
       <section className="cs-hero page-width" aria-labelledby="case-title">
         <div className="cs-hero-copy">
-          <a className="text-link cs-back" href="/#proyectos"><Icon name="arrow" /> {t({ es: 'Volver al portfolio', en: 'Back to portfolio' })}</a>
+          <a className="text-link cs-back" href={`${homePath}#proyectos`}><Icon name="arrow" /> {t({ es: 'Volver al portfolio', en: 'Back to portfolio' })}</a>
           <p className="cs-availability"><span /> {t({ es: 'Demo disponible', en: 'Live demo' })}</p>
           <h1 id="case-title">{t(invitation.title)}</h1>
           <p className="cs-lead">{t({ es: 'Una invitación que conecta diseño, personas y datos.', en: 'An invitation that connects design, people and data.' })}</p>
@@ -111,8 +112,8 @@ export default function InvitationCaseStudy() {
         <p className="cs-demo-controls-note">{t({ es: 'Recorrido demostrativo del proceso: selección en Sheets, automatización con Apps Script y resultado en Slides.', en: 'A walkthrough of the process: selection in Sheets, automation with Apps Script and the result in Slides.' })}</p>
       </div></section>
 
-      <section className="cs-closing page-width" id="cierre" aria-labelledby="closing-title"><Icon name="asterisk" /><div><h2 id="closing-title">{t({ es: 'Diseño que se conecta', en: 'Design connected' })}<br />{t({ es: 'con una solución.', en: 'to a solution.' })}</h2><p>{t({ es: 'Este proyecto me permitió integrar frontend, lógica de negocio, manejo de datos y automatización: una experiencia para los invitados y herramientas prácticas para organizar el evento.', en: 'This project let me combine frontend, business logic, data handling and automation: an experience for guests and practical tools to organize the event.' })}</p><div className="cs-closing-skills"><span>{t({ es: 'Experiencia de usuario', en: 'User experience' })}</span><span>{t({ es: 'Lógica funcional', en: 'Business logic' })}</span><span>{t({ es: 'Integración de herramientas', en: 'Tool integration' })}</span></div><div className="cs-closing-actions"><DemoLink /><a className="text-link" href="/#proyectos">{t({ es: 'Volver a mis proyectos', en: 'Back to my projects' })} <Icon name="arrow" /></a></div></div></section>
+      <section className="cs-closing page-width" id="cierre" aria-labelledby="closing-title"><Icon name="asterisk" /><div><h2 id="closing-title">{t({ es: 'Diseño que se conecta', en: 'Design connected' })}<br />{t({ es: 'con una solución.', en: 'to a solution.' })}</h2><p>{t({ es: 'Este proyecto me permitió integrar frontend, lógica de negocio, manejo de datos y automatización: una experiencia para los invitados y herramientas prácticas para organizar el evento.', en: 'This project let me combine frontend, business logic, data handling and automation: an experience for guests and practical tools to organize the event.' })}</p><div className="cs-closing-skills"><span>{t({ es: 'Experiencia de usuario', en: 'User experience' })}</span><span>{t({ es: 'Lógica funcional', en: 'Business logic' })}</span><span>{t({ es: 'Integración de herramientas', en: 'Tool integration' })}</span></div><div className="cs-closing-actions"><DemoLink /><a className="text-link" href={`${homePath}#proyectos`}>{t({ es: 'Volver a mis proyectos', en: 'Back to my projects' })} <Icon name="arrow" /></a></div></div></section>
     </main>
-    <footer className="cs-footer page-width"><a className="wordmark" href="/#inicio" aria-label={t({ es: 'Melina Gigena, inicio', en: 'Melina Gigena, home' })}>meli<span>.</span></a><p>{t({ es: 'Diseño y desarrollo por Melina Gigena.', en: 'Design and development by Melina Gigena.' })}</p><a className="text-link" href="/#contacto">{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a></footer>
+    <footer className="cs-footer page-width"><a className="wordmark" href={`${homePath}#inicio`} aria-label={t({ es: 'Melina Gigena, inicio', en: 'Melina Gigena, home' })}>meli<span>.</span></a><p>{t({ es: 'Diseño y desarrollo por Melina Gigena.', en: 'Design and development by Melina Gigena.' })}</p><a className="text-link" href={`${homePath}#contacto`}>{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a></footer>
   </>;
 }

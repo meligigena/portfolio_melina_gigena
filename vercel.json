@@ -12,6 +12,16 @@
     { "source": "/proyectos/libros-iva", "destination": "/index.html" },
     { "source": "/proyectos/libros-iva/", "destination": "/index.html" },
     { "source": "/proyectos/tickets-ti", "destination": "/index.html" },
-    { "source": "/proyectos/tickets-ti/", "destination": "/index.html" }
+    { "source": "/proyectos/tickets-ti/", "destination": "/index.html" },
+    { "source": "/portfolio", "destination": "/portfolio.html" },
+    { "source": "/portfolio/", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/glowside", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/glowside/", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/libros-iva", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/libros-iva/", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/sol-fanara", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/sol-fanara/", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/invitacion-xv", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/invitacion-xv/", "destination": "/portfolio.html" }
   ]
 }
