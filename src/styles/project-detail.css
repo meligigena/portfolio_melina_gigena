@@ -28,6 +28,7 @@
 .cs-project-facts dd { margin: 0; font-size: 13px; line-height: 1.45; }
 .cs-project-facts .project-technologies { margin: 0; justify-content: flex-end; }
 .cs-project-facts .project-technologies li { font-size: 11px; }
+.cs-layers { padding-bottom: 72px; }
 .cs-section { padding-block: 90px; }
 .cs-section-intro { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 32px 10%; margin-bottom: 44px; }
 .cs-section-intro > p { font-size: 16px; color: var(--muted); max-width: 470px; }

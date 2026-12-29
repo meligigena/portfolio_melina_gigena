@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Icon from '../components/Icon';
 import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
+import ProjectLayers from '../components/ProjectLayers';
 import HeroHighlight from '../components/HeroHighlight';
 import CaseStudySequence from '../components/CaseStudySequence';
 import SlotSimulator from '../components/glowside/SlotSimulator';
@@ -70,6 +71,8 @@ export default function GlowsideCaseStudy() {
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{glowside.technologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={glowside.aiAgent} /></ul>
         </div>
       </section>
+
+      <ProjectLayers id="glowside" title={glowside.title} />
 
       <section className="gs-overview" aria-labelledby="overview-title">
         <div className="page-width">

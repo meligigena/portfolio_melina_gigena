@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import Icon from '../components/Icon';
+import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
+import ProjectLayers from '../components/ProjectLayers';
 import CaseStudySequence from '../components/CaseStudySequence';
 import IntegrationFlow from '../components/IntegrationFlow';
 import useCaseStudyAnimation from '../animations/useCaseStudyAnimation';
 import { useLanguage } from '../i18n/language';
 import { homePath } from '../site';
-import { prettyOdd, prettyOddCatalog, prettyOddFlow, prettyOddHome, prettyOddMobile } from '../content/prettyOddCaseStudy';
+import { prettyOdd, prettyOddAdmin, prettyOddCatalog, prettyOddFlow, prettyOddHome, prettyOddMobile } from '../content/prettyOddCaseStudy';
 import '../styles/project-detail.css';
 import '../styles/glowside.css';
 
@@ -46,9 +48,11 @@ export default function PrettyOddCaseStudy() {
         <div className="cs-hero-visual"><CaseStudyFigure capture={prettyOddHome} priority transitionName="cover-pretty-odd" hideCaption /></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'La solución', en: 'The solution' })}</dt><dd>{t({ es: 'Tienda a medida, carrito, pedidos por WhatsApp y panel de administración', en: 'Custom store, cart, WhatsApp orders and admin panel' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Pasar de tomar pedidos a mano a tener un catálogo donde cada persona arma su pedido sola, sin perder el trato directo por WhatsApp', en: 'Moving from taking orders by hand to a catalog where customers build their own order, without losing the personal contact on WhatsApp' })}</dd></div></dl>
-          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{prettyOdd.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+          <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{prettyOdd.technologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={prettyOdd.aiAgent} /></ul>
         </div>
       </section>
+
+      <ProjectLayers id="pretty-odd" title={prettyOdd.title} />
 
       <section className="gs-overview" aria-labelledby="overview-title">
         <div className="page-width">
@@ -70,7 +74,7 @@ export default function PrettyOddCaseStudy() {
         </div>
       </section>
 
-      <nav className="cs-section-nav page-width" aria-label={t({ es: 'Contenido del caso de estudio', en: 'Case study contents' })}><a href="#catalogo">{t({ es: 'La tienda', en: 'The store' })}</a><a href="#pedido">{t({ es: 'El pedido', en: 'The order' })}</a><a href="#celular">{t({ es: 'En el celular', en: 'On mobile' })}</a></nav>
+      <nav className="cs-section-nav page-width" aria-label={t({ es: 'Contenido del caso de estudio', en: 'Case study contents' })}><a href="#catalogo">{t({ es: 'La tienda', en: 'The store' })}</a><a href="#pedido">{t({ es: 'El pedido', en: 'The order' })}</a><a href="#panel">{t({ es: 'El panel', en: 'The panel' })}</a><a href="#celular">{t({ es: 'En el celular', en: 'On mobile' })}</a></nav>
 
       <section className="gs-booking" id="catalogo" aria-labelledby="catalog-title"><div className="page-width">
         <div className="cs-section-intro"><h2 id="catalog-title">{t({ es: 'Del catálogo', en: 'From the catalog' })}<br />{t({ es: 'al carrito.', en: 'to the cart.' })}</h2><p>{t({ es: 'Tres momentos de una compra, en la tienda publicada.', en: 'Three moments of a purchase, in the live store.' })}</p></div>
@@ -81,6 +85,12 @@ export default function PrettyOddCaseStudy() {
       <section className="cs-integration po-flow" id="pedido" aria-labelledby="flow-title"><div className="page-width">
         <div className="cs-section-intro"><h2 id="flow-title">{t({ es: 'Un pedido completo,', en: 'A complete order,' })}<br />{t({ es: 'sin idas y vueltas.', en: 'with no back and forth.' })}</h2><p>{t({ es: 'Tocá cada paso para ver qué pasa desde que alguien entra a la tienda hasta que el pedido queda en el panel.', en: 'Tap each step to see what happens from the first visit to the order reaching the panel.' })}</p></div>
         <IntegrationFlow steps={prettyOddFlow} title={{ es: 'Recorrido de un pedido', en: 'An order’s journey' }} replayLabel={{ es: 'Repetir recorrido', en: 'Replay' }} groupLabel={{ es: 'Explorar el recorrido de un pedido', en: 'Explore an order’s journey' }} footnote="" />
+      </div></section>
+
+      <section className="gs-admin" id="panel" aria-labelledby="admin-title"><div className="page-width">
+        <div className="cs-section-intro"><h2 id="admin-title">{t({ es: 'La tienda se maneja', en: 'The store is run' })}<br />{t({ es: 'desde su propio panel.', en: 'from its own panel.' })}</h2><p>{t({ es: 'Artículos, precios, promociones y pedidos se actualizan sin tocar código.', en: 'Items, prices, offers and orders are updated without touching code.' })}</p></div>
+        <CaseStudySequence label={{ es: 'Explorar las secciones del panel', en: 'Explore the panel sections' }} steps={prettyOddAdmin} numbered={false} className="cs-sequence-many" />
+        <p className="cs-demo-controls-note">{t({ es: 'Capturas reales del panel, que es privado. No muestran datos de clientes.', en: 'Real screenshots of the panel, which is private. They show no customer data.' })}</p>
       </div></section>
 
       <section className="cs-section page-width" id="celular" aria-labelledby="mobile-title">

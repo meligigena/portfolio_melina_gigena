@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Icon from '../components/Icon';
 import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
+import ProjectLayers from '../components/ProjectLayers';
 import CaseStudySequence from '../components/CaseStudySequence';
 import IntegrationFlow from '../components/IntegrationFlow';
 import VariantPicker from '../components/sol/VariantPicker';
@@ -51,6 +52,8 @@ export default function SolCaseStudy() {
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{sol.technologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={sol.aiAgent} /></ul>
         </div>
       </section>
+
+      <ProjectLayers id="sol-fanara" title={sol.title} />
 
       <section className="gs-overview" aria-labelledby="overview-title">
         <div className="page-width">

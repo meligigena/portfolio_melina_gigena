@@ -5,11 +5,13 @@ import ClientsProjects from '../components/clients/ClientsProjects';
 import ClientsContact from '../components/clients/ClientsContact';
 import { clientsMeta } from '../content/clientsMeta';
 import { useLanguage } from '../i18n/language';
+import { useReturnPosition } from '../smoothScroll';
 import '../styles/clients.css';
 
 // The site for clients: software projects and contact only, with nothing about studies or work history.
 export default function ClientsHome() {
   const { t } = useLanguage();
+  useReturnPosition();
 
   useEffect(() => {
     document.title = t(clientsMeta.title);

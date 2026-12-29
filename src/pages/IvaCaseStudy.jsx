@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Icon from '../components/Icon';
 import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
+import ProjectLayers from '../components/ProjectLayers';
 import CaseStudySequence from '../components/CaseStudySequence';
 import HeroHighlight from '../components/HeroHighlight';
 import IntegrationFlow from '../components/IntegrationFlow';
@@ -52,6 +53,8 @@ export default function IvaCaseStudy() {
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{iva.fullTechnologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={iva.aiAgent} /></ul>
         </div>
       </section>
+
+      <ProjectLayers id="libros-iva" title={iva.title} />
 
       <section className="gs-overview" aria-labelledby="overview-title">
         <div className="page-width">

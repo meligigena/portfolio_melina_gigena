@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { gsap } from './animations/gsap';
 
 // Skip links stay instant: they exist to jump, not to travel.
 const INSTANT_LINKS = '.skip-link, .gallery-skip';
+// The list of projects too, so choosing one doesn't play the animations of the others on the way.
+const DIRECT_LINKS = '.nav-project';
 let active = null;
 
 function targetTop(element) {
@@ -47,7 +49,12 @@ export function useSmoothAnchors() {
       if (!element) return;
       event.preventDefault();
       if (window.location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
-      scrollToElement(element);
+      if (link.matches(DIRECT_LINKS)) {
+        active?.kill();
+        window.scrollTo({ top: targetTop(element), behavior: 'instant' });
+        // The next Tab continues from the chosen project.
+        element.focus({ preventScroll: true });
+      } else scrollToElement(element);
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -77,4 +84,29 @@ export function useArrivalSection(enabled) {
     observer.observe(document.body);
     return stop;
   }, [enabled]);
+}
+
+// Going back to a page that loads its content later: the browser restores the position before there is anything to
+// scroll, so it ends at the top. Keeps the position of each address and returns to it once the content is there.
+export function useReturnPosition() {
+  useLayoutEffect(() => {
+    const key = `scroll:${window.location.pathname}${window.location.hash}`;
+    const saved = Number(sessionStorage.getItem(key));
+    const visit = performance.getEntriesByType('navigation')[0]?.type;
+    const save = () => sessionStorage.setItem(`scroll:${window.location.pathname}${window.location.hash}`, String(Math.round(window.scrollY)));
+    window.addEventListener('pagehide', save);
+    let waiting = saved > 0 && (visit === 'back_forward' || visit === 'reload');
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const stop = () => { waiting = false; };
+    const restore = () => { if (waiting) window.scrollTo({ top: saved, behavior: 'instant' }); };
+    inputs.forEach((type) => window.addEventListener(type, stop, { passive: true, once: true }));
+    restore();
+    // The text above can change height when its fonts arrive.
+    document.fonts.ready.then(() => { restore(); stop(); });
+    return () => {
+      stop();
+      window.removeEventListener('pagehide', save);
+      inputs.forEach((type) => window.removeEventListener(type, stop));
+    };
+  }, []);
 }

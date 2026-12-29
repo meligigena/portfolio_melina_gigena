@@ -103,6 +103,7 @@ export const projects = [
     status: { es: 'Publicado', en: 'Live' },
     description: prettyOdd.description,
     technologies: prettyOdd.technologies,
+    aiAgent: prettyOdd.aiAgent,
     url: prettyOdd.url,
     linkLabel: { es: 'Ver tienda', en: 'Visit store' },
     detailURL: prettyOdd.detailPath,

@@ -2,6 +2,7 @@ const paths = {
   arrow: <><path d="M5 12h14M13 6l6 6-6 6" /></>,
   diagonal: <><path d="M6 18 18 6M6 6h12v12" /></>,
   down: <><path d="M12 4v16M6 14l6 6 6-6" /></>,
+  chevron: <path d="m6 9 6 6 6-6" />,
   up: <><path d="M12 20V4M6 10l6-6 6 6" /></>,
   code: <><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" /></>,
   layers: <><path d="m12 3 10 6-10 6L2 9l10-6Zm-9 11 9 5 9-5M3 18l9 5 9-5" /></>,

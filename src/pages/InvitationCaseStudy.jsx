@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Icon from '../components/Icon';
 import AiAgentTag from '../components/AiAgentTag';
 import CaseStudyFigure from '../components/CaseStudyFigure';
+import ProjectLayers from '../components/ProjectLayers';
 import HeroHighlight from '../components/HeroHighlight';
 import IntegrationFlow from '../components/IntegrationFlow';
 import CaseStudySequence from '../components/CaseStudySequence';
@@ -59,6 +60,8 @@ export default function InvitationCaseStudy() {
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{invitation.technologies.map((technology) => <li key={technology}>{technology}</li>)}<AiAgentTag agent={invitation.aiAgent} /></ul>
         </div>
       </section>
+
+      <ProjectLayers id="invitacion" title={invitation.title} />
 
       <section className="cs-integration" id="integracion" aria-labelledby="integration-title">
         <div className="page-width"><div className="cs-section-intro"><h2 id="integration-title">{t({ es: 'Una respuesta.', en: 'One reply.' })}<br />{t({ es: 'Todo un recorrido.', en: 'A whole journey.' })}</h2><p>{t({ es: 'El frontend es el punto de entrada. Apps Script conecta la información con la gestión y con un resultado listo para compartir.', en: 'The frontend is the entry point. Apps Script connects the data with management tools and a ready-to-share result.' })}</p></div>
