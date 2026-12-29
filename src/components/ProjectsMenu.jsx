@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { clientProjects } from '../content/clients';
+import { projects } from '../content/projects';
 import { useLanguage } from '../i18n/language';
-import { currentPath } from '../site';
+import { currentPath, isClients } from '../site';
 import Icon from './Icon';
 
 // With a mouse the list opens on hover and the title still leads to the section. Without one, the title opens the list.
 const hoverMenu = window.matchMedia('(min-width: 601px) and (hover: hover)');
 const CLOSE_DELAY = 160;
+const listed = isClients ? clientProjects : projects;
 
-// Clients version: "Projects" in the header, with a direct link to each project already settled in its box.
+// "Projects" in the header, with a direct link to each project already settled in its box.
 export default function ProjectsMenu({ anchorBase = '', label, active, onNavigate }) {
   const { t } = useLanguage();
   const root = useRef(null);
@@ -24,7 +26,7 @@ export default function ProjectsMenu({ anchorBase = '', label, active, onNavigat
       const box = project.getBoundingClientRect();
       return box.top <= middle && box.bottom > middle;
     });
-    setCurrent(onScreen?.dataset.project || clientProjects.find((project) => project.detailURL === currentPath)?.id || '');
+    setCurrent(onScreen?.dataset.project || listed.find((project) => project.detailURL === currentPath)?.id || '');
     setOpen(true);
   };
   const hide = () => { clearTimeout(timer.current); setOpen(false); };
@@ -65,7 +67,7 @@ export default function ProjectsMenu({ anchorBase = '', label, active, onNavigat
     <div className="nav-projects-panel" id="projects-menu">
       <ul>
         <li className="nav-projects-all"><a href={section} onClick={choose}>{t({ es: 'Ver todos', en: 'See all' })}</a></li>
-        {clientProjects.map((project) => <li key={project.id}><a className="nav-project" href={`${anchorBase}#proyecto-${project.id}`} aria-current={current === project.id ? 'true' : undefined} onClick={choose}>{t(project.title)}</a></li>)}
+        {listed.map((project) => <li key={project.id}><a className="nav-project" href={`${anchorBase}#proyecto-${project.id}`} aria-current={current === project.id ? 'true' : undefined} onClick={choose}>{t(project.title)}</a></li>)}
       </ul>
     </div>
   </div>;

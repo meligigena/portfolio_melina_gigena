@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import HeroHighlight from '../components/HeroHighlight';
 import Icon from '../components/Icon';
 import IntegrationFlow from '../components/IntegrationFlow';
+import ProjectLayers from '../components/ProjectLayers';
 import ReportScreens from '../components/ReportScreens';
 import TicketsReport from '../components/tickets/TicketsReport';
 import useCaseStudyAnimation from '../animations/useCaseStudyAnimation';
@@ -46,12 +47,14 @@ export default function TicketsCaseStudy() {
           <p className="tickets-example"><strong>{t({ es: 'Caso práctico:', en: 'Practice case:' })}</strong> {t({ es: 'Tractchun es la empresa de ejemplo de un curso de Power BI. Los datos, nombres y fotos son del ejercicio.', en: 'Tractchun is the example company from a Power BI course. The data, names and photos come from the exercise.' })}</p>
           <div className="cs-hero-actions"><a className="button button-dark" href="#reporte">{t({ es: 'Explorar los reportes', en: 'Explore the reports' })} <Icon name="down" /></a><a className="text-link" href="#proceso">{t({ es: 'Cómo están hechos', en: 'How they’re built' })} <Icon name="down" /></a></div>
         </div>
-        <div className="cs-hero-visual tickets-hero-visual"><div className="tickets-hero-cover"><ReportScreens label={t(tickets.coverAlt)} transitionName="cover-tickets-ti" /></div><HeroHighlight>{t({ es: <>De cinco planillas de Excel a dos reportes <em>claros</em> y <em>conectados</em>.</>, en: <>From five Excel spreadsheets to two <em>clear</em>, <em>connected</em> reports.</> })}</HeroHighlight></div>
+        <div className="cs-hero-visual tickets-hero-visual"><div className="tickets-hero-cover"><ReportScreens label={t(tickets.coverAlt)} /></div><HeroHighlight>{t({ es: <>De cinco planillas de Excel a dos reportes <em>claros</em> y <em>conectados</em>.</>, en: <>From five Excel spreadsheets to two <em>clear</em>, <em>connected</em> reports.</> })}</HeroHighlight></div>
         <div className="cs-project-facts">
           <dl><div><dt>{t({ es: 'Mi participación', en: 'My role' })}</dt><dd>{t({ es: 'Preparación de datos, modelo, medidas y diseño de los reportes', en: 'Data preparation, model, measures and report design' })}</dd></div><div><dt>{t({ es: 'El desafío', en: 'The challenge' })}</dt><dd>{t({ es: 'Convertir 97.498 registros repartidos en cinco archivos en reportes que se entiendan de un vistazo', en: 'Turning 97,498 records spread across five files into reports you can read at a glance' })}</dd></div></dl>
           <ul className="project-technologies" aria-label={t({ es: 'Tecnologías del proyecto', en: 'Project technologies' })}>{tickets.technologies.map((technology) => <li key={t(technology)}>{t(technology)}</li>)}</ul>
         </div>
       </section>
+
+      <ProjectLayers id="tickets-ti" title={tickets.title} />
 
       <section className="tickets-report-section" id="reporte" aria-labelledby="report-title">
         <div className="page-width"><div className="cs-section-intro"><h2 id="report-title">{t({ es: 'Usalo como', en: 'Use it like' })}<br />{t({ es: 'en Power BI.', en: 'in Power BI.' })}</h2><p>{t({ es: 'En el histórico, filtrá o tocá un gráfico para cambiar el resto. Con «Ranking Agentes» pasás al otro reporte: elegí un mes, mirá los primeros o los últimos lugares y elegí a una persona de la tabla para ver su detalle.', en: 'In the ticket history, use the slicers or tap a chart to change the rest. “Agent Ranking” takes you to the other report: pick a month, see the first or last places, and choose someone in the table to see their details.' })}</p></div></div>

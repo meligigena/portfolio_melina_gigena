@@ -55,10 +55,21 @@ export const datos3d = {
       ['Data', 'Items, prices and orders in a PostgreSQL database. Each order is saved when the cart is confirmed.']] },
     chips: ['Carrito', 'Promos', 'WhatsApp'], fuentes: ['Artículos', 'Precios', 'Pedidos'],
   },
+  'tickets-ti': {
+    es: { accion: 'Armar el reporte', viaja: 'datos', capas: [
+      ['Reportes', 'Dos reportes conectados: el histórico de tickets, con filtros, y el ranking mensual de los 50 agentes.'],
+      ['Modelo', 'Power Query limpia y une los archivos, el modelo relaciona las tablas y las medidas DAX calculan totales, promedios y puestos.'],
+      ['Datos', 'Cinco planillas de Excel, una por año, con 97.498 tickets, más las listas de agentes y empleados.']] },
+    en: { accion: 'Build the report', viaja: 'data', capas: [
+      ['Reports', 'Two connected reports: the ticket history, with slicers, and the monthly ranking of the 50 agents.'],
+      ['Model', 'Power Query cleans and combines the files, the model relates the tables and the DAX measures calculate totals, averages and places.'],
+      ['Data', 'Five Excel spreadsheets, one per year, with 97,498 tickets, plus the lists of agents and employees.']] },
+    chips: ['Power Query', 'Modelo', 'DAX'], fuentes: ['Tickets', 'Agentes', 'Empleados'],
+  },
 };
 // Tipografías que tienen que estar listas antes de dibujar textos en el 3D
 export const FUENTES = ['700 30px Syne', '600 30px "Instrument Sans"', '400 60px "Pinyon Script"'];
 export const interfaz3d = {
-  es: { pausar: 'Pausar animaciones', reproducir: 'Reproducir animaciones', bajar: 'Seguí bajando', abrir: 'Abrir el sistema', capas: 'Capas del sistema', tec: 'Tecnologías', maquina: t => `Animación 3D de ${t}.`, sistema: (t, v) => `${t}, separado en tres capas: interfaz, lógica y datos. Entre ellas viajan ${v}.` },
-  en: { pausar: 'Pause animations', reproducir: 'Play animations', bajar: 'Keep scrolling', abrir: 'Open the system', capas: 'System layers', tec: 'Technologies', maquina: t => `3D animation of ${t}.`, sistema: (t, v) => `${t}, split into three layers: interface, logic and data. ${v[0].toUpperCase() + v.slice(1)} travel between them.` },
+  es: { pausar: 'Pausar animaciones', reproducir: 'Reproducir animaciones', bajar: 'Seguí bajando', abrir: 'Abrir el sistema', capas: 'Capas del sistema', tec: 'Tecnologías', maquina: t => `Animación 3D de ${t}.`, sistema: (t, v, [a, b, c]) => `${t}, separado en tres capas: ${a}, ${b} y ${c}. Entre ellas viajan ${v}.` },
+  en: { pausar: 'Pause animations', reproducir: 'Play animations', bajar: 'Keep scrolling', abrir: 'Open the system', capas: 'System layers', tec: 'Technologies', maquina: t => `3D animation of ${t}.`, sistema: (t, v, [a, b, c]) => `${t}, split into three layers: ${a}, ${b} and ${c}. ${v[0].toUpperCase() + v.slice(1)} travel between them.` },
 };

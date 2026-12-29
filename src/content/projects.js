@@ -1,10 +1,3 @@
-import glowsideCover from '../assets/covers/glowside.jpg';
-import glowsideCoverTall from '../assets/covers/glowside-tall.jpg';
-import ivaCover from '../assets/covers/libros-iva.jpg';
-import solCover from '../assets/covers/sol-fanara.jpg';
-import invitationCover from '../assets/covers/invitacion.jpg';
-import prettyOddCover from '../assets/covers/pretty-odd.jpg';
-import prettyOddCoverTall from '../assets/covers/pretty-odd-tall.jpg';
 import { invitation } from './invitationCaseStudy';
 import { glowside } from './glowsideCaseStudy';
 import { iva } from './ivaCaseStudy';
@@ -30,10 +23,6 @@ export const projects = [
     url: glowside.demoURL,
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: glowside.detailPath,
-    cover: glowsideCover,
-    coverTall: glowsideCoverTall,
-    coverAlt: { es: 'Portada de Glowside sobre fondo oliva: «Reservá tu turno» arriba, la agenda semanal con turnos en una notebook y, delante, la reserva en un celular.', en: 'Glowside cover on an olive background: “Reservá tu turno” (book your appointment) at the top, the weekly calendar full of appointments on a laptop and the booking on a phone in front.' },
-    coverLabel: { es: 'Demo + panel admin', en: 'Demo + admin panel' },
   },
   {
     id: 'libros-iva',
@@ -47,10 +36,7 @@ export const projects = [
     url: iva.demoURL,
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: iva.detailPath,
-    cover: ivaCover,
-    coverAlt: { es: 'Ilustración de un libro de IVA Ventas con facturas ficticias ya cargadas y verificadas.', en: 'Illustration of a sales VAT ledger with fictional invoices already loaded and checked.' },
-    coverLabel: { es: 'Demo + extensión', en: 'Demo + extension' },
-    metric: { es: '−97 % de tiempo', en: '−97% time spent' },
+    metric: { value: { es: '−97 %', en: '−97%' }, label: { es: 'de tiempo de trabajo por mes', en: 'of work time per month' } },
   },
   {
     id: 'tickets-ti',
@@ -61,9 +47,7 @@ export const projects = [
     description: tickets.description,
     technologies: tickets.technologies,
     detailURL: tickets.detailPath,
-    coverType: 'screens',
-    coverAlt: tickets.coverAlt,
-    coverLabel: { es: '2 reportes conectados', en: '2 connected reports' },
+    detailLabel: { es: 'Explorar los reportes', en: 'Explore the reports' },
   },
   {
     id: 'sol-fanara',
@@ -76,8 +60,6 @@ export const projects = [
     aiAgent: 'OpenAI Codex',
     url: 'https://solfanara.com',
     detailURL: '/proyectos/sol-fanara',
-    cover: solCover,
-    coverAlt: { es: 'Portada de Sol Fanara: la palabra Portfolio a pincel, en blanco, sobre un collage de sus trabajos a color.', en: 'Sol Fanara cover: the word Portfolio in white brush lettering over a color collage of Sol’s work.' },
   },
   {
     id: 'invitacion',
@@ -91,9 +73,6 @@ export const projects = [
     url: invitation.demoURL,
     linkLabel: { es: 'Ver demo', en: 'View demo' },
     detailURL: invitation.detailPath,
-    cover: invitationCover,
-    coverAlt: { es: 'Portada de la invitación de XV Mía Jazmín: un celular con el sobre plateado entre dos bolas de disco.', en: 'Mía Jazmín quinceañera invitation cover: a phone showing the silver envelope between two disco balls.' },
-    coverLabel: { es: 'Demo interactiva', en: 'Interactive demo' },
   },
   {
     id: 'pretty-odd',
@@ -107,12 +86,5 @@ export const projects = [
     url: prettyOdd.url,
     linkLabel: { es: 'Ver tienda', en: 'Visit store' },
     detailURL: prettyOdd.detailPath,
-    cover: prettyOddCover,
-    coverTall: prettyOddCoverTall,
-    coverAlt: { es: 'Portada de Pretty Odd sobre una textura gris de papel: el nombre de la marca, el catálogo de anillos en una ventana y el carrito en un celular.', en: 'Pretty Odd cover on a grey paper texture: the brand name, the ring catalog in a window and the cart on a phone.' },
-    coverLabel: { es: 'Tienda + panel admin', en: 'Store + admin panel' },
   },
 ];
-
-// Work in progress: shown only under its category filter, never in "All".
-export const upcomingProjects = [];

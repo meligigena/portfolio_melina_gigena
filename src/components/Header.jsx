@@ -82,7 +82,7 @@ export default function Header({ anchorBase = '' }) {
   return <header ref={header} className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
     <a className="wordmark" href={`${anchorBase}#inicio`} aria-label={t({ es: 'Melina Gigena, inicio', en: 'Melina Gigena, home' })}>meli<span>.</span></a>
     <nav aria-label={t({ es: 'Navegación principal', en: 'Main navigation' })}>
-      <div className="nav-links" id="site-menu">{items.map((item) => (isClients && item.id === 'proyectos' ? <ProjectsMenu key={item.id} anchorBase={anchorBase} label={t(item.label)} active={active === item.id} onNavigate={close} /> : link(item)))}<LanguageSwitch className="menu-language" /></div>
+      <div className="nav-links" id="site-menu">{items.map((item) => (item.id === 'proyectos' ? <ProjectsMenu key={item.id} anchorBase={anchorBase} label={t(item.label)} active={active === item.id} onNavigate={close} /> : link(item)))}<LanguageSwitch className="menu-language" /></div>
       <LanguageSwitch className="header-language" />
       <a className="nav-contact" href={`${anchorBase}#contacto`} aria-current={active === 'contacto' ? 'location' : undefined} onClick={close}>{t({ es: 'Contactame', en: 'Contact me' })} <Icon name="diagonal" /></a>
       <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-menu" aria-label={menuOpen ? t({ es: 'Cerrar menú', en: 'Close menu' }) : t({ es: 'Abrir menú', en: 'Open menu' })} onClick={() => setMenuOpen((open) => !open)}><span aria-hidden="true" /></button>

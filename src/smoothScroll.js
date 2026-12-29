@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { gsap } from './animations/gsap';
+import { showProject } from './projectNavigation';
 
 // Skip links stay instant: they exist to jump, not to travel.
 const INSTANT_LINKS = '.skip-link, .gallery-skip';
@@ -22,19 +23,31 @@ export function scrollToElement(element) {
   }
   const start = window.scrollY;
   const distance = Math.abs(targetTop(element) - start);
-  const ride = { progress: 0 };
+  const duration = Math.min(1.6, 0.7 + distance / 5000);
+  const ease = gsap.parseEase('power3.inOut');
+  const departure = performance.now();
   const stop = () => active?.kill();
   const cleanup = () => ['wheel', 'touchstart', 'keydown'].forEach((type) => window.removeEventListener(type, stop));
   ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, stop, { passive: true }));
-  active = gsap.to(ride, {
-    progress: 1,
-    duration: Math.min(1.6, 0.7 + distance / 5000),
-    ease: 'power3.inOut',
+  // Follows the clock, not the frames: on a slow computer the ride has fewer steps but takes the same time.
+  let frame = 0;
+  const step = () => {
+    const progress = Math.min(1, (performance.now() - departure) / (duration * 1000));
     // The target is measured on every frame so lazy images or pinned sections can't make it miss.
-    onUpdate: () => window.scrollTo({ top: start + (targetTop(element) - start) * ride.progress, behavior: 'instant' }),
-    onComplete: cleanup,
-    onInterrupt: cleanup,
-  });
+    window.scrollTo({ top: start + (targetTop(element) - start) * ease(progress), behavior: 'instant' });
+    if (progress < 1) frame = requestAnimationFrame(step);
+    else ride.kill();
+  };
+  const ride = { kill: () => { cancelAnimationFrame(frame); cleanup(); if (active === ride) active = null; } };
+  active = ride;
+  frame = requestAnimationFrame(step);
+}
+
+// Goes straight to the element, and the next Tab continues from it.
+export function goToElement(element) {
+  active?.kill();
+  window.scrollTo({ top: targetTop(element), behavior: 'instant' });
+  element.focus({ preventScroll: true });
 }
 
 // Turns every in-page "#section" link into that ride.
@@ -46,43 +59,47 @@ export function useSmoothAnchors() {
       if (!link || link.matches(INSTANT_LINKS)) return;
       const id = decodeURIComponent(link.getAttribute('href').slice(1));
       const element = id && document.getElementById(id);
-      if (!element) return;
+      const direct = link.matches(DIRECT_LINKS);
+      if (!element && !direct) return;
       event.preventDefault();
       if (window.location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
-      if (link.matches(DIRECT_LINKS)) {
-        active?.kill();
-        window.scrollTo({ top: targetTop(element), behavior: 'instant' });
-        // The next Tab continues from the chosen project.
-        element.focus({ preventScroll: true });
-      } else scrollToElement(element);
+      // A filter can be hiding the chosen project: the gallery brings it back.
+      if (!element) showProject(id.replace('proyecto-', ''));
+      else if (direct) goToElement(element);
+      else scrollToElement(element);
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
   }, []);
 }
 
-// Arriving from another page with "/#section": the browser looks for the section before React draws it, so go there once
-// it exists and stay on it while fonts, images and the gallery settle. Back and reload keep the browser's own position.
+// Goes to the element and stays on it while fonts, images and the projects settle, until the visitor moves.
 const SETTLE_TIME = 3000;
+export function stayOnElement(element) {
+  const align = () => window.scrollTo({ top: targetTop(element), behavior: 'instant' });
+  const observer = new ResizeObserver(align);
+  const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const stop = () => {
+    observer.disconnect();
+    clearTimeout(timer);
+    inputs.forEach((type) => window.removeEventListener(type, stop));
+  };
+  const timer = setTimeout(stop, SETTLE_TIME);
+  inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+  align();
+  observer.observe(document.body);
+  return stop;
+}
+
+// Arriving from another page with "/#section": the browser looks for the section before React draws it, so go there once
+// it exists. Back and reload keep the browser's own position.
 export function useArrivalSection(enabled) {
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     const element = enabled && id && document.getElementById(id);
     const visit = performance.getEntriesByType('navigation')[0]?.type;
     if (!element || visit === 'reload' || visit === 'back_forward') return undefined;
-    const align = () => window.scrollTo({ top: targetTop(element), behavior: 'instant' });
-    const observer = new ResizeObserver(align);
-    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-    const stop = () => {
-      observer.disconnect();
-      clearTimeout(timer);
-      inputs.forEach((type) => window.removeEventListener(type, stop));
-    };
-    const timer = setTimeout(stop, SETTLE_TIME);
-    inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
-    align();
-    observer.observe(document.body);
-    return stop;
+    return stayOnElement(element);
   }, [enabled]);
 }
 

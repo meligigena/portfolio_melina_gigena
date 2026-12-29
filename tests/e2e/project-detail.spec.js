@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openProjects, place, settled } from './projects3d.js';
 import { readFile } from 'node:fs/promises';
 
 const detailPath = '/proyectos/invitacion-xv';
@@ -132,7 +133,7 @@ test('case study supports direct access, refresh and navigation', async ({ page 
   await expect(page).toHaveTitle(/XV Mía Jazmín.*Melina Gigena/);
   await page.reload();
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.site-header a[href="/#proyectos"]')).toHaveText('Proyectos');
+  await expect(page.locator('.nav-projects-title')).toHaveText('Proyectos');
   for (const link of await page.getByRole('link', { name: 'Ver demo', exact: true }).all()) {
     await expect(link).toHaveAttribute('href', demoURL);
     await expect(link).toHaveAttribute('target', '_blank');
@@ -198,33 +199,21 @@ test('the demo opens a new tab and the detail page opens in the same tab', async
   await context.route(demoURL, (route) => route.fulfill({ contentType: 'text/html', body: '<title>Demo navigation test</title>' }));
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('2 de 6');
-  await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('3 de 6');
-  await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('4 de 6');
-  await page.getByRole('button', { name: 'Proyecto siguiente' }).click();
-  await expect(page.locator('.project-counter')).toHaveText('5 de 6');
   const card = page.locator('[data-project="invitacion"]');
-  await expect.poll(() => card.evaluate((element) => {
-    const box = element.getBoundingClientRect();
-    return Math.abs(box.left + box.width / 2 - innerWidth / 2);
-  })).toBeLessThanOrEqual(2);
-  const demo = card.getByRole('link', { name: 'Ver demo', exact: true });
-  await demo.scrollIntoViewIfNeeded();
+  await place(page, 'invitacion', 1);
+  await expect.poll(() => settled(page, 'invitacion'), { timeout: 20000 }).toEqual({ shown: true, inside: true, clickable: true });
+  const demo = card.getByRole('link', { name: /Ver demo/ });
   const popupPromise = page.waitForEvent('popup');
   await demo.click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL(demoURL);
   await popup.close();
-  const detail = card.getByRole('link', { name: 'Ver detalles', exact: true });
+  const detail = card.getByRole('link', { name: /Ver cómo está hecho/ });
   await expect(detail).not.toHaveAttribute('target', /.+/);
   await detail.click();
   await expect(page).toHaveURL(/\/proyectos\/invitacion-xv$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Invitación digital interactiva — XV Mía Jazmín');
 });
-
 
 test('detail stays within the viewport and produces review screenshots', async ({ page }, testInfo) => {
   await page.goto(detailPath);
@@ -259,8 +248,9 @@ test('header links on a project page open the chosen section of the home page', 
     await page.goto('/proyectos/libros-iva');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const menu = page.locator('.menu-toggle');
-    if (id !== 'contacto' && await menu.isVisible()) await menu.click();
-    await page.locator(`.site-header nav a[href="/#${id}"]`).click();
+    if (id === 'proyectos') await openProjects(page);
+    else if (id !== 'contacto' && await menu.isVisible()) await menu.click();
+    await page.locator(`.site-header nav a[href="/#${id}"]`).filter({ visible: true }).first().click();
     await expect(page).toHaveURL(new RegExp(`/#${id}$`));
     await expect(page.locator(`#${id}`)).toBeInViewport();
     await expect.poll(() => page.locator(`#${id}`).evaluate((element) => {

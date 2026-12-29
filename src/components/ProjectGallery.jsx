@@ -1,22 +1,20 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { projects, projectCategories, upcomingProjects } from '../content/projects';
+import { useEffect, useRef, useState } from 'react';
+import { projects, projectCategories } from '../content/projects';
 import { useLanguage } from '../i18n/language';
 import { SHOW_PROJECT_EVENT } from '../projectNavigation';
+import SeccionProyectos3D, { BotonPausa } from '../proyectos3d/SeccionProyectos3D';
+import { goToElement, stayOnElement } from '../smoothScroll';
 import { ScrollTrigger, useGSAP, gsap } from '../animations/gsap';
-import useProjectGallery from '../animations/useProjectGallery';
-import ProjectCard from './ProjectCard';
 import Icon from './Icon';
+import { projectItem } from './projectItems';
 
-export default function ProjectGallery({ items = projects, upcoming = upcomingProjects }) {
+// Projects of the main page: the same 3D presentation as the clients version, with every project and its filters.
+export default function ProjectGallery() {
   const root = useRef(null);
-  const { t } = useLanguage();
-  const pendingProject = useRef(null);
-  const controls = useRef(null);
-  const pendingPosition = useRef(null);
-  const [active, setActive] = useState(0);
+  const pending = useRef(null);
+  const { t, language } = useLanguage();
   const [category, setCategory] = useState('all');
-  const visible = useMemo(() => category === 'all' ? items : [...items, ...upcoming].filter((project) => project.categories.includes(category)), [items, upcoming, category]);
-  useProjectGallery(root, controls, setActive, visible);
+  const visible = projects.filter((project) => category === 'all' || project.categories.includes(category));
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -30,87 +28,54 @@ export default function ProjectGallery({ items = projects, upcoming = upcomingPr
     return () => media.revert();
   }, { scope: root });
 
-  useGSAP(() => {
-    if (pendingPosition.current === null) return;
-    const previousTop = pendingPosition.current;
-    pendingPosition.current = null;
-    ScrollTrigger.refresh();
-    controls.current?.select(0, 'instant');
-    window.scrollBy({ top: root.current.querySelector('.project-filters').getBoundingClientRect().top - previousTop, behavior: 'instant' });
-  }, { scope: root, dependencies: [category] });
-
-  const filter = (next) => {
-    if (next === category) return;
-    pendingPosition.current = root.current.querySelector('.project-filters').getBoundingClientRect().top;
-    setActive(0);
-    setCategory(next);
-  };
-  const reveal = (id) => {
-    const index = visible.findIndex((project) => project.id === id);
-    if (index < 0) return false;
-    const section = root.current;
-    const card = section.querySelector(`[data-project="${id}"]`);
-    const mode = section.dataset.mode;
-    if (mode === 'pinned' || mode === 'sticky') controls.current?.select(index);
-    else {
-      // Move the carousel first without animation, then scroll the page smoothly to the card.
-      if (mode === 'native') controls.current?.select(index, 'instant');
-      // A tween survives ScrollTrigger refreshes (e.g. lazy images loading) that cancel native smooth scrolling.
-      const box = card.getBoundingClientRect();
-      const target = Math.max(0, window.scrollY + box.top - (window.innerHeight - Math.min(box.height, window.innerHeight)) / 2);
-      const position = { y: window.scrollY };
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) window.scrollTo({ top: target, behavior: 'instant' });
-      else gsap.to(position, { y: target, duration: 0.8, ease: 'power2.inOut', onUpdate: () => window.scrollTo({ top: position.y, behavior: 'instant' }) });
-    }
-    card?.classList.remove('is-spotlight');
-    requestAnimationFrame(() => card?.classList.add('is-spotlight'));
-    setTimeout(() => card?.classList.remove('is-spotlight'), 1900);
-    return true;
-  };
-
+  // Filtering changes the height of the page, so the animations further down need their positions again.
   useEffect(() => {
-    if (pendingProject.current && reveal(pendingProject.current)) pendingProject.current = null;
-    const onShow = (event) => {
-      const { id } = event.detail;
-      if (reveal(id)) return;
-      const target = [...items, ...upcoming].find((project) => project.id === id);
-      if (!target) return;
-      pendingProject.current = id;
-      filter(items.some((project) => project.id === id) ? 'all' : target.categories[0]);
+    let height = root.current.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      if (root.current.offsetHeight === height) return;
+      height = root.current.offsetHeight;
+      ScrollTrigger.refresh(true);
+    });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // The header and the journey can ask for a project that the current filter hides.
+  useEffect(() => {
+    const onShow = ({ detail: { id } }) => {
+      const element = document.getElementById(`proyecto-${id}`);
+      if (element) goToElement(element);
+      else if (projects.some((project) => project.id === id)) {
+        pending.current = id;
+        setCategory('all');
+      }
     };
     window.addEventListener(SHOW_PROJECT_EVENT, onShow);
     return () => window.removeEventListener(SHOW_PROJECT_EVENT, onShow);
-  });
+  }, []);
+  useEffect(() => {
+    if (!pending.current) return undefined;
+    const element = document.getElementById(`proyecto-${pending.current}`);
+    pending.current = null;
+    element.focus({ preventScroll: true });
+    return stayOnElement(element);
+  }, [category]);
 
-  const select = (index) => controls.current?.select(index);
   const count = visible.length;
-
-  return <section className="gallery" id="proyectos" ref={root} aria-labelledby="projects-title" aria-roledescription={t({ es: 'galería de proyectos', en: 'project gallery' })}>
-    <div className="gallery-stage">
-      <div className="gallery-heading page-width">
-        <div><p className="section-kicker">{t({ es: 'Proyectos seleccionados', en: 'Selected projects' })}</p><h2 id="projects-title">{t({ es: 'De la idea a la solución', en: 'From idea to solution' })}<span>.</span></h2></div>
+  return <section className="gallery" id="proyectos" ref={root} aria-labelledby="projects-title">
+    <div className="gallery-heading page-width">
+      <div><p className="section-kicker">{t({ es: 'Proyectos seleccionados', en: 'Selected projects' })}</p><h2 id="projects-title">{t({ es: 'De la idea a la solución', en: 'From idea to solution' })}<span>.</span></h2></div>
+      <div className="gallery-tools">
         <div className="project-filters" role="group" aria-label={t({ es: 'Filtrar proyectos', en: 'Filter projects' })}>
-          {projectCategories.map((item) => <button key={item.id} type="button" aria-pressed={category === item.id} aria-controls="project-results" onClick={() => filter(item.id)}>{t(item.label)}</button>)}
+          {projectCategories.map((item) => <button key={item.id} type="button" aria-pressed={category === item.id} aria-controls="project-results" onClick={() => setCategory(item.id)}>{t(item.label)}</button>)}
+        </div>
+        <div className="gallery-actions">
+          <BotonPausa idioma={language} className="gallery-pause" />
+          <a className="gallery-skip" href="#certificados">{t({ es: 'Seguir a certificados', en: 'Skip to certificates' })} <Icon name="down" /></a>
         </div>
       </div>
-      <div id="project-results">
-        <p className="sr-only" role="status">{count === 0 ? t({ es: 'Sin proyectos en esta categoría.', en: 'No projects in this category.' }) : count + (count === 1 ? t({ es: ' proyecto disponible.', en: ' project available.' }) : t({ es: ' proyectos disponibles.', en: ' projects available.' }))}</p>
-        {count > 0 ? <div className="projects-viewport" data-testid="projects-viewport" tabIndex={count > 1 ? 0 : undefined} aria-label={t({ es: 'Proyectos. Usá los controles o las flechas del teclado para recorrerlos.', en: 'Projects. Use the controls or arrow keys to browse them.' })}>
-          <ol className="projects-track" aria-label={t({ es: 'Proyectos principales', en: 'Main projects' })} data-testid="projects-track">
-            {visible.map((project, index) => <li className="project-slot" key={project.id} data-index={index}><ProjectCard project={project} index={index} /></li>)}
-          </ol>
-        </div> : <div className="project-empty page-width"><Icon name="chart" /><p>{t({ es: 'Próximamente, proyectos de análisis de datos.', en: 'Data analysis projects coming soon.' })}</p></div>}
-      </div>
-      <div className="gallery-controls page-width">
-        {count > 1 && <><p className="gallery-hint"><Icon name="down" /><span className="desktop-hint">{t({ es: 'Bajá para recorrer', en: 'Scroll to browse' })}</span><span className="touch-hint">{t({ es: 'Deslizá para explorar', en: 'Swipe to explore' })}</span></p>
-          <div className="project-selector" role="group" aria-label={t({ es: 'Elegir proyecto', en: 'Choose project' })}>
-            <button type="button" className="round-control previous-control" aria-label={t({ es: 'Proyecto anterior', en: 'Previous project' })} disabled={active === 0} onClick={() => select(active - 1)}><Icon name="arrow" /></button>
-            <span className="project-counter" aria-live="polite" aria-atomic="true">{active + 1} <span>{t({ es: 'de', en: 'of' })} {count}</span></span>
-            <button type="button" className="round-control" aria-label={t({ es: 'Proyecto siguiente', en: 'Next project' })} disabled={active === count - 1} onClick={() => select(active + 1)}><Icon name="arrow" /></button>
-          </div></>}
-        <a className="gallery-skip" href="#certificados">{t({ es: 'Seguir a certificados', en: 'Skip to certificates' })} <Icon name="down" /></a>
-      </div>
     </div>
+    <p className="sr-only" role="status">{count + (count === 1 ? t({ es: ' proyecto disponible.', en: ' project available.' }) : t({ es: ' proyectos disponibles.', en: ' projects available.' }))}</p>
+    <div id="project-results"><SeccionProyectos3D proyectos={visible.map((project) => projectItem(project, t, { status: true }))} idioma={language} /></div>
   </section>;
 }

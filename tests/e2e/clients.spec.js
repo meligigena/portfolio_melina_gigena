@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
+import { info, openProjects, place, settled } from './projects3d.js';
 
 const projects = [
   ['glowside', 'glowside'],
@@ -8,8 +9,6 @@ const projects = [
   ['invitacion', 'invitacion-xv'],
   ['pretty-odd', 'pretty-odd'],
 ];
-// Draws the 3D objects with the graphics card on Windows; without it every frame takes too long.
-test.use({ launchOptions: { args: process.platform === 'win32' ? ['--use-angle=d3d11', '--ignore-gpu-blocklist'] : ['--enable-unsafe-swiftshader'] } });
 
 // Studies, work history and the data project belong to the main page only.
 const cvOnly = /UTN|trainee|estudiante|promedio|certificad|recorrido|power bi|adansia|secretar/i;
@@ -96,28 +95,6 @@ test('dragging a finger across the character turns the head all the way', async 
   await context.close();
 });
 
-// Places a project at a point of its scroll: 0 is the full-screen opening, 1 the finished box.
-const place = async (page, id, progress) => {
-  await page.locator(`[data-project="${id}"]`).waitFor();
-  await page.evaluate(([project, at]) => {
-    const section = document.querySelector(`[data-project="${project}"]`);
-    const stage = section.querySelector('.p3d-fijo');
-    const top = parseFloat(getComputedStyle(stage).top) || 0;
-    scrollTo({ top: scrollY + section.getBoundingClientRect().top - top + (section.offsetHeight - stage.offsetHeight) * at, behavior: 'instant' });
-  }, [id, progress]);
-};
-const info = '.p3d-info > *:not(.p3d-titulo)';
-const settled = (page, id) => page.locator(`[data-project="${id}"]`).evaluate((section, selector) => {
-  const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
-  const texts = [...section.querySelectorAll(selector), section.querySelector('.p3d-titulo'), section.querySelector('.p3d-accion')];
-  const onTop = (element) => { const box = element.getBoundingClientRect(); return element.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)); };
-  return {
-    shown: [...section.querySelectorAll(selector)].every((text) => Number(getComputedStyle(text).opacity) > 0.99),
-    inside: texts.every((text) => { const box = text.getBoundingClientRect(); return box.top >= header && box.bottom <= innerHeight; }),
-    clickable: [...section.querySelectorAll('.p3d-acciones a, .p3d-accion')].every(onTop),
-  };
-}, info);
-
 for (const [id] of projects) test(`${id} opens full screen, then settles in a box with everything readable`, async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -137,20 +114,6 @@ for (const [id] of projects) test(`${id} opens full screen, then settles in a bo
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
 });
-
-// Opens the list of projects as a visitor would: hovering the title with a mouse, or pressing it on a phone.
-const openProjects = async (page) => {
-  await page.locator('.site-header').waitFor();
-  const menu = page.locator('.menu-toggle');
-  const list = page.locator('#projects-menu');
-  if (await menu.isVisible()) {
-    await menu.click();
-    await expect(list).toBeHidden();
-    await page.locator('.nav-projects-toggle').click();
-  } else await page.locator('.nav-projects').hover();
-  await expect(list).toBeVisible();
-  return list;
-};
 
 test('the header lists the projects and goes straight to the chosen one', async ({ page }) => {
   await page.goto('/portfolio');
@@ -295,10 +258,20 @@ for (const [id, slug] of projects) test(`${id} page opens the system in three la
   expect(errors).toEqual([]);
 });
 
-test('the layers belong to the clients version only', async ({ page }) => {
-  await page.goto('/proyectos/glowside');
-  await expect(page.locator('#case-title')).toBeVisible();
-  await expect(page.locator('.p3d-sistema')).toHaveCount(0);
+test('the layers show the project screen at once and get ready before anyone reaches them', async ({ page }) => {
+  // While the 3D code is still on its way, the screen it starts with is already there.
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await page.route(/\/assets\/kit-/, async (route) => { await held; await route.continue(); });
+  await page.goto('/portfolio/proyectos/sol-fanara');
+  const frame = page.locator('.p3d-marco');
+  await expect.poll(() => frame.locator('.p3d-espera').evaluate((image) => image.naturalWidth)).toBeGreaterThan(1000);
+  await expect(frame).not.toHaveClass(/p3d-listo/);
+  release();
+  // The visitor is still at the top of the page.
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(frame).toHaveClass(/p3d-listo/, { timeout: 20000 });
+  await expect(frame.locator('.p3d-espera')).toHaveCSS('opacity', '0');
 });
 
 test('the 3D code never competes with the first screen', async ({ page }) => {
@@ -391,7 +364,7 @@ test('the data project is not part of the clients version', async ({ page }) => 
 test('the main page keeps its own sections, projects and links', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#sobre-mi, #proyectos.gallery, #certificados, #contacto.contact')).toHaveCount(4);
-  await expect(page.locator('.project-card')).toHaveCount(6);
+  await expect(page.locator('.p3d-proyecto')).toHaveCount(6);
   await expect(page.locator('.contact-photo img')).toHaveCount(1);
   await expect(page.locator('a[href*="/portfolio"]')).toHaveCount(0);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Melina Gigena — Portfolio');

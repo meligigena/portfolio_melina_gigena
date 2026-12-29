@@ -1,7 +1,7 @@
 // El sistema en capas: interfaz arriba, lógica en el medio y datos abajo. Se abre, se gira y cada capa se puede aislar.
 import { tr, T, C, Escena, caja, cil, metal, pieza, cartel, lamina, rr, txt, SYNE, mezcla, lim, suave, reducido } from './kit.js';
 import { bolaDeEspejos } from './maquinas.js';
-import { lilith, espiral, pulsera } from './piezas.js';
+import { lilith, espiral, pulsera, anillo, VIOLETAS } from './piezas.js';
 
 const W = 7.4, D = 4.9;
 const acostar = (m, x, y, z) => { m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 1; return m; };
@@ -15,11 +15,13 @@ const relieves = {
   'sol-fanara': [[[0.0745, 0.325, 0.26, 0.416], 0.34, '#27b9c4', 0.1], [[0.4345, 0.325, 0.26, 0.416], 0.46, '#f63227', 0.1], [[0.795, 0.325, 0.2, 0.416], 0.34, '#c4a067', 0.1]],
   invitacion: [[[0.212, 0.39, 0.576, 0.5], 0.28, '#c9cad2']],
   'pretty-odd': [[[0.038, 0.77, 0.128, 0.06], 0.26, TINTA]],
+  'tickets-ti': [...[[426, 538], [549, 634], [645, 770], [781, 939], [950, 1094]].map(([a, b]) => [[a / 1280, 0.08, (b - a) / 1280, 0.096], 0.26, '#fff', 0.05]), ...[655, 561, 470, 376].map((b, i) => [[283 / 1280, (526 + i * 34.7) / 800, (b - 283) / 1280, 0.02], 0.24, VIOLETAS[1], 0.02]), ...[1172, 1089, 1053, 958].map((b, i) => [[814 / 1280, (526 + i * 34.7) / 800, (b - 814) / 1280, 0.02], 0.24, VIOLETAS[1], 0.02])],
 };
 function pantalla(g, id) {
   g.add(acostar(lamina(id + '-capa', PW, PH), 0, 0.155, 0)); relieves[id].forEach(r => relieve(g, id, ...r));
   if (id === 'invitacion') for (const [x, z, r] of [[-2.86, -1.62, 0.44], [2.98, 1.3, 0.36]]) { const b = bolaDeEspejos(r); b.position.set(x, 0.2 + r, z); g.add(b); }
   if (id === 'pretty-odd') [[lilith, 1.5], [espiral, 2.25], [pulsera, 3.0]].forEach(([f, x]) => { const o = f(); o.scale.setScalar(0.5); o.position.set(x, 0.16, 1.85); o.rotation.y = 0.5; g.add(o); });
+  if (id === 'tickets-ti') { const s = PW / 1280, o = anillo(s); o.rotation.x = -Math.PI / 2; o.position.set((921 - 640) * s, 0.156, (331 - 400) * s); g.add(o); }
 }
 
 function placa(g, nombres) { // capa de lógica: una plaqueta con un chip por pieza
@@ -38,14 +40,16 @@ const objetos = {
   bloques: (g, x, c) => [0, 1, 2].forEach(i => g.add(caja(1.5 - i * 0.18, 0.26, 1.4 - i * 0.18, 0.09, i === 1 ? '#faf8f1' : c, x, 0.32 + i * 0.29, -0.5, 0.42))),
   slide: (g, x) => { const p = caja(2.0, 1.3, 0.14, 0.08, C.blanco, x, 0.95, -0.7); p.rotation.x = -0.2; g.add(p); const t = cartel(1.8, 1.1, (c, w, h) => { rr(c, 0, 0, w, h, 8, '#050506'); txt(c, 'Para vos', w / 2, 48, 30, '#fff', 'center', SYNE, 700); rr(c, 34, 68, w - 68, 8, 4, '#b9b9c2'); rr(c, 54, 84, w - 108, 8, 4, '#b9b9c2'); }); t.position.z = 0.08; p.add(t); },
 };
+objetos.planillas = (g, x) => [2016, 2017, 2018, 2019, 2020].forEach((n, i) => { const p = caja(1.5, 0.14, 1.75, 0.04, VERDE, x + (i % 2) * 0.05, 0.24 + i * 0.17, -0.5 + (i % 3) * 0.03); p.rotation.y = (i - 2) * 0.05; g.add(p); if (i === 4) { const t = cartel(1.35, 1.6, (c, w) => { rr(c, 0, 0, w, 40, 7, '#fff'); txt(c, '2016–2020', w / 2, 28, 22, VERDE, 'center', SYNE, 700); for (let f = 0; f < 4; f++) for (let k = 0; k < 3; k++) rr(c, 2 + k * 45, 52 + f * 27, 40, 20, 3, f ? '#e3f3ea' : '#93cfae'); }); p.add(acostar(t, 0, 0.073, 0)); } });
 // Etiquetas colgantes con el precio
 objetos.etiquetas = (g, x) => ['$9.000', '$8.500', '$6.000'].forEach((s, i) => { const o = new T.Group(); o.add(caja(1.45, 0.05, 0.62, 0.02, LINO, 0, 0, 0, 0.9), acostar(cartel(1.4, 0.58, (c, w, h) => { c.fillStyle = TINTA; c.beginPath(); c.arc(14, h / 2, 5, 0, 7); c.fill(); txt(c, s, w / 2 + 8, 39, 28, TINTA, 'center'); }), 0, 0.03, 0)); o.position.set(x, 0.24 + i * 0.13, -1.05 + i * 0.5); o.rotation.y = (i - 1) * 0.14; g.add(o); });
 objetos.joyas = (g, x) => { g.add(caja(1.6, 0.5, 1.5, 0.06, TINTA, x, 0.4, -0.5, 0.85), caja(1.44, 0.06, 1.34, 0.02, '#efeae5', x, 0.64, -0.5, 1)); [lilith, espiral].forEach((f, i) => { const o = f(); o.scale.setScalar(0.6); o.position.set(x + (i - 0.5) * 0.7, 0.66, -0.45); o.rotation.y = 0.5; g.add(o); }); };
-const datos = { glowside: [['bloques', OLIVA], ['bloques', ARENA], ['bloques', '#3d5a4a']], 'libros-iva': [['hoja'], ['hoja'], ['excel']], 'sol-fanara': [['base'], ['fotos']], invitacion: [['excel'], ['slide']], 'pretty-odd': [['joyas'], ['etiquetas'], ['base', LINO]] };
+const datos = { glowside: [['bloques', OLIVA], ['bloques', ARENA], ['bloques', '#3d5a4a']], 'libros-iva': [['hoja'], ['hoja'], ['excel']], 'sol-fanara': [['base'], ['fotos']], invitacion: [['excel'], ['slide']], 'pretty-odd': [['joyas'], ['etiquetas'], ['base', LINO]], 'tickets-ti': [['planillas'], ['excel'], ['excel']] };
 const viajeros = {
   glowside: i => caja(0.42, 0.3, 0.42, 0.08, i % 2 ? ARENA : OLIVA), 'libros-iva': () => caja(0.42, 0.05, 0.54, 0.02, '#f6f4ee', 0, 0, 0, 0.9),
   'sol-fanara': i => { const [n, c] = [['aqualand', '#27b9c4'], ['eltori', '#f63227'], ['tardeo', '#c4a067']][i % 3], o = new T.Group(), l = lamina('sol-fanara-' + n, 0.46, 0.46); l.position.z = 0.052; o.add(caja(0.5, 0.5, 0.1, 0.04, c), l); return o; },
   invitacion: i => (i % 2 ? pieza(caja(0.56, 0.36, 0.06, 0.02, '#fff').geometry, metal('#ffffff', 0.35, 1)) : bolaDeEspejos(0.22)), 'pretty-odd': i => { const o = [lilith, espiral, pulsera][i % 3](), g = new T.Group(); o.scale.setScalar(0.42); o.position.y = -0.3; g.add(o); return g; },
+  'tickets-ti': i => caja(0.42, 0.5, 0.1, 0.03, [VERDE, VIOLETAS[1], VIOLETAS[3]][i % 3]),
 };
 
 export function montarCapas(canvas, p, { alElegir }) {

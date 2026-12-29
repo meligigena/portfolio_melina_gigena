@@ -3,6 +3,7 @@
 import { tr, T, C, Escena, estado, caja, cil, malla, pieza, cartel, lamina, imagen, textura, grano, metal, rr, txt, SYNE, mezcla, lim, suave, rebote } from './kit.js';
 import { latido, vuelo, celular } from './piezas.js';
 import { prettyodd } from './vitrina.js';
+import { reportes } from './reportes.js';
 
 const az = a => a[Math.floor(Math.random() * a.length)];
 
@@ -220,4 +221,4 @@ function xv(canvas) {
 }
 
 // Las claves son los ids de los proyectos en content/projects.js
-export const maquinas = { glowside: turnos, 'libros-iva': iva, 'sol-fanara': sol, invitacion: xv, 'pretty-odd': prettyodd };
+export const maquinas = { glowside: turnos, 'libros-iva': iva, 'sol-fanara': sol, invitacion: xv, 'pretty-odd': prettyodd, 'tickets-ti': reportes };

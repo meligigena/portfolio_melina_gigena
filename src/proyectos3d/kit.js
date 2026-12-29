@@ -93,14 +93,15 @@ const escenas = new Set();
 export const estado = { pausa: reducido };
 export const pausar = v => { estado.pausa = v; };
 
-function renderizador() {
-  if (R) return R;
-  R = new T.WebGLRenderer({ antialias: true, alpha: true });
-  R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.type = T.PCFShadowMap;
-  const p = new T.PMREMGenerator(R); env = p.fromScene(new RoomEnvironment(), 0.04).texture; envMetal = p.fromScene(estudio(), 0.01).texture;
-  requestAnimationFrame(cuadro);
-  return R;
-}
+const PASOS = [
+  () => { if (R) return; R = new T.WebGLRenderer({ antialias: true, alpha: true }); R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.type = T.PCFShadowMap; requestAnimationFrame(cuadro); },
+  () => { env ??= new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture; },
+  () => { envMetal ??= new T.PMREMGenerator(R).fromScene(estudio(), 0.01).texture; },
+];
+function renderizador() { if (!envMetal) PASOS.forEach(f => f()); return R; }
+// Lo mismo, pero dejando respirar a la página entre un paso y otro
+const respiro = () => new Promise(r => setTimeout(r));
+export async function calentar() { for (const f of PASOS) { f(); await respiro(); } }
 
 export class Escena {
   // ancho/alto: tamaño de mundo que siempre tiene que entrar en el canvas
@@ -124,14 +125,15 @@ export class Escena {
   // Sube texturas y compila materiales de a poco antes del primer cuadro, para que la página no se trabe
   async preparar() {
     const mapas = new Set(); this.s.traverse(o => { for (const m of [o.material].flat()) if (m) for (const t of [m.map, m.bumpMap]) if (t) mapas.add(t); });
-    for (const t of mapas) { if (!escenas.has(this)) return; R.initTexture(t); await new Promise(r => setTimeout(r)); }
+    for (const t of mapas) { if (!escenas.has(this)) return; R.initTexture(t); await respiro(); }
     if (!escenas.has(this)) return;
     // Si la escena se descarta mientras compila (por ejemplo, al cambiar de idioma), se libera recién al terminar:
     // borrar un programa a medio compilar deja avisos de WebGL, y compileAsync de three.js falla.
     this.compilando = true; R.compile(this.s, this.cam);
     while (!R.info.programs.every(p => p.isReady())) await new Promise(r => setTimeout(r, 16));
     this.compilando = false; if (!escenas.has(this)) return liberar(this.s);
-    this.lista = true; this.sucio = true; calma = performance.now() + 1500; // recién cargado, los primeros cuadros siempre son lentos
+    // Un primer cuadro fuera de pantalla: así las sombras también quedan listas
+    this.paso(0); this.dibujar(); this.lista = true; this.sucio = true; calma = performance.now() + 1500; // recién cargado, los primeros cuadros siempre son lentos
   }
   piso(y = 0, op = 0.16) {
     const m = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: '#7a1c40', opacity: op }));

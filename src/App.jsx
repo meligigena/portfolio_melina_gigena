@@ -7,6 +7,7 @@ import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import { useLanguage } from './i18n/language';
 import { CLIENTS_PATH, currentPath, isClients } from './site';
+import { useReturnPosition } from './smoothScroll';
 
 const ClientsHome = lazy(() => import('./pages/ClientsHome'));
 const InvitationCaseStudy = lazy(() => import('./pages/InvitationCaseStudy'));
@@ -16,6 +17,12 @@ const IvaCaseStudy = lazy(() => import('./pages/IvaCaseStudy'));
 const PrettyOddCaseStudy = lazy(() => import('./pages/PrettyOddCaseStudy'));
 const TicketsCaseStudy = lazy(() => import('./pages/TicketsCaseStudy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+
+function Home() {
+  const { t } = useLanguage();
+  useReturnPosition();
+  return <><a className="skip-link" href="#contenido">{t({ es: 'Saltar al contenido', en: 'Skip to content' })}</a><Header /><main id="contenido"><Intro /><ProfileDetails /><ProjectGallery /><Certificates /><Contact /></main></>;
+}
 
 export default function App() {
   const { t } = useLanguage();
@@ -30,5 +37,5 @@ export default function App() {
   if (path === '/proyectos/pretty-odd') return <Suspense fallback={loading}><PrettyOddCaseStudy /></Suspense>;
   if (path === '/proyectos/tickets-ti' && !isClients) return <Suspense fallback={loading}><TicketsCaseStudy /></Suspense>;
   if (path !== '') return <Suspense fallback={loading}><NotFound /></Suspense>;
-  return <><a className="skip-link" href="#contenido">{t({ es: 'Saltar al contenido', en: 'Skip to content' })}</a><Header /><main id="contenido"><Intro /><ProfileDetails /><ProjectGallery /><Certificates /><Contact /></main></>;
+  return <Home />;
 }

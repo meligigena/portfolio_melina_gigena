@@ -119,9 +119,9 @@ test('the page explains each step and says it is a practice case', async ({ page
   await expect(page.locator('.tickets-example')).toContainText('Tractchun es la empresa de ejemplo');
   await expect(page.locator('.cs-hero-highlight')).toHaveText('De cinco planillas de Excel a dos reportes claros y conectados.');
   const description = page.locator('#proceso .cs-flow-description');
-  await page.getByRole('button', { name: /Power Query/ }).click();
+  await page.locator('#proceso').getByRole('button', { name: /Power Query/ }).click();
   await expect(description).toContainText('Limpié y transformé los datos');
-  await page.getByRole('button', { name: /DAX/ }).click();
+  await page.locator('#proceso').getByRole('button', { name: /DAX/ }).click();
   await expect(description).toContainText('Creé las medidas con fórmulas DAX');
   await page.locator('#proceso .cs-flow-node').last().click();
   await expect(description.locator('li')).toHaveCount(9);
@@ -129,18 +129,16 @@ test('the page explains each step and says it is a practice case', async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 });
 
-test('the cover shows both screens whole in the card and in the detail page', async ({ page }) => {
+test('the cover shows both screens whole in the detail page', async ({ page }) => {
   const overflow = (frame) => frame.evaluate((element) => {
     const box = element.getBoundingClientRect();
     return [...element.querySelectorAll('img, .rs-title, .rs-link')].filter((item) => item.getClientRects().length).map((item) => item.getBoundingClientRect())
       .filter((item) => item.left < box.left || item.right > box.right || item.top < box.top || item.bottom > box.bottom).length;
   });
-  for (const [path, name] of [['/', '[data-project="tickets-ti"] .report-screens'], ['/proyectos/tickets-ti', '.tickets-hero-cover .report-screens']]) {
-    await page.goto(path);
-    await page.evaluate(() => document.fonts.ready);
-    const frame = page.locator(name);
-    await expect(frame).toHaveAttribute('aria-label', /Los dos reportes conectados/);
-    await expect(frame.locator('img')).toHaveCount(2);
-    expect(await overflow(frame)).toBe(0);
-  }
+  await page.goto('/proyectos/tickets-ti');
+  await page.evaluate(() => document.fonts.ready);
+  const frame = page.locator('.tickets-hero-cover .report-screens');
+  await expect(frame).toHaveAttribute('aria-label', /Los dos reportes conectados/);
+  await expect(frame.locator('img')).toHaveCount(2);
+  expect(await overflow(frame)).toBe(0);
 });

@@ -37,3 +37,11 @@ export function pulsera() { // piedras irregulares pulidas, perlas alargadas y b
     const u = w + Math.PI / N; a.add(pieza(new T.SphereGeometry(0.042, 14, 10), m, Math.cos(u) * R, Math.sin(u) * R, 0)); }
   a.position.y = 0.74; g.add(a); return g;
 }
+
+// Reportes de soporte TI: violetas del reporte y su gráfico de anillo, con un alto distinto por porción. s: tamaño de un píxel de la captura
+export const VIOLETAS = ['#3a2563', '#553b93', '#8f6fd0', '#a78fdb', '#c7b8ea'];
+export function anillo(s) {
+  const g = new T.Group(); let a = Math.PI / 2;
+  [52.07, 28.27, 7.47, 2.03, 10.16].forEach((p, i) => { const b = a - p / 50 * Math.PI, f = new T.Shape(); f.absarc(0, 0, 80 * s, a, b, true); f.absarc(0, 0, 54 * s, b, a, false); g.add(pieza(new T.ExtrudeGeometry(f, { depth: [100, 78, 58, 46, 58][i] * s, bevelEnabled: true, bevelSize: 1.2 * s, bevelThickness: 1.8 * s, bevelSegments: 2, curveSegments: 40 }), new T.MeshStandardMaterial({ color: VIOLETAS[i], roughness: 0.38 }))); a = b; });
+  return g;
+}

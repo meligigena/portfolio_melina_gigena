@@ -48,12 +48,13 @@ export class Escenario {
     else { const w2 = Math.min(cw * 0.59, (ch - 80) * PROPORCION); this.b = { x: this.izq ? gx + cw * 0.305 : gx + cw * 0.695, y: H / 2 - 22, s: w2 / w1 }; }
     Object.assign(this.boton.style, { left: this.b.x + 'px', top: this.b.y + h1 * this.b.s / 2 - (movil ? 8 : 4) + 'px' });
     this.escala = Math.max(1, this.b.s); if (this.e) this.e.escala = this.escala; // en algunas pantallas el objeto termina más grande
+    if (this.quieto) this.p = this.ent = this.tit = 1; // sin movimiento, los textos están a la vista desde el principio
     this.listo = true; this.pintar(true);
   }
   meta() { const r = this.sec.getBoundingClientRect(); return this.quieto ? 1 : lim((this.techo - r.top) / (r.height - this.H)); }
   paso(dt) {
     if (!this.listo || !this.W) return;
-    const r = this.sec.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) { if (r.top > 0) this.ent = this.tit = 0; this.p = this.meta(); return; }
+    const r = this.sec.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) { if (r.top > 0 && !this.quieto) this.ent = this.tit = 0; this.p = this.meta(); return; }
     const m = this.meta(), antes = this.p + this.ent * 9 + this.tit * 99;
     this.p = this.quieto ? 1 : Math.abs(m - this.p) < 0.0005 ? m : mz(this.p, m, 1 - Math.exp(-dt * 11));
     if (this.quieto) this.ent = this.tit = 1; else if (r.top < innerHeight * 0.62 && (this.e || this.sinObjeto || (this.espera += dt) > 2.5)) this.ent = Math.min(1, this.ent + dt / 1.15);

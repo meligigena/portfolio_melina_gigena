@@ -1,9 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Icon from './Icon';
 import { useLanguage } from '../i18n/language';
-import { isClients } from '../site';
 
-export default function CaseStudyFigure({ capture, className = '', priority = false, transitionName, hideCaption = false }) {
+export default function CaseStudyFigure({ capture, className = '', priority = false, hideCaption = false }) {
   const dialog = useRef(null);
   const imageViewport = useRef(null);
   const titleId = useId();
@@ -36,7 +35,7 @@ export default function CaseStudyFigure({ capture, className = '', priority = fa
 
   return <figure className={`cs-figure ${className}`} style={{ '--capture-width': `${sourceWidth}px` }}>
     <button type="button" className="cs-figure-trigger" onClick={expand} aria-label={`${t({ es: 'Ampliar', en: 'Enlarge' })} ${title}`} aria-haspopup="dialog">
-      <img src={capture.src} alt={alt} width={capture.width} height={capture.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} style={transitionName && !isClients ? { viewTransitionName: transitionName } : undefined} />
+      <img src={capture.src} alt={alt} width={capture.width} height={capture.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
       <span className="cs-expand" aria-hidden="true"><Icon name="diagonal" /> {t({ es: 'Ampliar', en: 'Enlarge' })}</span>
     </button>
     {!hideCaption && <figcaption>{caption}</figcaption>}

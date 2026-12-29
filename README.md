@@ -26,32 +26,32 @@ Para verificar la aplicación:
 ```sh
 npm run build
 npm run lint
-node --test --test-isolation=none tests/unit/projectGalleryGeometry.test.js
+node --test --test-isolation=none tests/unit/characterFrames.test.js tests/unit/rankAgents.test.js
 npm run test:e2e
 ```
 
-Los E2E públicos usan el build de producción: ejecutar `build` antes de `test:e2e`. Playwright inicia `vite preview` en 4173 y un servidor de desarrollo en 4174 para `tests/fixtures`. Los montajes aislados prueban cero, uno y cuatro proyectos bajo StrictMode y no forman parte del build público. Se cubren 1440 × 900, 768 × 1024 y 390 × 844, además de 1366 × 720, 1024 × 768 y 320 × 740; teclado, swipe, filtros, enlaces, certificados, movimiento reducido y cambios de viewport. Los casos exclusivos de desktop se omiten en tablet y mobile. Las capturas quedan en `output/playwright/updated-*.png`.
+Los E2E públicos usan el build de producción: ejecutar `build` antes de `test:e2e`. Playwright inicia `vite preview` en 4173. Se cubren 1440 × 900, 768 × 1024 y 390 × 844, además de 1366 × 720, 1024 × 768 y 320 × 740; teclado, filtros, enlaces, certificados, movimiento reducido y cambios de viewport. Los casos exclusivos de desktop se omiten en tablet y mobile. Las capturas quedan en `output/playwright/updated-*.png`.
 
 El build comprueba los hashes de los PDF: solo publica los certificados originales autorizados y rechaza cualquier CV. `assets/cvs` y `.agents` también están bloqueados en el servidor de desarrollo.
 
 ## Contenido y estructura
 
 - `src/content/profile.js`: presentación, disponibilidad, habilidades (acordeón por área), recorrido y enlaces de contacto.
-- `src/content/projects.js`: proyectos de la galería (Glowside, libros de IVA, reporte de tickets, Sol Fanara, invitación digital y Pretty Odd) y `upcomingProjects` (hoy vacío), que solo aparecen bajo su filtro.
+- `src/content/projects.js`: proyectos y categorías (Glowside, libros de IVA, reportes de tickets, Sol Fanara, invitación digital y Pretty Odd).
 - `src/content/glowsideCaseStudy.js`, `solCaseStudy.js`, `invitationCaseStudy.js`, `ivaCaseStudy.js`, `prettyOddCaseStudy.js` y `ticketsCaseStudy.js`: textos y capturas de cada caso de estudio.
 - `src/pages`: páginas de detalle y `NotFound.jsx`.
 - `src/i18n`: contexto de idioma (`language.js`) y proveedor (`LanguageProvider.jsx`).
 - `src/content/certificates.js`: certificados locales, títulos, emisores, fechas y vistas previas.
 - `src/components`: contenido semántico e interfaz.
-- `src/animations`: integración con `useGSAP`, entrada coordinada y galería con ScrollTrigger.
+- `src/animations`: integración con `useGSAP` y animaciones de entrada.
 - `src/styles/tokens.css`: paleta rosa, blanco y negro; fuentes y variables visuales.
 - `src/styles/portfolio.css`: composición y adaptaciones responsive.
 - `src/assets`: imágenes WebP optimizadas y miniaturas de los PDF.
 - `public/fonts`: Syne, Instrument Sans, Pinyon Script y Manrope, servidas localmente con sus licencias OFL.
 - `tests/e2e`: pruebas de interacción con Playwright Test.
-- `tests/unit`: geometría verificada con el runner de Node, sin paquetes adicionales.
+- `tests/unit`: cálculos verificados con el runner de Node, sin paquetes adicionales.
 
-Para agregar un proyecto, incorporar un objeto a `projects.js` e indicar sus categorías con `categories: ['software']`, `categories: ['data']` o ambas cuando corresponda. El campo `category` conserva la descripción visible. El recorrido se calcula con las posiciones reales de las tarjetas. Solo los objetos con URL generan un enlace; los proyectos futuros muestran su estado. El filtro inicial es Todos.
+Para agregar un proyecto, incorporar un objeto a `projects.js` e indicar sus categorías con `categories: ['software']`, `categories: ['data']` o ambas cuando corresponda. El campo `category` conserva la descripción visible. Si no tiene `url`, el botón principal lleva a su página de detalle (`detailLabel` le cambia el texto). El filtro inicial es Todos. También necesita su objeto 3D: ver "Dos versiones del sitio".
 
 ## Idiomas
 
@@ -59,26 +59,28 @@ Todo el texto visible usa la forma `{ es, en }` y se lee con `t()` desde `useLan
 
 ## Navegación
 
-Los enlaces internos (`href="#seccion"`) recorren la página con un scroll animado en lugar de saltar: `src/smoothScroll.js` intercepta los clics, ajusta la duración a la distancia y recalcula el destino en cada cuadro para no fallar con la galería fija ni con imágenes diferidas. La rueda, el tacto o el teclado cancelan el recorrido. Los enlaces para saltar contenido (`.skip-link`, `.gallery-skip`) y el movimiento reducido van directo.
+Los enlaces internos (`href="#seccion"`) recorren la página con un scroll animado en lugar de saltar: `src/smoothScroll.js` intercepta los clics, ajusta la duración a la distancia y recalcula el destino en cada cuadro para no fallar con los proyectos ni con imágenes diferidas. La rueda, el tacto o el teclado cancelan el recorrido. Los enlaces para saltar contenido (`.skip-link`, `.gallery-skip`) y el movimiento reducido van directo.
 
-Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv`, `/proyectos/libros-iva`, `/proyectos/pretty-odd` y `/proyectos/tickets-ti` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada; en `/portfolio` es un fundido, porque la lista no tiene portadas.
+Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv`, `/proyectos/libros-iva`, `/proyectos/pretty-odd` y `/proyectos/tickets-ti` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la lista y el detalle hay un fundido (View Transitions).
 
 ## Dos versiones del sitio
 
 - `/` es la página principal, que funciona como CV: perfil, recorrido, todos los proyectos, certificados y contacto.
 - `/portfolio` es la versión para clientes: solo los proyectos de software y el contacto. No muestra estudios, experiencia, certificados ni el proyecto de Power BI, y ninguna de las dos enlaza a la otra.
 
-No confundir `/portfolio` con la sección Proyectos de la página principal (`ProjectGallery.jsx`), que es independiente. La versión para clientes está en `src/pages/ClientsHome.jsx`, `src/components/clients`, `src/content/clients.js` (textos) y `src/styles/clients.css`. El fondo del inicio (`DevBackdrop.jsx`) está dibujado con HTML y CSS, y el personaje gira solo una vez al aparecer y la leyenda («Pasá el cursor» o «Deslizá el dedo») se va cuando alguien lo mueve. Para eso el sprite se descarga siempre, después de cargar la página. Toma de `projects.js` los proyectos con la categoría `software` y les cambia el título y la descripción.
+La versión para clientes está en `src/pages/ClientsHome.jsx`, `src/components/clients`, `src/content/clients.js` (textos) y `src/styles/clients.css`. El fondo del inicio (`DevBackdrop.jsx`) está dibujado con HTML y CSS, y el personaje gira solo una vez al aparecer y la leyenda («Pasá el cursor» o «Deslizá el dedo») se va cuando alguien lo mueve. Para eso el sprite se descarga siempre, después de cargar la página. Toma de `projects.js` los proyectos con la categoría `software` y les cambia el título y la descripción.
 
-Los proyectos de `/portfolio` se muestran en 3D (`src/proyectos3d`, con three.js 0.170.0): cada uno abre con su objeto y el título a pantalla completa y, al bajar, se acomoda en un recuadro con la información. El botón del recuadro acciona el objeto.
+Las dos versiones muestran los proyectos en 3D (`src/proyectos3d`, con three.js 0.170.0): cada uno abre con su objeto y el título a pantalla completa y, al bajar, se acomoda en un recuadro con la información. El botón del recuadro acciona el objeto.
 
-- `SeccionProyectos3D.jsx` es la sección y `escenario.js`, el recorrido con el scroll. `maquinas.js` tiene un objeto por proyecto, con el `id` de `projects.js` como clave (el de Pretty Odd está en `vitrina.js`), `piezas.js` lo que comparten y `kit.js` los materiales y el renderizador, que es uno solo.
-- "Proyectos", en el encabezado de `/portfolio`, despliega la lista (`ProjectsMenu.jsx`) y cada enlace (`#proyecto-<id>`) lleva al recuadro ya armado, sin pasar por las animaciones de los demás. Se abre al pasar el mouse; en pantallas táctiles, al tocarlo.
+En la página principal la sección es `ProjectGallery.jsx`: usa los textos de `projects.js`, incluye el proyecto de datos y tiene filtros por categoría. En `/portfolio` es `ClientsProjects.jsx`, sin filtros y con los textos de `clients.js`. `projectItems.js` arma lo que muestra cada recuadro en las dos.
+
+- `SeccionProyectos3D.jsx` es la sección y `escenario.js`, el recorrido con el scroll. `maquinas.js` tiene un objeto por proyecto, con el `id` de `projects.js` como clave (el de Pretty Odd está en `vitrina.js` y el de los reportes, en `reportes.js`), `piezas.js` lo que comparten y `kit.js` los materiales y el renderizador, que es uno solo.
+- "Proyectos", en el encabezado, despliega la lista (`ProjectsMenu.jsx`) y cada enlace (`#proyecto-<id>`) lleva al recuadro ya armado, sin pasar por las animaciones de los demás. Se abre al pasar el mouse; en pantallas táctiles, al tocarlo. Si el filtro de la página principal esconde el proyecto elegido, vuelve a Todos.
 - Los objetos se dibujan con más puntos que la pantalla. Si el equipo no llega, `kit.js` primero hace menos cuadros por segundo y recién después baja los puntos.
-- `SistemaEnCapas.jsx` y `capas.js` abren cada proyecto en interfaz, lógica y datos. `ProjectLayers.jsx` lo suma a las páginas de proyectos, solo dentro de `/portfolio`.
+- `SistemaEnCapas.jsx` y `capas.js` abren cada proyecto en interfaz, lógica y datos. `ProjectLayers.jsx` lo suma a las páginas de proyectos. El 3D se prepara apenas carga la página, antes de llegar a verlo; mientras tanto se muestra la captura (`<id>-capa.webp`) en la misma posición.
 - `texturas/` son recortes de las capturas de `src/assets/projects`, con el `id` del proyecto como prefijo: se descargan solo los del proyecto que está por verse. three.js también se descarga recién cerca de la sección.
 - Los textos de los botones y las capas están en `datos3d.js`; los que se dibujan dentro del 3D se traducen en `textos3d.js`. Las pantallas que son capturas quedan en español.
-- Al agregar un proyecto de software hay que sumar su objeto en `maquinas.js`, sus relieves, objetos y viajeros en `capas.js` y sus textos en `datos3d.js`.
+- Al agregar un proyecto hay que sumar su objeto en `maquinas.js`, sus relieves, objetos y viajeros en `capas.js` y sus textos en `datos3d.js`.
 - Con movimiento reducido o en pantallas de menos de 600 px de alto (por ejemplo, un celular acostado) los recuadros aparecen ya armados. Ningún contenedor de la sección puede tener `overflow: hidden`, porque rompe el `position: sticky`.
 
 Las ventanas del inicio se separan y el bloque de contacto se abre con el scroll, salvo con movimiento reducido.
@@ -95,12 +97,12 @@ Las páginas de proyectos son las mismas en `/proyectos/...` y en `/portfolio/pr
 
 - Personaje del inicio (`src/assets/character`, `src/components/HeroCharacter.jsx`): generado a partir de un video con IA. `idle.webp` es la pose de frente y `turn-sprite.webp`, una grilla de 11 columnas con 74 cuadros de 480×582 px que van de un perfil al otro (`src/animations/characterFrames.js`). Sigue al mouse, nunca se detiene en un cuadro con los ojos cerrados y vuelve al frente cuando el mouse sale. El sprite se descarga recién con la primera interacción; con tacto solo responde al tocarlo y con movimiento reducido queda fijo.
 - Foto real (`src/assets/melina.webp`): está en Contacto.
-- Portadas de las tarjetas (`src/assets/covers`, formato 6:5): composiciones hechas con capturas de cada proyecto, salvo la de libros de IVA, que es una ilustración con comprobantes ficticios. La tarjeta recorta los bordes, así que lo importante va en la franja central. La de Glowside muestra la agenda en una notebook y la reserva en un celular: la reserva es una captura real de la demo y la agenda, una recreación del panel con turnos de ejemplo. Para que los equipos se vean enteros tiene dos versiones, `glowside.jpg` (ancha) y `glowside-tall.jpg` (alta, campo `coverTall`, para pantallas de escritorio de 700 a 850 px de alto).
+- Portadas (`src/assets/covers`, formato 6:5): eran de las tarjetas de la galería anterior; hoy el sitio no las usa y no se publican. Son composiciones hechas con capturas de cada proyecto, salvo la de libros de IVA, que es una ilustración con comprobantes ficticios. La de Glowside y la de Pretty Odd tienen una versión ancha y otra alta.
 - Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
 - Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
 - Pretty Odd (`src/assets/projects/prettyodd`): capturas reales de `https://prettyoddaccesorios.com` tomadas el 29 de diciembre de 2026 con `deviceScaleFactor: 2`. El carrito es de ejemplo: no se envió ningún pedido. Las del panel (`admin-*.webp`) las tomó Melina, sin datos de clientes y recortadas para no mostrar la barra del navegador; la pantalla de ingreso no se publica. La portada usa la textura y el logo de la tienda y, como la de Glowside, tiene una versión ancha y otra alta.
 - Libros de IVA (`src/assets/projects/iva`): capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
-- Reportes de soporte TI (`src/assets/projects/tickets`): `screen-history.webp` y `screen-ranking.webp` son capturas de la versión web (todos los datos en tema claro y octubre de 2020). `ReportScreens.jsx` las usa en la tarjeta y en el detalle: no es una imagen fija, sino que acomoda las dos pantallas según la forma del recuadro.
+- Reportes de soporte TI (`src/assets/projects/tickets`): `screen-history.webp` y `screen-ranking.webp` son capturas de la versión web (todos los datos en tema claro y octubre de 2020). `ReportScreens.jsx` las usa en el detalle: no es una imagen fija, sino que acomoda las dos pantallas según la forma del recuadro.
 - Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.
 
 ## Reportes de soporte TI
@@ -112,12 +114,6 @@ Las páginas de proyectos son las mismas en `/proyectos/...` y en `/portfolio/pr
 `AgentRanking.jsx` reproduce la página «Ranking Agentes» de `Tractchun Reporte.pbix` (lienzo de 1280 × 720) y su tooltip «Detalle Ranking». Abre en octubre de 2020. Las tarjetas muestran los puestos 1 a 3 o, con «Últimos Lugares», 50 a 48; la tabla muestra el resto. Como en el original, año y mes admiten un solo valor, el filtro de agente afecta solo a la tabla y elegir una fila no filtra nada. «Ranking Agentes» y «Regresar» (o el logo) conectan los dos reportes; al regresar se vuelve al tema y a los filtros que había. `rankAgents.js` sigue las medidas con RANKX: el puesto final ordena la suma de los puestos por tickets, satisfacción y días abierto. Se comparó con el modelo de Power BI en los 60 meses. Si hay empate, la tarjeta permite alternar entre los agentes y los puestos salteados quedan vacíos.
 
 Las fotos de `src/assets/projects/tickets/agents` son las del curso, reducidas a 320 px. El nombre de archivo es el del agente en minúsculas, sin acentos y con guiones.
-
-## Galería
-
-En desktop de al menos 1024 px de ancho y 700 px de alto, sin movimiento reducido y con dos o más proyectos, la sección queda fija y el scroll vertical mueve la pista hacia la derecha. Sol Fanara comienza centrado; la invitación está físicamente a su izquierda y termina centrada. El orden del DOM se conserva. La pista y las tarjetas se transforman por separado. La escala depende de la distancia al centro, sin abrir enlaces automáticamente. El recorrido incluye 72 px iniciales de lectura y 180 px finales con el último proyecto centrado. Hasta 800 px de alto se utiliza una tarjeta con portada lateral para mantener todo su contenido visible.
-
-En celulares y tablets en vertical (menos de 1024 px de ancho) pasa lo mismo: la galería queda fija con `position: sticky` (`data-mode="sticky"`), el scroll vertical recorre los proyectos y recién después del último sigue la página. Cada proyecto tiene una pausa al quedar centrado y, si el gesto termina a mitad de un cambio, se completa solo. También se puede deslizar de costado. En celular el título se va con el scroll y los filtros quedan a la vista debajo del encabezado; la portada se adapta al alto disponible para que la tarjeta entre completa. Si aun así no entra (pantallas muy chicas), o con el teléfono en horizontal y en ventanas de menos de 700 px de alto, se usa el carrusel horizontal nativo con scroll snap. Al girar la pantalla o cambiar de modo se conserva la sección y el proyecto que se estaba viendo. Las flechas del teclado, Inicio y Fin permiten recorrer la galería. Con `prefers-reduced-motion`, los proyectos se muestran sin pinning ni perspectiva. Con cero o un proyecto no se genera recorrido ni pinning; los filtros permanecen disponibles. Los contextos, observadores y listeners se limpian al filtrar, cambiar de modo o desmontar componentes.
 
 ## Presentación y movimiento
 
