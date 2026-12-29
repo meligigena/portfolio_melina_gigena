@@ -184,3 +184,10 @@
   .sol-variants-list li { grid-template-columns: 1fr 64px; gap: 6px 10px; }
   .sol-variant-bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ---------- Pretty Odd case study (reuses the Glowside layout) ---------- */
+.po-case { --olive-deep: #3b3632; --butter: #e4e0dd; --linen: #eeebe8; }
+.po-case .gs-overview, .po-case .po-flow { background: #e4e0dd; }
+.po-case .cs-hero-visual::before { background: #d8d3cf; }
+.po-phones .gs-phones-row { grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 28px; }
+@media (max-width: 700px) { .po-phones .gs-phones-row { gap: 12px; } }

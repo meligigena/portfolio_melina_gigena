@@ -3,9 +3,12 @@ import glowsideCoverTall from '../assets/covers/glowside-tall.jpg';
 import ivaCover from '../assets/covers/libros-iva.jpg';
 import solCover from '../assets/covers/sol-fanara.jpg';
 import invitationCover from '../assets/covers/invitacion.jpg';
+import prettyOddCover from '../assets/covers/pretty-odd.jpg';
+import prettyOddCoverTall from '../assets/covers/pretty-odd-tall.jpg';
 import { invitation } from './invitationCaseStudy';
 import { glowside } from './glowsideCaseStudy';
 import { iva } from './ivaCaseStudy';
+import { prettyOdd } from './prettyOddCaseStudy';
 import { tickets } from './ticketsCaseStudy';
 
 export const projectCategories = [
@@ -91,6 +94,22 @@ export const projects = [
     cover: invitationCover,
     coverAlt: { es: 'Portada de la invitación de XV Mía Jazmín: un celular con el sobre plateado entre dos bolas de disco.', en: 'Mía Jazmín quinceañera invitation cover: a phone showing the silver envelope between two disco balls.' },
     coverLabel: { es: 'Demo interactiva', en: 'Interactive demo' },
+  },
+  {
+    id: 'pretty-odd',
+    categories: ['software'],
+    title: prettyOdd.title,
+    category: { es: 'Tienda online', en: 'Online store' },
+    status: { es: 'Publicado', en: 'Live' },
+    description: prettyOdd.description,
+    technologies: prettyOdd.technologies,
+    url: prettyOdd.url,
+    linkLabel: { es: 'Ver tienda', en: 'Visit store' },
+    detailURL: prettyOdd.detailPath,
+    cover: prettyOddCover,
+    coverTall: prettyOddCoverTall,
+    coverAlt: { es: 'Portada de Pretty Odd sobre una textura gris de papel: el nombre de la marca, el catálogo de anillos en una ventana y el carrito en un celular.', en: 'Pretty Odd cover on a grey paper texture: the brand name, the ring catalog in a window and the cart on a phone.' },
+    coverLabel: { es: 'Tienda + panel admin', en: 'Store + admin panel' },
   },
 ];
 

@@ -36,6 +36,10 @@ const clientCopy = {
     title: { es: 'Invitación digital para un XV', en: 'Digital invitation for a quinceañera' },
     description: { es: 'Los invitados confirman asistencia desde el celular y los datos llegan ordenados a una planilla, listos para organizar la fiesta.', en: 'Guests RSVP from their phones and the details land neatly in a spreadsheet, ready to plan the party.' },
   },
+  'pretty-odd': {
+    title: { es: 'Tienda online de accesorios', en: 'Online accessories store' },
+    description: { es: 'Cada persona arma su pedido sola en el carrito y llega por WhatsApp ya escrito. Artículos, precios y promociones se manejan desde un panel propio.', en: 'Customers build their own order in the cart and it arrives on WhatsApp already written. Items, prices and offers are managed from a private panel.' },
+  },
 };
 
 export const clientProjects = projects

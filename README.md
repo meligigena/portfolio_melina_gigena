@@ -37,8 +37,8 @@ El build comprueba los hashes de los PDF: solo publica los certificados original
 ## Contenido y estructura
 
 - `src/content/profile.js`: presentación, disponibilidad, habilidades (acordeón por área), recorrido y enlaces de contacto.
-- `src/content/projects.js`: proyectos de la galería (Glowside, libros de IVA, reporte de tickets, Sol Fanara e invitación digital) y `upcomingProjects` (hoy vacío), que solo aparecen bajo su filtro.
-- `src/content/glowsideCaseStudy.js`, `solCaseStudy.js`, `invitationCaseStudy.js`, `ivaCaseStudy.js` y `ticketsCaseStudy.js`: textos y capturas de cada caso de estudio.
+- `src/content/projects.js`: proyectos de la galería (Glowside, libros de IVA, reporte de tickets, Sol Fanara, invitación digital y Pretty Odd) y `upcomingProjects` (hoy vacío), que solo aparecen bajo su filtro.
+- `src/content/glowsideCaseStudy.js`, `solCaseStudy.js`, `invitationCaseStudy.js`, `ivaCaseStudy.js`, `prettyOddCaseStudy.js` y `ticketsCaseStudy.js`: textos y capturas de cada caso de estudio.
 - `src/pages`: páginas de detalle y `NotFound.jsx`.
 - `src/i18n`: contexto de idioma (`language.js`) y proveedor (`LanguageProvider.jsx`).
 - `src/content/certificates.js`: certificados locales, títulos, emisores, fechas y vistas previas.
@@ -61,7 +61,7 @@ Todo el texto visible usa la forma `{ es, en }` y se lee con `t()` desde `useLan
 
 Los enlaces internos (`href="#seccion"`) recorren la página con un scroll animado en lugar de saltar: `src/smoothScroll.js` intercepta los clics, ajusta la duración a la distancia y recalcula el destino en cada cuadro para no fallar con la galería fija ni con imágenes diferidas. La rueda, el tacto o el teclado cancelan el recorrido. Los enlaces para saltar contenido (`.skip-link`, `.gallery-skip`) y el movimiento reducido van directo.
 
-Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv`, `/proyectos/libros-iva` y `/proyectos/tickets-ti` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
+Las rutas `/proyectos/glowside`, `/proyectos/sol-fanara`, `/proyectos/invitacion-xv`, `/proyectos/libros-iva`, `/proyectos/pretty-odd` y `/proyectos/tickets-ti` se resuelven en `src/App.jsx`; cualquier otra ruta muestra la página 404 propia. El build copia `dist/index.html` a `dist/404.html` para que Vercel la sirva en direcciones inexistentes. Entre la tarjeta y el detalle hay una transición de página (View Transitions) que conecta la portada.
 
 ## Dos versiones del sitio
 
@@ -87,6 +87,7 @@ Las páginas de proyectos son las mismas en `/proyectos/...` y en `/portfolio/pr
 - Portadas de las tarjetas (`src/assets/covers`, formato 6:5): composiciones hechas con capturas de cada proyecto, salvo la de libros de IVA, que es una ilustración con comprobantes ficticios. La tarjeta recorta los bordes, así que lo importante va en la franja central. La de Glowside muestra la agenda en una notebook y la reserva en un celular: la reserva es una captura real de la demo y la agenda, una recreación del panel con turnos de ejemplo. Para que los equipos se vean enteros tiene dos versiones, `glowside.jpg` (ancha) y `glowside-tall.jpg` (alta, campo `coverTall`, para pantallas de escritorio de 700 a 850 px de alto).
 - Glowside (`src/assets/projects/glowside`): capturas reales de la demo pública `https://glowside-demo.vercel.app`, del sitio, la reserva en cuatro pasos y el panel `/admin`, en escritorio y celular. Pacientes, turnos y pedidos son ficticios; las credenciales de prueba se publican a propósito.
 - Sol Fanara (`src/assets/projects/sol`): capturas reales de `https://solfanara.com` (inicio, trabajos, catálogos, ediciones, versión móvil y acceso al panel). Las piezas de diseño son de Sol; no se muestran datos del panel.
+- Pretty Odd (`src/assets/projects/prettyodd`): capturas reales de `https://prettyoddaccesorios.com` tomadas el 29 de diciembre de 2026 con `deviceScaleFactor: 2`. El carrito es de ejemplo: no se envió ningún pedido. El panel es privado y no se muestra. La portada usa la textura y el logo de la tienda y, como la de Glowside, tiene una versión ancha y otra alta.
 - Libros de IVA (`src/assets/projects/iva`): capturas reales de la demo pública `https://estudio-contable-ten.vercel.app/demo` con `deviceScaleFactor: 2`, con empresas y comprobantes ficticios y el ARCA simulado de la demo. No se mencionan el estudio ni sus clientes; el código del proyecto es privado y no se muestra. No se ejecutó «Procesar» ni se descargó ningún archivo.
 - Reportes de soporte TI (`src/assets/projects/tickets`): `screen-history.webp` y `screen-ranking.webp` son capturas de la versión web (todos los datos en tema claro y octubre de 2020). `ReportScreens.jsx` las usa en la tarjeta y en el detalle: no es una imagen fija, sino que acomoda las dos pantallas según la forma del recuadro.
 - Invitación XV (`src/assets/projects/invitation`): ver la sección de procedencia más abajo.

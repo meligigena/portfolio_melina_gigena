@@ -11,6 +11,8 @@
     { "source": "/proyectos/sol-fanara/", "destination": "/index.html" },
     { "source": "/proyectos/libros-iva", "destination": "/index.html" },
     { "source": "/proyectos/libros-iva/", "destination": "/index.html" },
+    { "source": "/proyectos/pretty-odd", "destination": "/index.html" },
+    { "source": "/proyectos/pretty-odd/", "destination": "/index.html" },
     { "source": "/proyectos/tickets-ti", "destination": "/index.html" },
     { "source": "/proyectos/tickets-ti/", "destination": "/index.html" },
     { "source": "/portfolio", "destination": "/portfolio.html" },
@@ -22,6 +24,8 @@
     { "source": "/portfolio/proyectos/sol-fanara", "destination": "/portfolio.html" },
     { "source": "/portfolio/proyectos/sol-fanara/", "destination": "/portfolio.html" },
     { "source": "/portfolio/proyectos/invitacion-xv", "destination": "/portfolio.html" },
-    { "source": "/portfolio/proyectos/invitacion-xv/", "destination": "/portfolio.html" }
+    { "source": "/portfolio/proyectos/invitacion-xv/", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/pretty-odd", "destination": "/portfolio.html" },
+    { "source": "/portfolio/proyectos/pretty-odd/", "destination": "/portfolio.html" }
   ]
 }

@@ -6,6 +6,7 @@ const projects = [
   ['libros-iva', 'libros-iva'],
   ['sol-fanara', 'sol-fanara'],
   ['invitacion', 'invitacion-xv'],
+  ['pretty-odd', 'pretty-odd'],
 ];
 // Studies, work history and the data project belong to the main page only.
 const cvOnly = /UTN|trainee|estudiante|promedio|certificad|recorrido|power bi|adansia|secretar/i;
@@ -205,6 +206,28 @@ test('a project opened from the clients version always leads back to it', async 
   }
 });
 
+test('the online store page explains the order in both languages and links to the store', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/proyectos/pretty-odd');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pretty Odd — Tienda online de accesorios');
+  await expect(page).toHaveTitle('Pretty Odd — Caso de estudio | Melina Gigena');
+  for (const link of await page.getByRole('link', { name: 'Visitar la tienda' }).all()) await expect(link).toHaveAttribute('href', 'https://prettyoddaccesorios.com');
+  const tabs = page.getByRole('tab');
+  await expect(tabs).toHaveCount(3);
+  await tabs.nth(2).click();
+  await expect(page.getByRole('tabpanel')).toContainText('El pedido sale ya escrito');
+  await expect.poll(() => page.getByRole('tabpanel').locator('.cs-figure-trigger img').evaluate((image) => image.naturalWidth)).toBe(2880);
+  await page.locator('.cs-flow-node').nth(2).click();
+  await expect(page.locator('.cs-flow-description')).toContainText('WhatsApp');
+  const menu = page.locator('.menu-toggle');
+  if (await menu.isVisible()) await menu.click();
+  await page.locator('.site-header button:visible', { hasText: 'EN' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pretty Odd — Online accessories store');
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});
+
 test('the data project is not part of the clients version', async ({ page }) => {
   await page.goto('/portfolio/proyectos/tickets-ti');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página no existe.');
@@ -215,7 +238,7 @@ test('the data project is not part of the clients version', async ({ page }) => 
 test('the main page keeps its own sections, projects and links', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#sobre-mi, #proyectos.gallery, #certificados, #contacto.contact')).toHaveCount(4);
-  await expect(page.locator('.project-card')).toHaveCount(5);
+  await expect(page.locator('.project-card')).toHaveCount(6);
   await expect(page.locator('.contact-photo img')).toHaveCount(1);
   await expect(page.locator('a[href*="/portfolio"]')).toHaveCount(0);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Melina Gigena — Portfolio');

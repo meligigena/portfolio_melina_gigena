@@ -72,8 +72,8 @@ test('public content, links and local resources', async ({ page }) => {
   await expect(page.locator('.journey-period').last()).toHaveText('Mar. 2020 — Dic. 2025');
   await expect(page.locator('#projects-title')).toHaveText('De la idea a la solución.');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('MelinaGigena.');
-  await expect(page.locator('.project-card')).toHaveCount(5);
-  expect(await page.locator('.project-card').evaluateAll((cards) => cards.map((card) => card.dataset.project))).toEqual(['glowside', 'libros-iva', 'tickets-ti', 'sol-fanara', 'invitacion']);
+  await expect(page.locator('.project-card')).toHaveCount(6);
+  expect(await page.locator('.project-card').evaluateAll((cards) => cards.map((card) => card.dataset.project))).toEqual(['glowside', 'libros-iva', 'tickets-ti', 'sol-fanara', 'invitacion', 'pretty-odd']);
   await expect(page.locator('[data-project="academicos"]')).toHaveCount(0);
   await expect(page.locator('.journey-related')).toHaveText(['Proyecto relacionado: Glowside', 'Proyecto relacionado: Automatización libros IVA']);
   await expect(page.locator('[data-project="libros-iva"] .project-detail-link')).toHaveAttribute('href', '/proyectos/libros-iva');
@@ -186,9 +186,9 @@ test('desktop carousel moves left, centers both endpoints and reverses on scroll
   await expect(section).toHaveAttribute('data-mode', 'pinned');
   const range = await galleryRange(page);
   expect(range.distance).toBeGreaterThan(0);
-  expect(range.distance).toBeLessThan(3600);
+  expect(range.distance).toBeLessThan(720 * await page.locator('.project-card').count());
   const first = page.locator('[data-project="glowside"]');
-  const last = page.locator('[data-project="invitacion"]');
+  const last = page.locator('[data-project="pretty-odd"]');
   const trackX = () => page.locator('.projects-track').evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
 
   await page.evaluate((y) => window.scrollTo(0, y), range.start);
@@ -265,7 +265,7 @@ test('clicking a visible project link preserves the current scroll sequence', as
   await page.getByRole('link', { name: 'Ver proyecto', exact: true }).click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL('https://solfanara.com/');
-  await expect(page.locator('.project-counter')).toHaveText('4 de 5');
+  await expect(page.locator('.project-counter')).toHaveText('4 de 6');
   expect(await page.evaluate(() => scrollY)).toBe(initialY);
   await popup.close();
 });
@@ -275,29 +275,34 @@ test('keyboard controls and sideways swipes', async ({ page }, testInfo) => {
   const next = page.getByRole('button', { name: 'Proyecto siguiente' });
   await next.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.project-counter')).toHaveText('2 de 5');
+  await expect(page.locator('.project-counter')).toHaveText('2 de 6');
   const middle = page.locator('[data-project="libros-iva"]');
   await expect.poll(async () => Math.abs((await cardState(middle)).center - (await cardState(middle)).viewport / 2)).toBeLessThanOrEqual(2);
   await next.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.project-counter')).toHaveText('3 de 5');
+  await expect(page.locator('.project-counter')).toHaveText('3 de 6');
   const third = page.locator('[data-project="tickets-ti"]');
   await expect.poll(async () => Math.abs((await cardState(third)).center - (await cardState(third)).viewport / 2)).toBeLessThanOrEqual(2);
   await next.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.project-counter')).toHaveText('4 de 5');
+  await expect(page.locator('.project-counter')).toHaveText('4 de 6');
   const fourth = page.locator('[data-project="sol-fanara"]');
   await expect.poll(async () => Math.abs((await cardState(fourth)).center - (await cardState(fourth)).viewport / 2)).toBeLessThanOrEqual(2);
   await next.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.project-counter')).toHaveText('5 de 5');
-  const last = page.locator('[data-project="invitacion"]');
+  await expect(page.locator('.project-counter')).toHaveText('5 de 6');
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.project-counter')).toHaveText('6 de 6');
+  const last = page.locator('[data-project="pretty-odd"]');
   await expect.poll(async () => Math.abs((await cardState(last)).center - (await cardState(last)).viewport / 2)).toBeLessThanOrEqual(2);
   if (testInfo.project.name === 'desktop') expect((await cardState(last)).scale).toBeGreaterThanOrEqual(1.08);
   const previous = page.getByRole('button', { name: 'Proyecto anterior' });
-  await previous.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('.project-counter')).toHaveText('4 de 5');
+  for (const position of [5, 4]) {
+    await previous.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.project-counter')).toHaveText(`${position} de 6`);
+  }
   const software = page.getByRole('button', { name: 'Desarrollo de software', exact: true });
   if (testInfo.project.name === 'mobile') {
     // The filters stay at hand while browsing: tap one without going back up.
@@ -309,12 +314,12 @@ test('keyboard controls and sideways swipes', async ({ page }, testInfo) => {
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
   } else await software.click();
   await expect(software).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.project-card')).toHaveCount(4);
+  await expect(page.locator('.project-card')).toHaveCount(5);
   if (testInfo.project.name === 'mobile') {
-    await expect(page.locator('.project-counter')).toHaveText('1 de 4');
+    await expect(page.locator('.project-counter')).toHaveText('1 de 5');
     await page.evaluate((y) => window.scrollTo(0, y), (await stickyRange(page)).start + 20);
     await touchSwipe(page, { x: 320, y: 400 }, { x: -220, y: 0 });
-    await expect(page.locator('.project-counter')).toHaveText('2 de 4');
+    await expect(page.locator('.project-counter')).toHaveText('2 de 5');
     const second = page.locator('.project-card').nth(1);
     await expect.poll(async () => Math.abs((await cardState(second)).center - (await cardState(second)).viewport / 2)).toBeLessThanOrEqual(2);
   }
@@ -356,7 +361,7 @@ test('viewport changes rebuild and clean up the gallery', async ({ page }, testI
   await expect(page.locator('.pin-spacer')).toHaveCount(1);
   const range = await galleryRange(page);
   await page.evaluate((y) => window.scrollTo(0, y), range.start + range.distance);
-  const last = page.locator('[data-project="invitacion"]');
+  const last = page.locator('[data-project="pretty-odd"]');
   await expect.poll(async () => Math.abs((await cardState(last)).center - (await cardState(last)).viewport / 2)).toBeLessThanOrEqual(2);
   expect((await cardState(last)).scale).toBeGreaterThanOrEqual(1.08);
 });
@@ -366,7 +371,7 @@ test('the final project stays centered before pinning ends and then releases', a
   await ready(page);
   const range = await galleryRange(page);
   await page.evaluate((y) => window.scrollTo(0, y), range.start + range.distance - 140);
-  const last = page.locator('[data-project="invitacion"]');
+  const last = page.locator('[data-project="pretty-odd"]');
   await expect.poll(async () => Math.abs((await cardState(last)).center - (await cardState(last)).viewport / 2)).toBeLessThanOrEqual(2);
   const state = await cardState(last);
   expect(state.left).toBeGreaterThanOrEqual(0);
@@ -392,8 +397,8 @@ test('project filters preserve focus and remove obsolete pinning', async ({ page
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
   expect(Math.abs((await data.boundingBox()).y - filterTop)).toBeLessThanOrEqual(2);
   await all.click();
-  await expect(page.locator('.project-card')).toHaveCount(5);
-  await expect(page.locator('.project-counter')).toHaveText('1 de 5');
+  await expect(page.locator('.project-card')).toHaveCount(6);
+  await expect(page.locator('.project-counter')).toHaveText('1 de 6');
   await expect.poll(() => overflow(page)).toBeLessThanOrEqual(1);
 });
 
@@ -402,11 +407,11 @@ test('phones and tablets browse every project with vertical scroll before the ne
   await ready(page);
   await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', 'sticky');
   const { start, distance } = await stickyRange(page);
-  const step = distance / 4.5;
+  const step = distance / 5.5;
   const header = (await page.locator('.site-header').boundingBox()).height;
-  for (const index of [0, 1, 2, 3, 4, 2, 0]) {
+  for (const index of [0, 1, 2, 3, 4, 5, 2, 0]) {
     await page.evaluate((y) => window.scrollTo(0, y), start + index * step + 4);
-    await expect(page.locator('.project-counter')).toHaveText(`${index + 1} de 5`);
+    await expect(page.locator('.project-counter')).toHaveText(`${index + 1} de 6`);
     const card = page.locator('.project-card').nth(index);
     await expect.poll(async () => Math.abs((await cardState(card)).center - (await cardState(card)).viewport / 2)).toBeLessThanOrEqual(2);
     const state = await cardState(card);
@@ -429,7 +434,7 @@ test('a vertical swipe advances one project and settles it in the center', async
   await page.evaluate((y) => window.scrollTo(0, y), start + 80);
   for (const index of [1, 2]) {
     await touchSwipe(page, { x: 195, y: 650 }, { x: 0, y: -400 });
-    await expect(page.locator('.project-counter')).toHaveText(`${index + 1} de 5`);
+    await expect(page.locator('.project-counter')).toHaveText(`${index + 1} de 6`);
     const card = page.locator('.project-card').nth(index);
     await expect.poll(async () => Math.abs((await cardState(card)).center - (await cardState(card)).viewport / 2)).toBeLessThanOrEqual(2);
     await page.waitForTimeout(600);
@@ -440,13 +445,13 @@ test('rotating the phone keeps the project on screen', async ({ page }, testInfo
   test.skip(testInfo.project.name !== 'mobile', 'Rotation is tested on the phone.');
   await ready(page);
   const { start, distance } = await stickyRange(page);
-  await page.evaluate((y) => window.scrollTo(0, y), start + 2 * distance / 4.5);
-  await expect(page.locator('.project-counter')).toHaveText('3 de 5');
+  await page.evaluate((y) => window.scrollTo(0, y), start + 2 * distance / 5.5);
+  await expect(page.locator('.project-counter')).toHaveText('3 de 6');
   await page.waitForTimeout(500);
   for (const [size, mode] of [[{ width: 844, height: 390 }, 'native'], [{ width: 390, height: 844 }, 'sticky']]) {
     await page.setViewportSize(size);
     await expect(page.locator('#proyectos')).toHaveAttribute('data-mode', mode);
-    await expect(page.locator('.project-counter')).toHaveText('3 de 5');
+    await expect(page.locator('.project-counter')).toHaveText('3 de 6');
     await expect(page.locator('.project-card').nth(2)).toBeInViewport();
     await page.waitForTimeout(500);
   }
@@ -458,8 +463,8 @@ test('reaching the arrows with the keyboard does not skip projects', async ({ pa
   await page.keyboard.press('Tab');
   await page.getByRole('button', { name: 'Proyecto siguiente' }).focus();
   await page.waitForTimeout(700);
-  await expect(page.locator('.project-counter')).toHaveText('1 de 5');
+  await expect(page.locator('.project-counter')).toHaveText('1 de 6');
   await page.keyboard.press('Enter');
   await page.waitForTimeout(1200);
-  await expect(page.locator('.project-counter')).toHaveText('2 de 5');
+  await expect(page.locator('.project-counter')).toHaveText('2 de 6');
 });
